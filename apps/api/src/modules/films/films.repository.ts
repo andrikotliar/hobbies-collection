@@ -50,8 +50,7 @@ import { thisDateReleaseSql } from '~/shared/helpers/this-date-release-sql.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
 import { updateTableRelations } from '~/shared/helpers/update-table-relations.js';
 import { mapListFilters, type PlainFilmFilters } from '~/modules/films/helpers/map-list-filters.js';
-
-type FilterLevel = 'public' | 'admin';
+import type { AccessLevel } from '~/shared/types/access-level.js';
 
 export class FilmsRepository {
   constructor(private readonly deps: Deps<'db'>) {}
@@ -77,7 +76,7 @@ export class FilmsRepository {
     return this.count([eq(films.draft, false), isNull(films.deletedAt)]);
   }
 
-  async findAndCount(queries: PlainFilmFilters, level: FilterLevel = 'public') {
+  async findAndCount(queries: PlainFilmFilters, level: AccessLevel = 'public') {
     const { filters, drafts } = mapListFilters(queries, this.deps.db);
     const sorting = this.mapSorting(queries.orderKey, queries.order);
 
@@ -103,7 +102,7 @@ export class FilmsRepository {
     return { list, total, type: 'sorted' as const };
   }
 
-  findById(id: number, level: FilterLevel = 'public') {
+  findById(id: number, level: AccessLevel = 'public') {
     const where = [eq(films.id, id), isNull(films.deletedAt)];
 
     if (level === 'public') {

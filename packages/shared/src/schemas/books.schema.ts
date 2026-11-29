@@ -34,10 +34,11 @@ export const BookSchema = z.object({
   pagesNumber: z.number().nullable(),
   rating: z.number().nullable(),
   imagePath: z.string().nullable(),
+  status: z.enum(BookReadStatus),
 });
 
 export const BooksListResponseSchema = z.array(
-  BookSchema.pick({ id: true, title: true, imagePath: true, publicationYear: true }),
+  BookSchema.pick({ id: true, title: true, imagePath: true, publicationYear: true, status: true }),
 );
 
 export const BooksSeriesResponseSchema = z.array(

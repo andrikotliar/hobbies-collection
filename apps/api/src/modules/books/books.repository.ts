@@ -8,7 +8,7 @@ import {
   type SortingOrder,
   type TBookReadStatus,
 } from '@hobbies-collection/shared';
-import { and, asc, eq, gt, ilike, inArray, or, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, ilike, inArray, or, sql, desc } from 'drizzle-orm';
 import { books, booksAuthors, booksGenres, type Book } from '~/database/schema.js';
 import { mapBooksListFilters } from '~/modules/books/helpers/map-books-list-filters.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
@@ -22,18 +22,24 @@ export class BooksRepository {
   list(queryParams?: BooksListQueryParams, status: TBookReadStatus[] = [BookReadStatus.READ]) {
     const sorting = this.mapSorting(queryParams?.orderKey, queryParams?.order);
     const filters = mapBooksListFilters(this.deps.db, queryParams);
-    return this.deps.db
+    const query = this.deps.db
       .select({
         id: books.id,
         title: books.title,
         imagePath: books.imagePath,
         publicationYear: books.publicationYear,
+        status: books.status,
       })
       .from(books)
       .where(and(inArray(books.status, status), ...filters))
       .limit(PAGE_LIMITS.booksList)
-      .orderBy(sorting)
       .offset(getSkipValue('booksList', queryParams?.pageIndex));
+
+    if (sorting) {
+      return query.orderBy(sorting);
+    }
+
+    return query.orderBy(desc(books.status), asc(books.readingOrder));
   }
 
   count() {
@@ -51,6 +57,7 @@ export class BooksRepository {
         pagesNumber: true,
         rating: true,
         imagePath: true,
+        status: true,
       },
       with: {
         authors: {
@@ -193,7 +200,11 @@ export class BooksRepository {
       .orderBy(sql`${books.seriesOrder} ASC NULLS FIRST`);
   }
 
-  private mapSorting(key: string = 'updatedAt', direction: SortingOrder = 'desc') {
+  private mapSorting(key: string | undefined, direction: SortingOrder = 'desc') {
+    if (!key) {
+      return null;
+    }
+
     return getDirectionFn(direction)(books[key as keyof Book]);
   }
 }

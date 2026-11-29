@@ -1,5 +1,6 @@
 import { contracts } from '@hobbies-collection/contracts';
 import { createRouter } from '~/shared/helpers/create-router.js';
+import { validateAdminAccess } from '~/shared/pre-handlers/validate-admin-access.js';
 import { validateAuth } from '~/shared/pre-handlers/validate-auth.js';
 
 export const booksRouter = createRouter(contracts.books, {
@@ -11,8 +12,11 @@ export const booksRouter = createRouter(contracts.books, {
     },
   },
   getList: {
+    preHandler: [validateAdminAccess],
     handler: async ({ app, request }) => {
-      const data = await app.resolve('booksService').getList(request.query);
+      const data = await app
+        .resolve('booksService')
+        .getList(request.query, request.isAdminAccessPermitted ? 'admin' : 'public');
 
       return { data };
     },

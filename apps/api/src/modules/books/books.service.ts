@@ -13,6 +13,7 @@ import {
 import type { Book } from '~/database/schema.js';
 import { buildListOptions } from '~/shared/helpers/build-list-options.js';
 import { throwIfNotFound } from '~/shared/helpers/throw-if-not-found.js';
+import type { AccessLevel } from '~/shared/types/access-level.js';
 import type { Deps } from '~/shared/types/deps.js';
 
 export class BooksService {
@@ -29,8 +30,11 @@ export class BooksService {
     };
   }
 
-  async getList(queries: BooksListQueryParams): Promise<BookListResponse> {
-    return this.deps.booksRepository.list(queries);
+  async getList(queries: BooksListQueryParams, level: AccessLevel): Promise<BookListResponse> {
+    const statuses =
+      level === 'admin' ? [BookReadStatus.PLANNED, BookReadStatus.READ] : [BookReadStatus.READ];
+
+    return this.deps.booksRepository.list(queries, statuses);
   }
 
   async getAdminList(queries: BooksAdminListQueryParams): Promise<BookAdminListResponse> {
