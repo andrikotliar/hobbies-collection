@@ -1,0 +1,155 @@
+{
+  "id": 428,
+  "title": "Rain Man",
+  "releaseDate": "1988-12-18",
+  "type": "FILM",
+  "duration": 133,
+  "budget": 25000000,
+  "boxOffice": 355000000,
+  "imagePath": "posters/rain_man.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Drama",
+      "id": 5
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    }
+  ],
+  "studios": [
+    {
+      "title": "United Artists",
+      "id": 113
+    },
+    {
+      "title": "The Guber-Peters Company",
+      "id": 114
+    },
+    {
+      "title": "Star Partners II Ltd.",
+      "id": 115
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=mlNwXuHUA8I&pp=ygUQcmFpbiBtYW4gdHJhaWxlctIHCQkQCAGHKiGM7w%3D%3D",
+      "order": 1,
+      "id": 429
+    }
+  ],
+  "awards": [
+    {
+      "id": 1,
+      "title": "Oscar Awards",
+      "nominations": [
+        {
+          "title": "Best Picture",
+          "id": 22
+        },
+        {
+          "title": "Best Actor in a Leading Role",
+          "id": 305
+        },
+        {
+          "title": "Best Director",
+          "id": 23
+        },
+        {
+          "title": "Best Writing, Screenplay Written Directly for the Screen",
+          "id": 262
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Golden Globe Awards",
+      "nominations": [
+        {
+          "title": "Best Motion Picture - drama",
+          "id": 119
+        },
+        {
+          "title": "Best Performance by an Actor in a Motion Picture - Drama",
+          "id": 339
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Jupiter Award",
+      "nominations": [
+        {
+          "title": "Best International Film",
+          "id": 210
+        }
+      ]
+    }
+  ],
+  "castAndCrew": [
+    {
+      "id": 3069,
+      "name": "Barry Levinson",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3070,
+      "name": "Ron Bass",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3071,
+      "name": "Barry Morrow",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 2144,
+      "name": "Mark Johnson",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1383,
+      "name": "Hans Zimmer",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1579,
+      "name": "John Seale",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 313,
+      "name": "Dustin Hoffman",
+      "role": "ACTOR",
+      "details": "Raymond Babbitt"
+    },
+    {
+      "id": 1129,
+      "name": "Tom Cruise",
+      "role": "ACTOR",
+      "details": "Charlie Babbitt"
+    },
+    {
+      "id": 3072,
+      "name": "Valeria Golino",
+      "role": "ACTOR",
+      "details": "Susanna"
+    },
+    {
+      "id": 1739,
+      "name": "Gerald R. Molen",
+      "role": "ACTOR",
+      "details": "Dr. Bruner"
+    }
+  ]
+}

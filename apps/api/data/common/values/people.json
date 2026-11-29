@@ -1096,6 +1096,14 @@
     "id": 100
   },
   {
+    "name": "Barry Levinson",
+    "id": 3069
+  },
+  {
+    "name": "Barry Morrow",
+    "id": 3071
+  },
+  {
     "name": "Barry Sonnenfeld",
     "id": 1824
   },
@@ -2044,6 +2052,10 @@
     "id": 1324
   },
   {
+    "name": "Christina Chen",
+    "id": 3068
+  },
+  {
     "name": "Christina Steinberg",
     "id": 1988
   },
@@ -2484,6 +2496,10 @@
     "id": 1540
   },
   {
+    "name": "Dana Ledoux Miller",
+    "id": 3067
+  },
+  {
     "name": "Dana Murray",
     "id": 3001
   },
@@ -2758,6 +2774,10 @@
   {
     "name": "David Franzoni",
     "id": 2897
+  },
+  {
+    "name": "David G. Derrick Jr.",
+    "id": 3065
   },
   {
     "name": "David Giler",
@@ -5148,6 +5168,10 @@
     "id": 2436
   },
   {
+    "name": "Jason Hand",
+    "id": 3066
+  },
+  {
     "name": "Jason Isaacs",
     "id": 527
   },
@@ -5937,11 +5961,11 @@
   },
   {
     "name": "John Morris",
-    "id": 3043
+    "id": 3046
   },
   {
     "name": "John Morris",
-    "id": 3046
+    "id": 3043
   },
   {
     "name": "John Mulaney",
@@ -9161,11 +9185,11 @@
   },
   {
     "name": "Paul Haggis",
-    "id": 1410
+    "id": 2958
   },
   {
     "name": "Paul Haggis",
-    "id": 2958
+    "id": 1410
   },
   {
     "name": "Paul Harris Boardman",
@@ -10022,6 +10046,10 @@
   {
     "name": "Roman Zaragoza",
     "id": 2924
+  },
+  {
+    "name": "Ron Bass",
+    "id": 3070
   },
   {
     "name": "Ron Clements",
@@ -10973,11 +11001,11 @@
   },
   {
     "name": "Takashi Yamazaki",
-    "id": 3028
+    "id": 3027
   },
   {
     "name": "Takashi Yamazaki",
-    "id": 3027
+    "id": 3028
   },
   {
     "name": "Tamlyn Tomita",
@@ -11522,6 +11550,10 @@
   {
     "name": "Uta Briesewitz",
     "id": 2013
+  },
+  {
+    "name": "Valeria Golino",
+    "id": 3072
   },
   {
     "name": "Vanessa Kirby",
