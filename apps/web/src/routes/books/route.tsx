@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { buildGetBooksListQueryOptions, PageTitle } from '~/shared';
+import { PageTitle } from '~/shared/components/layout/page-title';
+import { buildGetBooksListQueryOptions } from '~/shared/helpers/query-options/books.options';
 
 export const Route = createFileRoute('/books')({
   loader: async ({ context, location }) => {

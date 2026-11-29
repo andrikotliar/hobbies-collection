@@ -1,17 +1,16 @@
-import {
-  api,
-  buildMetaTitle,
-  buildGetCountriesListQueryOptions,
-  getEmptyFormValues,
-  queryKey,
-  type Input,
-} from '~/shared';
-import { List, useFormModal, withFormModal } from '~/routes/console/-shared';
-import { createFileRoute } from '@tanstack/react-router';
-import { CountryForm } from '~/routes/console/countries/-components';
-import { mutationOptions, useQuery } from '@tanstack/react-query';
 import { useCallback } from 'react';
+import { createFileRoute } from '@tanstack/react-router';
+import { mutationOptions, useQuery } from '@tanstack/react-query';
 import { CommonListQuerySchema } from '@hobbies-collection/shared';
+import { getEmptyFormValues } from '~/shared/helpers/get-empty-form-values';
+import type { Input } from '~/shared/types/extract-params';
+import { api, queryKey } from '~/shared/services/api';
+import { withFormModal } from '~/shared/helpers/with-form-modal';
+import { useFormModal } from '~/shared/context/form-modal-context';
+import { ConsolePageList } from '~/shared/components/layout/console-page-list';
+import { CountryForm } from './-components/country-form';
+import { buildGetCountriesListQueryOptions } from '~/shared/helpers/query-options/countries.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 
 const countryDefaultValues = getEmptyFormValues<Input<typeof api.countries.create>>({
   title: '',
@@ -74,7 +73,7 @@ function PageContainer() {
   }, []);
 
   return (
-    <List
+    <ConsolePageList
       data={data}
       getDeleteMutationOptions={getDeleteMutationOptions}
       onEdit={onOpen}

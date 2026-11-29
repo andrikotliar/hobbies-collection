@@ -1,7 +1,9 @@
 import { z } from 'zod';
 import { createFileRoute, redirect } from '@tanstack/react-router';
-import { LoginForm, LoginLayout } from './-components';
-import { buildMetaTitle, LOGIN_BLOCK_KEY } from '~/shared';
+import { LOGIN_BLOCK_KEY } from '~/shared/constants/app';
+import { LoginLayout } from '~/routes/login/-components/login-layout';
+import { LoginForm } from '~/routes/login/-components/login-form';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 
 const SearchParamsSchema = z.object({
   from: z.string().optional(),

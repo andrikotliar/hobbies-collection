@@ -67,6 +67,8 @@ export const CreateFilmInputSchema = z.object({
   tempDraftId: z.coerce.number().optional(),
   seriesExtension: SeriesExtensionSchema.nullable(),
   draft: z.boolean(),
+  originFilmId: z.number().nullable().optional(),
+  sequenceNumber: z.number().min(0),
 });
 
 export const GetFilmsListQuerySchema = buildListQueryParamsSchema(
@@ -96,10 +98,10 @@ export const GetFilmsListQuerySchema = buildListQueryParamsSchema(
 
 export const GetAdminListQuerySchema = GetFilmsListQuerySchema.extend({
   draftLevels: getArrayFromQuery(z.enum(DraftLevel)).optional(),
-  noCrewOrCast: getBoolFromQuery,
-  noBoxOffice: getBoolFromQuery,
-  noTrailers: getBoolFromQuery,
-  incompleteBoxOffice: getBoolFromQuery,
+  noCrewOrCast: getBoolFromQuery.nullable().optional(),
+  noBoxOffice: getBoolFromQuery.nullable().optional(),
+  noTrailers: getBoolFromQuery.nullable().optional(),
+  incompleteBoxOffice: getBoolFromQuery.nullable().optional(),
 });
 
 export const SearchFilmsQuerySchema = z.object({
@@ -335,6 +337,10 @@ export const FilmsByCollectionResponseSchema = z.array(
 export const DeleteFilmDrafts = z.object({
   ok: z.boolean(),
 });
+
+export const FilmChaptersResponseSchema = z.array(
+  z.object({ id: z.number(), order: z.number(), imagePath: z.string().nullable() }),
+);
 
 export type GetFilmsListQuery = z.infer<typeof GetFilmsListQuerySchema>;
 export type SearchFilmsQuery = z.infer<typeof SearchFilmsQuerySchema>;

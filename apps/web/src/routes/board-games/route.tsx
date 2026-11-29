@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { buildGetBoardGamesListQueryOptions, PageTitle } from '~/shared';
+import { PageTitle } from '~/shared/components/layout/page-title';
+import { buildGetBoardGamesListQueryOptions } from '~/shared/helpers/query-options/board-games.options';
 
 export const Route = createFileRoute('/board-games')({
   loader: async ({ context }) => {

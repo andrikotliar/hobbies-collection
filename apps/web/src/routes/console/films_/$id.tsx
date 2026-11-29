@@ -1,20 +1,20 @@
-import { createFileRoute } from '@tanstack/react-router';
 import { useMemo } from 'react';
-import {
-  isNewItem,
-  buildGetInitialDataQueryOptions,
-  buildGetAdminFilmDetailsQueryOptions,
-  getMixedId,
-  buildGetFilmDraftsQueryOptions,
-  buildGetAllCollectionOptionsQueryOptions,
-  buildMetaTitle,
-} from '~/shared';
-import { filmDefaultFormValues } from '~/routes/console/-shared';
-import { FilmForm } from '~/routes/console/films_/-components';
-import type z from 'zod';
+import { createFileRoute } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import type { FilmFormSchema } from '~/routes/console/films_/-components/film-form/-schemas';
+import type z from 'zod';
 import { GetAdminListQuerySchema } from '@hobbies-collection/shared';
+import { isNewItem } from '~/shared/helpers/is-new-item';
+import { getMixedId } from '~/shared/helpers/get-mixed-id';
+import { FilmForm } from './-components/film-form';
+import type { FilmFormSchema } from '~/shared/schemas/film-form.schema';
+import { filmDefaultFormValues } from '~/shared/configs/film-default-form-values';
+import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
+import {
+  buildGetAdminFilmDetailsQueryOptions,
+  buildGetFilmDraftsQueryOptions,
+} from '~/shared/helpers/query-options/films.options';
+import { buildGetAllCollectionOptionsQueryOptions } from '~/shared/helpers/query-options/collections.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 
 export const Route = createFileRoute('/console/films_/$id')({
   validateSearch: (search) => GetAdminListQuerySchema.parse(search),

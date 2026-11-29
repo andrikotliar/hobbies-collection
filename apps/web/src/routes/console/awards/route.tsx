@@ -2,8 +2,10 @@ import { CommonListQuerySchema } from '@hobbies-collection/shared';
 import { mutationOptions, useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { useCallback } from 'react';
-import { List } from '~/routes/console/-shared';
-import { api, buildMetaTitle, buildGetAwardsBaseDataListQueryOptions, queryKey } from '~/shared';
+import { ConsolePageList } from '~/shared/components/layout/console-page-list';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
+import { buildGetAwardsBaseDataListQueryOptions } from '~/shared/helpers/query-options/awards.options';
+import { api, queryKey } from '~/shared/services/api';
 
 export const Route = createFileRoute('/console/awards')({
   validateSearch: (search) => CommonListQuerySchema.parse(search),
@@ -67,7 +69,7 @@ function PageContainer() {
   }, []);
 
   return (
-    <List
+    <ConsolePageList
       data={data}
       onSearch={handleSearch}
       getDeleteMutationOptions={getDeleteMutationOptions}

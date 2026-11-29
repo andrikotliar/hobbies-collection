@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
-import { ConsoleRootLayout } from '~/routes/console/-shared';
-import { buildGetAuthStateQueryOptions, LOGIN_BLOCK_KEY } from '~/shared';
+import { ConsoleRootLayout } from '~/shared/components/layout/console-root-layout';
+import { LOGIN_BLOCK_KEY } from '~/shared/constants/app';
+import { buildGetAuthStateQueryOptions } from '~/shared/helpers/query-options/auth.options';
 
 export const Route = createFileRoute('/console')({
   beforeLoad: async ({ context: { queryClient } }) => {

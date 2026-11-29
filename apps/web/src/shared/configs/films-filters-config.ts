@@ -1,13 +1,13 @@
 import {
   GetFilmsListQuerySchema,
+  type ListOption,
   FilmType,
   type InitialDataResponse,
-  type ListOption,
 } from '@hobbies-collection/shared';
-import { z } from 'zod';
-import { generateYearsSelectOptions } from '~/shared/helpers';
-import { api, queryKey } from '~/shared/services';
-import type { FilterItem } from '~/shared/types';
+import z from 'zod';
+import { generateYearsSelectOptions } from '~/shared/helpers/generate-years-select-options';
+import { api, queryKey } from '~/shared/services/api';
+import type { FilterItem } from '~/shared/types/filter';
 
 const ALL_OPTION: ListOption<string> = {
   value: 'all',

@@ -1,27 +1,27 @@
-import {
-  api,
-  buildMetaTitle,
-  countObjectKeys,
-  FiltersSidebar,
-  filterValues,
-  getEmptyFormValues,
-  buildGetPeopleAdminListQueryOptions,
-  queryKey,
-  type FilterItem,
-  type Input,
-} from '~/shared';
-import { ContentWithSidebar, List, useFormModal, withFormModal } from '~/routes/console/-shared';
-import { PersonForm } from '~/routes/console/people/-components';
 import { createFileRoute } from '@tanstack/react-router';
 import {
   convertEnumValuesToOption,
+  enumValues,
   GetPeopleListQuerySchema,
   PersonRole,
-  enumValues,
 } from '@hobbies-collection/shared';
 import { mutationOptions, useQuery } from '@tanstack/react-query';
 import type { z } from 'zod';
 import { useCallback, useMemo, useState } from 'react';
+import { getEmptyFormValues } from '~/shared/helpers/get-empty-form-values';
+import type { Input } from '~/shared/types/extract-params';
+import { api, queryKey } from '~/shared/services/api';
+import type { FilterItem } from '~/shared/types/filter';
+import { withFormModal } from '~/shared/helpers/with-form-modal';
+import { PersonForm } from '~/routes/console/people/-components/person-form';
+import { useFormModal } from '~/shared/context/form-modal-context';
+import { countObjectKeys } from '~/shared/helpers/count-keys';
+import { filterValues } from '~/shared/helpers/filter-values';
+import { ContentWithSidebar } from '~/shared/components/layout/content-with-sidebar';
+import { buildGetPeopleAdminListQueryOptions } from '~/shared/helpers/query-options/people.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
+import { FiltersSidebar } from '~/shared/components/filters-sidebar/filters-sidebar';
+import { ConsolePageList } from '~/shared/components/layout/console-page-list';
 
 const personDefaultValues = getEmptyFormValues<Input<typeof api.people.create>>({
   name: '',
@@ -159,7 +159,7 @@ function RouteComponent() {
         onSubmit={filterPeople}
         onReset={handleReset}
       />
-      <List
+      <ConsolePageList
         data={data}
         titleKey="name"
         onSearch={handleSearch}

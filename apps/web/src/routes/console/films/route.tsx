@@ -1,24 +1,23 @@
-import {
-  buildGetFilmsAdminListQueryOptions,
-  buildGetInitialDataQueryOptions,
-  filterValues,
-  countObjectKeys,
-  api,
-  FiltersSidebar,
-  type SortingParams,
-  queryKey,
-  buildMetaTitle,
-} from '~/shared';
+import type z from 'zod';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
-import { GetAdminListQuerySchema, type ListOption } from '@hobbies-collection/shared';
-import { mutationOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
+import { mutationOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { GetAdminListQuerySchema, type ListOption } from '@hobbies-collection/shared';
+import { api, queryKey } from '~/shared/services/api';
+import { filterValues } from '~/shared/helpers/filter-values';
+import { countObjectKeys } from '~/shared/helpers/count-keys';
+import type { SortingParams } from '~/shared/components/modals/sorting-popup';
+import { ContentWithSidebar } from '~/shared/components/layout/content-with-sidebar';
+import { ConsolePageList } from '~/shared/components/layout/console-page-list';
 import {
   AdminFiltersSchema,
   defaultAdminFilters,
   getAdminFiltersConfig,
-} from '~/routes/console/films/-helpers';
-import { ContentWithSidebar, List } from '~/routes/console/-shared';
+} from '~/shared/configs/get-admin-filters-config';
+import { FiltersSidebar } from '~/shared/components/filters-sidebar/filters-sidebar';
+import { buildGetFilmsAdminListQueryOptions } from '~/shared/helpers/query-options/films.options';
+import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 
 export const Route = createFileRoute('/console/films')({
   validateSearch: (search) => {
@@ -107,7 +106,7 @@ function PageContainer() {
     });
   };
 
-  const filterFilms: React.ComponentProps<typeof FiltersSidebar>['onSubmit'] = (data) => {
+  const filterFilms = (data: z.infer<typeof AdminFiltersSchema>) => {
     const appliedFilters = filterValues(data);
 
     const searchParams = {
@@ -180,7 +179,7 @@ function PageContainer() {
         filtersCount={filtersCount}
         onReset={handleReset}
       />
-      <List
+      <ConsolePageList
         data={data}
         getDeleteMutationOptions={getDeleteMutationOptions}
         onEdit={handleEditFilm}

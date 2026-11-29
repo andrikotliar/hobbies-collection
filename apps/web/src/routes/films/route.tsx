@@ -1,20 +1,20 @@
+import type z from 'zod';
 import { useMemo, useState } from 'react';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { GetFilmsListQuerySchema } from '@hobbies-collection/shared';
+import { filterValues } from '~/shared/helpers/filter-values';
+import { countObjectKeys } from '~/shared/helpers/count-keys';
+import { buildGetFilmsListQueryOptions } from '~/shared/helpers/query-options/films.options';
+import { APP_TITLE } from '~/shared/constants/app';
+import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
+import { FilmsSection } from '~/routes/films/-components/films-section/films-section';
+import { FiltersSidebar } from '~/shared/components/filters-sidebar/filters-sidebar';
 import {
-  APP_TITLE,
-  buildGetFilmsListQueryOptions,
-  buildGetInitialDataQueryOptions,
-  countObjectKeys,
-  FiltersSidebar,
-  filterValues,
-  PageLayout,
   filterDefaultValues,
   FiltersSchema,
   getFiltersConfig,
-} from '~/shared';
-import { FilmsSection } from './-components/index.js';
+} from '~/shared/configs/films-filters-config';
 
 export const Route = createFileRoute('/films')({
   validateSearch: (search) => {
@@ -54,7 +54,7 @@ function RootPageContainer() {
     return getFiltersConfig(initialData);
   }, [initialData]);
 
-  const submitFilter: React.ComponentProps<typeof FiltersSidebar>['onSubmit'] = (data) => {
+  const submitFilter = (data: z.infer<typeof FiltersSchema>) => {
     const filledOptions = filterValues(data);
     navigate({
       search: (prev) => ({
@@ -83,7 +83,7 @@ function RootPageContainer() {
   const filtersCount = countObjectKeys(routeSearch, ['pageIndex']);
 
   return (
-    <PageLayout>
+    <div className="min-h-screen flex gap-5 p-5 w-full">
       <FilmsSection onToggleFilter={() => setIsSidebarOpen(true)} />
       <FiltersSidebar
         isLoading={isInitialDataLoading}
@@ -100,6 +100,6 @@ function RootPageContainer() {
         config={filtersConfig}
       />
       <Outlet />
-    </PageLayout>
+    </div>
   );
 }

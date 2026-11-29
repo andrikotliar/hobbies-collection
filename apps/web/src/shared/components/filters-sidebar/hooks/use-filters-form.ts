@@ -1,9 +1,9 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
-import { useForm, type DefaultValues } from 'react-hook-form';
 import type z from 'zod';
-import { useDebouncedSearch } from '~/shared/hooks';
-import type { FilterItem } from '~/shared/types';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, type DefaultValues } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import type { FilterItem } from '~/shared/types/filter';
+import { useDebouncedSearch } from '~/shared/hooks/use-debounced-search';
 
 type Options<TDefaultValues extends Record<string, unknown>, TSchema extends z.ZodType> = {
   defaultValues: DefaultValues<TDefaultValues>;

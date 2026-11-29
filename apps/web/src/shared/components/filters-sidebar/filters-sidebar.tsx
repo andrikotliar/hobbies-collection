@@ -1,18 +1,17 @@
-import styles from './filters-sidebar.module.css';
 import clsx from 'clsx';
-import type z from 'zod';
-import { Loader } from '~/shared/components/loader/loader';
-import { defineCssProperties } from '~/shared/helpers';
+import { Loader } from '~/shared/components/ui/loader';
 import { RefreshCcwIcon, SearchIcon, XIcon } from 'lucide-react';
-import { BLOCKING_SCROLL_CLASS_NAME } from '~/shared/constants';
-import { FilterOptions } from './components';
-import type { FilterItem } from '~/shared/types';
+import { BLOCKING_SCROLL_CLASS_NAME } from '~/shared/constants/app';
+import type { FilterItem } from '~/shared/types/filter';
 import { FormProvider, type DefaultValues } from 'react-hook-form';
-import { TextInput } from '~/shared/components/text-input/text-input';
-import { Button } from '~/shared/components/button/button';
-import { useFiltersForm } from '~/shared/components/filters-sidebar/hooks';
+import { useFiltersForm } from '~/shared/components/filters-sidebar/hooks/use-filters-form';
+import { defineCssProperties } from '~/shared/helpers/define-css-properties';
+import type z from 'zod';
+import { TextInput } from '~/shared/components/controls/text-input';
+import { FilterOptions } from '~/shared/components/filters-sidebar/filter-option-variants';
+import { Button } from '~/shared/components/controls/button';
 
-type SidebarProps<TDefaultValues extends Record<string, unknown>, TSchema extends z.ZodType> = {
+type Props<TDefaultValues extends Record<string, any>, TSchema extends z.ZodType> = {
   isOpen: boolean;
   onToggle: React.Dispatch<React.SetStateAction<boolean>>;
   isLoading?: boolean;
@@ -27,8 +26,21 @@ type SidebarProps<TDefaultValues extends Record<string, unknown>, TSchema extend
   schema: TSchema;
 };
 
+const SidebarContentWrapper = ({ className, ...props }: React.ComponentProps<'div'>) => {
+  return (
+    <div
+      className={clsx(
+        'fixed shrink-0 w-full h-full left-0 top-0 bottom-25 z-9999 md:z-1 transition-transform overflow-hidden md:rounded-lg md:border md:border-slate-300',
+        'md:w-75 md:sticky md:top-(--sidebar-top-position-margin) md:h-[calc(100vh-40px-var(--sidebar-height-reducer))]',
+        className,
+      )}
+      {...props}
+    />
+  );
+};
+
 export const FiltersSidebar = <
-  TDefaultValues extends Record<string, unknown>,
+  TDefaultValues extends Record<string, any>,
   TSchema extends z.ZodType,
 >({
   isOpen,
@@ -43,28 +55,32 @@ export const FiltersSidebar = <
   filtersCount,
   schema,
   resetValues,
-}: SidebarProps<TDefaultValues, TSchema>) => {
+}: Props<TDefaultValues, TSchema>) => {
   const { filtersForm, filteredConfig, values, searchFilter, handleSubmit, resetForm } =
     useFiltersForm({ config, defaultValues, onSubmit, onReset, schema, resetValues });
 
+  const cssProperties = defineCssProperties({
+    '--sidebar-height-reducer': heightReducer,
+    '--sidebar-top-position-margin': topPositionMargin,
+  });
+
   if (isLoading) {
     return (
-      <div className={styles.sidebar_content}>
+      <SidebarContentWrapper style={cssProperties}>
         <Loader />
-      </div>
+      </SidebarContentWrapper>
     );
   }
 
   return (
-    <div
-      className={clsx(styles.sidebar_content, {
-        [styles.open]: isOpen,
-        [BLOCKING_SCROLL_CLASS_NAME]: isOpen,
-      })}
-      style={defineCssProperties({
-        '--sidebar-height-reducer': heightReducer,
-        '--sidebar-top-position-margin': topPositionMargin,
-      })}
+    <SidebarContentWrapper
+      className={clsx(
+        'md:visible',
+        isOpen
+          ? `visible translate-y-0 ${BLOCKING_SCROLL_CLASS_NAME}`
+          : 'invisible  translate-y-5 md:translate-y-0',
+      )}
+      style={cssProperties}
     >
       <FormProvider {...filtersForm}>
         <div className={styles.search_wrapper}>
@@ -98,9 +114,12 @@ export const FiltersSidebar = <
           </div>
         </form>
       </FormProvider>
-      <button onClick={() => onToggle((isOpen) => !isOpen)} className={styles.close_icon_wrapper}>
+      <button
+        onClick={() => onToggle((isOpen) => !isOpen)}
+        className="absolute bottom-5 right-2.5 bg-slate-200 rounded-full size-10 flex items-center justify-center md:hidden"
+      >
         <XIcon />
       </button>
-    </div>
+    </SidebarContentWrapper>
   );
 };

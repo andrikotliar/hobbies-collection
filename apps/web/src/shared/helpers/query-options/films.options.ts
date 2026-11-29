@@ -1,8 +1,9 @@
 import { queryOptions } from '@tanstack/react-query';
 import { getEmbeddableYoutubeUrl } from '~/shared/helpers/get-embeddable-youtube-url';
 import { isNewItem } from '~/shared/helpers/is-new-item';
-import { api, queryKey } from '~/shared/services';
-import type { MixedId, QueryParams } from '~/shared/types';
+import { api, queryKey } from '~/shared/services/api';
+import type { QueryParams } from '~/shared/types/extract-params';
+import type { MixedId } from '~/shared/types/mixed-id';
 
 export const buildGetAdminFilmDetailsQueryOptions = (id: MixedId) => {
   return queryOptions({
@@ -15,13 +16,6 @@ export const buildGetAdminFilmDetailsQueryOptions = (id: MixedId) => {
       return api.films.getEditableFilm({ params: { id } });
     },
     enabled: !isNewItem(id),
-  });
-};
-
-export const buildGetFilmByCollectionNameAndOrderQueryOptions = (title: string) => {
-  return queryOptions({
-    queryKey: queryKey('films.getFilmByCollectionName'),
-    queryFn: () => api.films.getFilmByCollectionName({ queryParams: { title } }),
   });
 };
 
@@ -129,5 +123,18 @@ export const buildGetFilmsStatsQueryOptions = () => {
     queryKey: queryKey('films.getFilmStats'),
     queryFn: api.films.getFilmStats,
     staleTime: Infinity,
+  });
+};
+
+export const buildGetFilmChaptersQueryOptions = (id?: number | null) => {
+  return queryOptions({
+    queryKey: [queryKey('films.getFilmChapters', id)],
+    queryFn: () => {
+      if (!id) {
+        return [];
+      }
+
+      return api.films.getFilmChapters({ params: { id } });
+    },
   });
 };

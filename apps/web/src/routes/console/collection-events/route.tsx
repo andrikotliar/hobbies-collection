@@ -1,19 +1,18 @@
+import { useCallback } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { mutationOptions, useQuery } from '@tanstack/react-query';
-import {
-  getDateMonthLabel,
-  buildGetCollectionEventsQueryOptions,
-  api,
-  type FormModalValues,
-  getDefaultDateCode,
-  getEmptyFormValues,
-  queryKey,
-  buildMetaTitle,
-} from '~/shared';
-import { CollectionEventForm } from '~/routes/console/collection-events/-components';
-import { List, useFormModal, withFormModal } from '~/routes/console/-shared';
-import { useCallback } from 'react';
 import { CommonListQuerySchema } from '@hobbies-collection/shared';
+import { getDefaultDateCode } from '~/shared/helpers/get-default-date-code';
+import { getEmptyFormValues } from '~/shared/helpers/get-empty-form-values';
+import { withFormModal } from '~/shared/helpers/with-form-modal';
+import { CollectionEventForm } from './-components/collection-event-form';
+import { api, queryKey } from '~/shared/services/api';
+import { useFormModal } from '~/shared/context/form-modal-context';
+import type { FormModalValues } from '~/shared/helpers/form-modal-values';
+import { ConsolePageList } from '~/shared/components/layout/console-page-list';
+import { getDateMonthLabel } from '~/shared/helpers/get-date-month-label';
+import { buildGetCollectionEventsQueryOptions } from '~/shared/helpers/query-options/collection-events.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 
 const getCollectionEventDefaultValues = () => {
   const defaultDateCode = getDefaultDateCode();
@@ -92,7 +91,7 @@ function CollectionEventsContainer() {
   }, []);
 
   return (
-    <List
+    <ConsolePageList
       data={data}
       getDeleteMutationOptions={getDeleteMutationOptions}
       onEdit={(values) =>

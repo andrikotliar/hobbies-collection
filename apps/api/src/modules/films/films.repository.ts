@@ -21,6 +21,7 @@ import {
   isNull,
   lt,
   notInArray,
+  or,
   sql,
   type SQL,
 } from 'drizzle-orm';
@@ -40,6 +41,7 @@ import {
   studios,
   type FilmCollection,
 } from '~/database/schema.js';
+import { alias } from 'drizzle-orm/pg-core';
 import type { Timestamps } from '~/modules/films/types.js';
 import type { Deps } from '~/shared/types/deps.js';
 import { getFirstValue } from '~/shared/helpers/get-first-value.js';
@@ -122,16 +124,20 @@ export class FilmsRepository {
         type: true,
         originFilmId: true,
       },
-      extras: (table, { sql }) => ({
-        hasChapters: sql<boolean>`
-          ${table.originFilmId} IS NOT NULL
-          OR EXISTS (
-            SELECT 1
-            FROM ${films}
-            WHERE ${films.originFilmId} = ${table.id}
-          )
-        `.as('hasChapters'),
-      }),
+      extras: (table, { sql }) => {
+        const chapter = alias(films, 'chapter');
+        const matchingChapters = this.deps.db
+          .select({ one: sql`1` })
+          .from(chapter)
+          .where(eq(chapter.originFilmId, table.id));
+
+        return {
+          hasChapters: sql<boolean>`
+            ${table.originFilmId} IS NOT NULL
+            OR EXISTS ${matchingChapters}
+          `.as('hasChapters'),
+        };
+      },
       with: {
         genres: {
           with: {
@@ -377,6 +383,7 @@ export class FilmsRepository {
             ...person,
             filmId,
             role: item.role,
+            details: person.details ? person.details.trim() : null,
           }));
         });
         await tr.insert(filmsPeople).values(values.flat());
@@ -452,6 +459,8 @@ export class FilmsRepository {
         budget: true,
         boxOffice: true,
         draft: true,
+        originFilmId: true,
+        sequenceNumber: true,
       },
       with: {
         genres: {
@@ -547,6 +556,7 @@ export class FilmsRepository {
             ...person,
             filmId,
             role: item.role,
+            details: person.details ? person.details.trim() : null,
           }));
         });
 
@@ -909,14 +919,22 @@ export class FilmsRepository {
         return fn(films.title);
       case 'createdAt':
         return fn(films.createdAt);
-      case 'releaseDate':
-        return fn(films.releaseDate);
+      case 'updatedAt':
+        return fn(films.updatedAt);
       case 'addedAt':
         return fn(films.addedAt);
       case 'boxOffice':
         return fn(films.boxOffice);
       default:
-        return desc(films.updatedAt);
+        return desc(films.releaseDate);
     }
+  }
+
+  getFilmsByOriginId(id: number) {
+    return this.deps.db
+      .select({ id: films.id, imagePath: films.imagePath, order: films.sequenceNumber })
+      .from(films)
+      .where(or(eq(films.id, id), eq(films.originFilmId, id)))
+      .orderBy(asc(films.sequenceNumber));
   }
 }

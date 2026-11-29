@@ -1,15 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ChartsGrid } from './-components/charts-grid/charts-grid';
-import { StatsLayout } from './-components/stats-layout/stats-layout';
-import {
-  buildMetaTitle,
-  buildGetFilmsStatsQueryOptions,
-  PageTopNavigation,
-  getFilmsPagesTopNavConfig,
-} from '~/shared';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { DonutChart } from '~/shared/components/donut-chart/donut-chart';
+import { DonutChart } from '~/shared/components/ui/donut-chart';
 import { useMemo } from 'react';
+import { buildGetFilmsStatsQueryOptions } from '~/shared/helpers/query-options/films.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
+import { PageTopNavigation } from '~/shared/components/page-top-navigation/page-top-navigation';
+import { getFilmsPagesTopNavConfig } from '~/shared/configs/films-pages-top-nav-config';
+import { ChartsGrid } from '~/routes/films_/stats/-components/charts-grid';
 
 export const Route = createFileRoute('/films_/stats')({
   component: RouteComponent,
@@ -32,7 +29,7 @@ function RouteComponent() {
   }, [data]);
 
   return (
-    <StatsLayout>
+    <div className="w-full p-5">
       <PageTopNavigation getLinks={getFilmsPagesTopNavConfig} />
       <ChartsGrid>
         {charts.map((chart) => (
@@ -44,6 +41,6 @@ function RouteComponent() {
           />
         ))}
       </ChartsGrid>
-    </StatsLayout>
+    </div>
   );
 }
