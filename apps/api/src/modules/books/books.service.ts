@@ -34,14 +34,19 @@ export class BooksService {
     const statuses =
       level === 'admin' ? [BookReadStatus.PLANNED, BookReadStatus.READ] : [BookReadStatus.READ];
 
-    return this.deps.booksRepository.list(queries, statuses);
+    const data = await this.deps.booksRepository.list(queries, statuses);
+
+    return data.map((item) => ({
+      ...item,
+      imagePath: this.deps.storageService.constructFullObjectPath(item.imagePath),
+    }));
   }
 
   async getAdminList(queries: BooksAdminListQueryParams): Promise<BookAdminListResponse> {
-    const { status, ...otherQueries } = queries;
+    const { status, orderKey = 'updatedAt', order = 'desc', ...otherQueries } = queries;
 
     const list = await this.deps.booksRepository.list(
-      otherQueries,
+      { ...otherQueries, order, orderKey },
       status ? [status] : [BookReadStatus.PLANNED, BookReadStatus.READ],
     );
 

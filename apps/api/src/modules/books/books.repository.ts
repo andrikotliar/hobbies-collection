@@ -27,7 +27,7 @@ export class BooksRepository {
         id: books.id,
         title: books.title,
         imagePath: books.imagePath,
-        publicationYear: books.publicationYear,
+        year: books.publicationYear,
         status: books.status,
       })
       .from(books)

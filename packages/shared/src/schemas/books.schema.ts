@@ -38,7 +38,12 @@ export const BookSchema = z.object({
 });
 
 export const BooksListResponseSchema = z.array(
-  BookSchema.pick({ id: true, title: true, imagePath: true, publicationYear: true, status: true }),
+  BookSchema.pick({
+    id: true,
+    title: true,
+    imagePath: true,
+    status: true,
+  }).extend({ year: z.number().nullable() }),
 );
 
 export const BooksSeriesResponseSchema = z.array(

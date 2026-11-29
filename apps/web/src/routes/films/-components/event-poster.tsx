@@ -17,11 +17,11 @@ export const EventPoster = ({ posterPath, isSelected = false, title, subTitle, s
     <Link to="/" search={search} className="w-20 relative group">
       <div
         className={clsx(
-          'relative size-20 rounded-full overflow-hidden border-2 border-white',
+          'relative size-20 rounded-full overflow-hidden border-2 border-white ring-sky-600',
           isSelected ? 'ring-4' : 'ring-2',
         )}
       >
-        <div className="absolute top-0 left-0 w-full h-full bg-black/30" />
+        <div className="absolute top-0 left-0 w-full h-full bg-black/30 z-2" />
         <AppImage src={posterPath} className="transition-transform group-hover:scale-110" />
       </div>
       <div className="group-hover:text-sky-600 text-sm mt-1 text-center">

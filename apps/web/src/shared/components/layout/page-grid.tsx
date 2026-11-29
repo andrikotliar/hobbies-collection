@@ -10,15 +10,22 @@ type GenericItem = {
   title: string;
   imagePath?: string | null;
   sequenceNum?: number;
-  year: string | number;
-  upcoming?: boolean;
+  year?: string | number | null;
 };
 
 type PageGridProps<TData extends GenericItem> = {
   data: TData[];
   isFetching: boolean;
   itemLinkTo: keyof FileRoutesByTo;
-  onUpcomingItemClick?: (item: TData) => void;
+  clickableParams?: {
+    isClickable: (item: TData) => boolean;
+    onClick: (item: TData) => void;
+  };
+  itemBanner?: {
+    label: string;
+    styles: `text-${string} bg-${string}-${number}`;
+    isVisible: (item: TData) => boolean;
+  };
 };
 
 const gridItemClassNames = clsx('relative block w-full group');
@@ -27,16 +34,16 @@ const ItemComponent = <TData extends GenericItem>({
   item,
   itemLinkTo,
   children,
-  onUpcomingItemClick,
+  clickableParams,
   search,
-}: Pick<PageGridProps<TData>, 'itemLinkTo' | 'onUpcomingItemClick'> & {
+}: Pick<PageGridProps<TData>, 'itemLinkTo' | 'clickableParams'> & {
   item: TData;
   children?: React.ReactNode;
   search?: Record<string, unknown>;
 }) => {
-  if (item.upcoming && onUpcomingItemClick) {
+  if (clickableParams?.isClickable(item)) {
     return (
-      <button className={gridItemClassNames} onClick={() => onUpcomingItemClick(item)}>
+      <button className={gridItemClassNames} onClick={() => clickableParams.onClick(item)}>
         {children}
       </button>
     );
@@ -53,6 +60,8 @@ export const PageGrid = <TData extends GenericItem>({
   data,
   isFetching,
   itemLinkTo,
+  itemBanner,
+  clickableParams,
 }: PageGridProps<TData>) => {
   const location = useLocation();
 
@@ -71,16 +80,27 @@ export const PageGrid = <TData extends GenericItem>({
   return (
     <div className="responsive-grid">
       {data.map((item) => (
-        <ItemComponent itemLinkTo={itemLinkTo} item={item} key={item.id} search={location.search}>
+        <ItemComponent
+          itemLinkTo={itemLinkTo}
+          item={item}
+          key={item.id}
+          search={location.search}
+          clickableParams={clickableParams}
+        >
           <div className="relative w-full aspect-10/16 rounded-lg overflow-hidden bg-slate-100">
             {item.sequenceNum && (
               <div className="text-sm absolute top-1.75 left-1.75 flex items-center justify-center bg-white w-7 h-7 rounded-full shadow-sm">
                 {item.sequenceNum}
               </div>
             )}
-            {item.upcoming && (
-              <div className="text-white text-xs absolute top-0 left-0 bg-red-400 w-full z-8 uppercase p-1.75 text-center">
-                Upcoming
+            {itemBanner?.isVisible(item) && (
+              <div
+                className={clsx(
+                  'text-xs absolute top-0 left-0 w-full z-8 uppercase p-1.75 text-center',
+                  itemBanner.styles,
+                )}
+              >
+                {itemBanner.label}
               </div>
             )}
             <AppImage src={item.imagePath} alt={item.title} />
@@ -88,7 +108,7 @@ export const PageGrid = <TData extends GenericItem>({
           <h3 className="text-center font-normal text-sm leading-4 transition-colors my-1.25 group-hover:text-sky-600">
             {item.title}
           </h3>
-          <p className="text-center text-xs text-slate-400">{item.year}</p>
+          {item.year !== null && <p className="text-center text-xs text-slate-400">{item.year}</p>}
         </ItemComponent>
       ))}
     </div>

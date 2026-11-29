@@ -11,7 +11,7 @@ type Props = {
 export const CurrentEvents = ({ data }: Props) => {
   const search = useSearch({ from: '/films' });
 
-  if (!data || !data.events.length || !data.anniversaryImagePath) {
+  if (!data || !data.events.length) {
     return null;
   }
 

@@ -15,6 +15,7 @@ import {
   getFiltersConfig,
 } from '~/shared/configs/films-filters-config';
 import { FiltersSidebar } from '~/shared/components/filters/filters-sidebar';
+import { PageLayout } from '~/shared/components/layout/page-layout';
 
 export const Route = createFileRoute('/films')({
   validateSearch: (search) => {
@@ -83,7 +84,7 @@ function RootPageContainer() {
   const filtersCount = countObjectKeys(routeSearch, ['pageIndex']);
 
   return (
-    <div className="min-h-screen flex gap-5 p-5 w-full">
+    <PageLayout>
       <FilmsSection onToggleFilter={() => setIsSidebarOpen(true)} />
       <FiltersSidebar
         isLoading={isInitialDataLoading}
@@ -100,6 +101,6 @@ function RootPageContainer() {
         config={filtersConfig}
       />
       <Outlet />
-    </div>
+    </PageLayout>
   );
 }

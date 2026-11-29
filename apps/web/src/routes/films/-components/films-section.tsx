@@ -149,7 +149,15 @@ export const FilmsSection = ({ onToggleFilter }: FilmsSectionProps) => {
         itemLinkTo="/films/$id"
         data={mappedData}
         isFetching={isFetching}
-        onUpcomingItemClick={(item) => setSelectedFilmId(item.id)}
+        clickableParams={{
+          isClickable: (item) => item.upcoming,
+          onClick: (item) => setSelectedFilmId(item.id),
+        }}
+        itemBanner={{
+          label: 'Upcoming',
+          isVisible: (item) => item.upcoming,
+          styles: 'text-white bg-red-400',
+        }}
       />
       <Pagination
         total={data?.total}
