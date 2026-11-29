@@ -1,0 +1,136 @@
+{
+  "id": 534,
+  "title": "The Odyssey",
+  "releaseDate": "2026-07-17",
+  "type": "FILM",
+  "duration": 172,
+  "budget": 250000000,
+  "boxOffice": 1800000000,
+  "imagePath": "posters/the_odyssey.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    },
+    {
+      "title": "Fantasy",
+      "id": 2
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    },
+    {
+      "title": "Canada",
+      "id": 3
+    },
+    {
+      "title": "New Zealand",
+      "id": 15
+    },
+    {
+      "title": "Iceland",
+      "id": 34
+    }
+  ],
+  "studios": [
+    {
+      "title": "Universal Pictures",
+      "id": 13
+    },
+    {
+      "title": "Syncopy",
+      "id": 47
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://youtu.be/Mzw2ttJD2qQ?si=NGS-Fe_urOYr4z5D",
+      "order": 1,
+      "id": 343
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 1378,
+      "name": "Christopher Nolan",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 1378,
+      "name": "Christopher Nolan",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1378,
+      "name": "Christopher Nolan",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1381,
+      "name": "Emma Thomas",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 2035,
+      "name": "Ludwig Göransson",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1715,
+      "name": "Hoyte Van Hoytema",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 803,
+      "name": "Matt Damon",
+      "role": "ACTOR",
+      "details": "Odysseus"
+    },
+    {
+      "id": 990,
+      "name": "Robert Pattinson",
+      "role": "ACTOR",
+      "details": "Antinous"
+    },
+    {
+      "id": 1133,
+      "name": "Tom Holland",
+      "role": "ACTOR",
+      "details": "Telemachus"
+    },
+    {
+      "id": 64,
+      "name": "Anne Hathaway",
+      "role": "ACTOR",
+      "details": "Penelope"
+    },
+    {
+      "id": 186,
+      "name": "Charlize Theron",
+      "role": "ACTOR",
+      "details": "Calypso"
+    },
+    {
+      "id": 1201,
+      "name": "Zendaya",
+      "role": "ACTOR",
+      "details": "Athena"
+    }
+  ]
+}
