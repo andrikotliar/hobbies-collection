@@ -38,7 +38,7 @@ export const TriggerButton = ({
         ref={ref}
         onClick={onClick}
         className={clsx(
-          'peer relative w-full p-2.5 rounded-lg border border-slate-300 bg-transparent z-2 focus:outline-1',
+          'peer relative w-full p-2.5 leading-4 rounded-lg border border-slate-300 bg-transparent z-2 focus:outline-1',
           'focus:outline-sky-600 hover:border-slate-600',
           'disabled:select-none disabled:pointer-events-none disabled:cursor-default disabled:bg-slate-100',
           'read-only:cursor-pointer',

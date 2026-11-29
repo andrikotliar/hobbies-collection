@@ -5,7 +5,7 @@ import type { PageTopNavigationNavItem } from '~/shared/components/layout/page-t
 export const getFilmsPagesTopNavConfig = (location: ParsedLocation): PageTopNavigationNavItem[] => [
   {
     to: '/films',
-    title: 'Collection',
+    title: 'Films',
     icon: <FilmIcon />,
     isActive: location.pathname.includes('films') && !location.pathname.includes('stats'),
   },

@@ -56,7 +56,7 @@ export const ConsolePageList = <T extends DefaultListItem>({
 
   return (
     <div className="relative flex flex-col gap-5 grow w-full">
-      <div className="ml-auto">
+      <div className="flex gap-2">
         {typeof onSearch === 'function' && <ConsolePageListSearch onSearch={onSearch} />}
         {sorting && (
           <SortingPopup

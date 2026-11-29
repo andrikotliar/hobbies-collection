@@ -50,8 +50,8 @@ export const consoleMenuConfig: Record<string, MenuConfigItem> = {
       draftLevels: [DraftLevel.UPCOMING],
     },
     icon: <ClockIcon />,
-    bg: clsx('from-amber-800 to-amber-600'),
-    color: clsx('text-amber-800 hover:border-amber-800 hover:bg-amber-50'),
+    bg: clsx('from-cyan-800 to-cyan-600'),
+    color: clsx('text-cyan-800 hover:border-cyan-800 hover:bg-cyan-50'),
   },
   books: {
     id: 'books',
@@ -66,8 +66,8 @@ export const consoleMenuConfig: Record<string, MenuConfigItem> = {
     route: '/console/books',
     title: 'Planned Books',
     icon: <CalendarClockIcon />,
-    bg: clsx('from-emerald-600 to-emerald-400'),
-    color: clsx('text-emerald-600 hover:border-emerald-600 hover:bg-emerald-50'),
+    bg: clsx('from-green-600 to-green-400'),
+    color: clsx('text-green-600 hover:border-green-600 hover:bg-green-50'),
   },
   boardGames: {
     id: 'board-games',

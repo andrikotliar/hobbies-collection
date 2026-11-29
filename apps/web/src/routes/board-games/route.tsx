@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { PageLayout } from '~/shared/components/layout/page-layout';
 import { PageTitle } from '~/shared/components/layout/page-title';
 import { buildGetBoardGamesListQueryOptions } from '~/shared/helpers/query-options/board-games.options';
 
@@ -11,8 +12,8 @@ export const Route = createFileRoute('/board-games')({
 
 function RouteComponent() {
   return (
-    <div>
+    <PageLayout>
       <PageTitle>Board Games</PageTitle>
-    </div>
+    </PageLayout>
   );
 }

@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { PageLayout } from '~/shared/components/layout/page-layout';
 import { PageTitle } from '~/shared/components/layout/page-title';
 import { buildGetBooksListQueryOptions } from '~/shared/helpers/query-options/books.options';
 
@@ -11,8 +12,8 @@ export const Route = createFileRoute('/books')({
 
 function RouteComponent() {
   return (
-    <div>
+    <PageLayout>
       <PageTitle>Books</PageTitle>
-    </div>
+    </PageLayout>
   );
 }
