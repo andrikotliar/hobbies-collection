@@ -1,5 +1,4 @@
 import { Link, useLocation, type ParsedLocation } from '@tanstack/react-router';
-import styles from './page-top-navigation.module.css';
 import type { FileRoutesByTo } from '~/routeTree.gen';
 import clsx from 'clsx';
 
@@ -14,18 +13,24 @@ type PageTopNavigation = {
   getLinks: (location: ParsedLocation) => PageTopNavigationNavItem[];
 };
 
+const isActive = (location: ParsedLocation, link: PageTopNavigationNavItem) => {
+  return location.pathname === link.to || link.isActive;
+};
+
 export const PageTopNavigation = ({ getLinks }: PageTopNavigation) => {
   const location = useLocation();
 
   return (
-    <div className={styles.wrapper}>
+    <div className="w-full xl:w-fit flex items-center uppercase font-stretch-condensed">
       {getLinks(location).map((link) => (
         <Link
           to={link.to}
           key={link.to}
-          className={clsx(styles.link, {
-            [styles.link_active]: location.pathname === link.to || link.isActive,
-          })}
+          className={clsx(
+            'grow text-xs xl:grow-0 xl:text-base flex items-center justify-center gap-1 transition-colors text-center h-12 w-50 border border-sky-600',
+            'first:rounded-tl-lg first:rounded-bl-lg last:rounded-tr-lg last:rounded-br-lg',
+            isActive(location, link) ? 'bg-sky-600 text-white' : 'hover:bg-sky-600 text-sky-600',
+          )}
         >
           {link.icon}
           <span>{link.title}</span>

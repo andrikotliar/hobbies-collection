@@ -63,7 +63,7 @@ export const SortingPopup = ({
   };
 
   return (
-    <div className={styles.sorting_root_wrapper}>
+    <div className="shrink-0">
       <Button
         onClick={handleToggle}
         ref={sortingPopupButton}

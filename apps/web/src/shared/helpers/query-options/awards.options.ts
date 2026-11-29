@@ -1,7 +1,8 @@
 import { queryOptions } from '@tanstack/react-query';
 import { isNewItem } from '~/shared/helpers/is-new-item';
-import { api, queryKey } from '~/shared/services';
-import type { MixedId, QueryParams } from '~/shared/types';
+import { api, queryKey } from '~/shared/services/api';
+import type { QueryParams } from '~/shared/types/extract-params';
+import type { MixedId } from '~/shared/types/mixed-id';
 
 export const buildGetAwardQueryOptions = (id: MixedId) => {
   return queryOptions({

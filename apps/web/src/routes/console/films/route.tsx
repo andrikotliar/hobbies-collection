@@ -14,10 +14,10 @@ import {
   defaultAdminFilters,
   getAdminFiltersConfig,
 } from '~/shared/configs/get-admin-filters-config';
-import { FiltersSidebar } from '~/shared/components/filters-sidebar/filters-sidebar';
 import { buildGetFilmsAdminListQueryOptions } from '~/shared/helpers/query-options/films.options';
 import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
 import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
+import { FiltersSidebar } from '~/shared/components/filters/filters-sidebar';
 
 export const Route = createFileRoute('/console/films')({
   validateSearch: (search) => {

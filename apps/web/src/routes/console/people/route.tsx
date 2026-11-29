@@ -20,7 +20,7 @@ import { filterValues } from '~/shared/helpers/filter-values';
 import { ContentWithSidebar } from '~/shared/components/layout/content-with-sidebar';
 import { buildGetPeopleAdminListQueryOptions } from '~/shared/helpers/query-options/people.options';
 import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
-import { FiltersSidebar } from '~/shared/components/filters-sidebar/filters-sidebar';
+import { FiltersSidebar } from '~/shared/components/filters/filters-sidebar';
 import { ConsolePageList } from '~/shared/components/layout/console-page-list';
 
 const personDefaultValues = getEmptyFormValues<Input<typeof api.people.create>>({

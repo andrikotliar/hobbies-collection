@@ -3,7 +3,7 @@ import { InfoBlock } from './info-block';
 import type { api } from '~/shared/services/api';
 
 type Props = {
-  info: ApiResponse<typeof api.films.getList>['additionalInfo'];
+  info?: ApiResponse<typeof api.films.getList>['additionalInfo'];
 };
 
 export const AdditionalInfoSection = ({ info }: Props) => {

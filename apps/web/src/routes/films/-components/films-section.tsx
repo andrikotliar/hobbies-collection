@@ -1,22 +1,20 @@
-import styles from './films-section.module.css';
-import { AdditionalInfoSection, CurrentEvents } from './components/index.js';
 import { getRouteApi } from '@tanstack/react-router';
-import {
-  countObjectKeys,
-  buildGetFilmsListQueryOptions,
-  Pagination,
-  useDebouncedSearch,
-  type SortingParams,
-  PageHeaderFilters,
-  PageGrid,
-  PageTopNavigation,
-  getFilmsPagesTopNavConfig,
-} from '~/shared';
 import { useQuery } from '@tanstack/react-query';
 import type { ListOption } from '@hobbies-collection/shared';
-import { TrailerWindow } from './components';
 import { useMemo, useState } from 'react';
-import { getYearValue } from '../../-helpers';
+import { buildGetFilmsListQueryOptions } from '~/shared/helpers/query-options/films.options';
+import { useDebouncedSearch } from '~/shared/hooks/use-debounced-search';
+import type { SortingParams } from '~/shared/components/modals/sorting-popup';
+import { countObjectKeys } from '~/shared/helpers/count-keys';
+import { PageTopNavigation } from '~/shared/components/layout/page-top-navigation';
+import { getFilmsPagesTopNavConfig } from '~/shared/configs/films-pages-top-nav-config';
+import { PageHeaderFilters } from '~/shared/components/layout/page-header-filters';
+import { CurrentEvents } from '~/routes/films/-components/current-events';
+import { AdditionalInfoSection } from '~/routes/films/-components/additional-info-section';
+import { PageGrid } from '~/shared/components/layout/page-grid';
+import { Pagination } from '~/shared/components/layout/pagination';
+import { TrailerWindow } from '~/routes/films/-components/trailer-window';
+import { getYearValue } from '~/shared/helpers/get-year-value';
 
 const routeApi = getRouteApi('/films');
 
@@ -132,8 +130,8 @@ export const FilmsSection = ({ onToggleFilter }: FilmsSectionProps) => {
   const filterCount = countObjectKeys(searchParams, ['pageIndex', 'order', 'orderKey']);
 
   return (
-    <div className={styles.films_section}>
-      <div className={styles.header}>
+    <div className="relative w-full flex flex-col gap-5">
+      <div className="flex gap-5 flex-col xl:flex-row items-center justify-between flex-wrap">
         <PageTopNavigation getLinks={getFilmsPagesTopNavConfig} />
         <PageHeaderFilters
           sortingFieldsConfig={sortingFields}

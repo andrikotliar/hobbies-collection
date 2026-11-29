@@ -1,15 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { useFormContext } from 'react-hook-form';
 import type z from 'zod';
-import type { BookFormSchema } from '~/routes/console/books/-configs';
-import {
-  api,
-  buildGetBookSeriesQueryOptions,
-  Form,
-  Loader,
-  queryKey,
-  type MixedId,
-} from '~/shared';
+import { AppForm } from '~/shared/components/form/app-form';
+import { Loader } from '~/shared/components/ui/loader';
+import { buildGetBookSeriesQueryOptions } from '~/shared/helpers/query-options/books.options';
+import type { BookFormSchema } from '~/shared/schemas/book-form.schema';
+import { api, queryKey } from '~/shared/services/api';
+import type { MixedId } from '~/shared/types/mixed-id';
 
 type BookOrderSelectProps = {
   currentId: MixedId;
@@ -25,7 +22,7 @@ export const BookOrderSelect = ({ currentId, value }: BookOrderSelectProps) => {
 
   return (
     <>
-      <Form.AsyncSelect
+      <AppForm.AsyncSelect
         name="firstBookId"
         label="First book"
         optionsLoader={api.books.search}
@@ -33,7 +30,7 @@ export const BookOrderSelect = ({ currentId, value }: BookOrderSelectProps) => {
       />
       {isLoading && <Loader size={20} />}
       {firstBookId && !isLoading && (
-        <Form.OrderSelect name="seriesOrder" currentId={currentId} list={series} />
+        <AppForm.OrderSelect name="seriesOrder" currentId={currentId} list={series} />
       )}
     </>
   );

@@ -4,9 +4,10 @@ import {
   type ListOption,
 } from '@hobbies-collection/shared';
 import z from 'zod';
-import { getListOptions } from '~/shared/helpers';
-import { api } from '~/shared/services';
-import type { ApiResponse, FilterItem, QueryParams } from '~/shared/types';
+import { getListOptions } from '~/shared/helpers/get-list-options';
+import { api } from '~/shared/services/api';
+import type { ApiResponse, QueryParams } from '~/shared/types/extract-params';
+import type { FilterItem } from '~/shared/types/filter';
 
 export type BooksFiltersConfig = Pick<
   QueryParams<typeof api.books.getList>,

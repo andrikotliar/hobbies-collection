@@ -1,4 +1,4 @@
-import { SkeletonBlock } from '~/shared';
+import { SkeletonBlock } from '~/shared/components/ui/skeleton-block';
 import styles from './grid-skeleton.module.css';
 
 export const GridSkeleton = () => {

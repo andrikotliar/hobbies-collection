@@ -8,13 +8,13 @@ import { countObjectKeys } from '~/shared/helpers/count-keys';
 import { buildGetFilmsListQueryOptions } from '~/shared/helpers/query-options/films.options';
 import { APP_TITLE } from '~/shared/constants/app';
 import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
-import { FilmsSection } from '~/routes/films/-components/films-section/films-section';
-import { FiltersSidebar } from '~/shared/components/filters-sidebar/filters-sidebar';
+import { FilmsSection } from '~/routes/films/-components/films-section';
 import {
   filterDefaultValues,
   FiltersSchema,
   getFiltersConfig,
 } from '~/shared/configs/films-filters-config';
+import { FiltersSidebar } from '~/shared/components/filters/filters-sidebar';
 
 export const Route = createFileRoute('/films')({
   validateSearch: (search) => {

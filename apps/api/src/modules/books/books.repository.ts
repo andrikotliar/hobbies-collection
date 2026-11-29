@@ -10,7 +10,7 @@ import {
 } from '@hobbies-collection/shared';
 import { and, asc, eq, gt, ilike, inArray, or, sql } from 'drizzle-orm';
 import { books, booksAuthors, booksGenres, type Book } from '~/database/schema.js';
-import { mapBooksListFilters } from '~/modules/books/helpers/index.js';
+import { mapBooksListFilters } from '~/modules/books/helpers/map-books-list-filters.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
 import { sqlSearchQuery } from '~/shared/helpers/sql-search-query.js';
 import { updateTableRelations } from '~/shared/helpers/update-table-relations.js';

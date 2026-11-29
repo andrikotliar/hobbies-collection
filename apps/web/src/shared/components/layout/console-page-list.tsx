@@ -9,7 +9,7 @@ import type { GetDeleteMutationOptions } from '~/shared/types/delete-mutation-op
 import { ConsolePageListSearch } from '~/shared/components/layout/console-page-list-search';
 import { ConsolePageListContent } from '~/shared/components/layout/console-page-list-content';
 import type { ConsolePageListItemRow } from '~/shared/components/layout/console-page-list-item-row';
-import { FilterButton } from '~/shared/components/filter-button/filter-button';
+import { FilterButton } from '~/shared/components/filters/filter-button';
 
 type ListData<T extends DefaultListItem> = {
   list: T[];

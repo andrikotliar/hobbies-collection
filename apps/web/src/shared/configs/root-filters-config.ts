@@ -1,4 +1,5 @@
 import {
+  FilmType,
   GetFilmsListQuerySchema,
   type InitialDataResponse,
   type ListOption,

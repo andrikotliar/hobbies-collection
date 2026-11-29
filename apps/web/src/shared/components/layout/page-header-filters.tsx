@@ -1,9 +1,8 @@
-import { TextInput } from '~/shared/components/text-input/text-input';
-import styles from './page-header-filters.module.css';
 import { SearchIcon } from 'lucide-react';
-import { SortingPopup, type SortingParams } from '~/shared/components/sorting-popup/sorting-popup';
 import type { ListOption, SortingOrder } from '@hobbies-collection/shared';
-import { FilterButton } from '~/shared/components/filter-button/filter-button';
+import { FilterButton } from '~/shared/components/filters/filter-button';
+import { SortingPopup, type SortingParams } from '~/shared/components/modals/sorting-popup';
+import { TextInput } from '~/shared/components/controls/text-input';
 
 type PageHeaderFiltersProps<TSortingField extends ListOption<any>> = {
   onSearch: (event: React.ChangeEvent<HTMLInputElement>) => void;
@@ -28,11 +27,11 @@ export const PageHeaderFilters = <TSortingField extends ListOption<any>>({
   isSortingDisabled = false,
 }: PageHeaderFiltersProps<TSortingField>) => {
   return (
-    <div className={styles.page_header_filters}>
+    <div className="w-full flex justify-start xl:w-auto items-center relative xl:justify-end gap-2.5 grow p-1 overflow-hidden">
       <TextInput
         icon={<SearchIcon />}
         placeholder="Search films"
-        className={styles.search}
+        className="xl:max-w-md w-full max-md:has-[input:focus]:w-screen max-md:has-[input:focus]:shrink-0"
         onChange={onSearch}
         isClearable
       />

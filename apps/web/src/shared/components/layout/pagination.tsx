@@ -3,6 +3,15 @@ import clsx from 'clsx';
 import { buildPagination } from '~/shared/helpers/build-pagination';
 import { PAGE_LIMITS } from '@hobbies-collection/shared';
 
+type Props = {
+  currentPageIndex?: number;
+  total?: number;
+  onPageChange: (pageIndex: number) => void;
+  perPageCounter?: number;
+  totalLabel?: string;
+  wrapperClassName?: string;
+};
+
 type RangeParams = {
   currentPageIndex: number;
   total: number;
@@ -21,15 +30,6 @@ const getCurrentRangeEnd = ({ currentPageIndex, total, perPageCounter }: RangePa
   }
 
   return total;
-};
-
-type Props = {
-  currentPageIndex?: number;
-  total: number;
-  onPageChange: (pageIndex: number) => void;
-  perPageCounter: number;
-  totalLabel?: string;
-  wrapperClassName?: string;
 };
 
 export const Pagination = ({

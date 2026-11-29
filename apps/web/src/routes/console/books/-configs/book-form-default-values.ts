@@ -1,7 +1,7 @@
 import { NEW_ITEM_ID } from '@hobbies-collection/shared';
 import type z from 'zod';
-import type { BookFormInitialValue } from '~/routes/console/books/-components';
-import type { BookFormSchema } from './book-form-schema';
+import type { BookFormInitialValue } from '~/routes/console/books/-components/book-form';
+import type { BookFormSchema } from '~/shared/schemas/book-form.schema';
 
 export const getBookFormBaseDefaultValues = (): Omit<BookFormInitialValue, 'publicationYear'> & {
   publicationYear: number;

@@ -1,12 +1,11 @@
 import { type ComponentProps } from 'react';
-import styles from './page-layout.module.css';
 import clsx from 'clsx';
 
 type PageLayoutProps = ComponentProps<'div'>;
 
 export const PageLayout = ({ children, className, ...rest }: PageLayoutProps) => {
   return (
-    <div {...rest} className={clsx(styles.page_layout, className)}>
+    <div {...rest} className={clsx('max-md:min-h-screen flex gap-5 p-5 w-full', className)}>
       {children}
     </div>
   );

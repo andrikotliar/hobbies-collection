@@ -4,9 +4,8 @@ import { DonutChart } from '~/shared/components/ui/donut-chart';
 import { useMemo } from 'react';
 import { buildGetFilmsStatsQueryOptions } from '~/shared/helpers/query-options/films.options';
 import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
-import { PageTopNavigation } from '~/shared/components/page-top-navigation/page-top-navigation';
+import { PageTopNavigation } from '~/shared/components/layout/page-top-navigation';
 import { getFilmsPagesTopNavConfig } from '~/shared/configs/films-pages-top-nav-config';
-import { ChartsGrid } from '~/routes/films_/stats/-components/charts-grid';
 
 export const Route = createFileRoute('/films_/stats')({
   component: RouteComponent,
@@ -31,7 +30,7 @@ function RouteComponent() {
   return (
     <div className="w-full p-5">
       <PageTopNavigation getLinks={getFilmsPagesTopNavConfig} />
-      <ChartsGrid>
+      <div className="grid gap-5 mt-5 grid-cols-[repeat(auto-fit,minmax(280px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(500px,1fr))]">
         {charts.map((chart) => (
           <DonutChart
             data={chart.stats}
@@ -40,7 +39,7 @@ function RouteComponent() {
             key={chart.block}
           />
         ))}
-      </ChartsGrid>
+      </div>
     </div>
   );
 }

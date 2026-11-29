@@ -14,12 +14,14 @@ import {
   PAGE_LIMITS,
   type FilmStatsResponse,
 } from '@hobbies-collection/shared';
-import { mapFilmDetails, mapAdminFilmDetails, mapCompleteDataList } from './helpers/index.js';
 import type { FilmCollection } from '~/database/schema.js';
 import type { Timestamps } from '~/modules/films/types.js';
 import type { Deps } from '~/shared/types/deps.js';
 import { throwIfNotFound } from '~/shared/helpers/throw-if-not-found.js';
 import { BadRequestException } from '~/shared/exceptions/bad-request.js';
+import { mapFilmDetails } from '~/modules/films/helpers/map-film-details.js';
+import { mapAdminFilmDetails } from '~/modules/films/helpers/map-admin-fim-details.js';
+import { mapCompleteDataList } from '~/modules/films/helpers/map-complete-data-list.js';
 
 type GenericOption = {
   id: number;

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
-import { buildGetFilmQueryOptions } from '~/shared';
-import { FilmDrawer } from '~/shared/components/film-drawer/film-drawer';
+import { FilmDrawer } from '~/shared/components/drawers/film/film-drawer';
+import { buildGetFilmQueryOptions } from '~/shared/helpers/query-options/films.options';
 
 export const Route = createFileRoute('/films/$id')({
   component: RouteComponent,

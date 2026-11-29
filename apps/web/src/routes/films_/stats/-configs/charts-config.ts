@@ -1,7 +1,7 @@
 import { defineChart } from '@tanstack/charts';
 import { geoShape } from '@tanstack/charts/geo';
 import { geoEqualEarth } from 'd3-geo';
-import { getWorldLand, getWorldSphere } from '../-helpers';
+import { getWorldLand, getWorldSphere } from '~/routes/films_/stats/-helpers/get-country-atlas';
 
 const projection = {
   type: geoEqualEarth,

@@ -5,28 +5,21 @@ import {
 } from '@hobbies-collection/shared';
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import type z from 'zod';
-import {
-  DescriptionEditor,
-  getFormTitle,
-  useFormModal,
-  validateLanguage,
-} from '~/routes/console/-shared';
-import { BookOrderSelect } from '~/routes/console/books/-components/book-order-select/book-order-select';
-import { BookFormSchema, getBookFormFullDefaultValues } from '~/routes/console/books/-configs';
-import {
-  Form,
-  isNewItem,
-  queryKey,
-  api,
-  type ApiResponse,
-  type FormComponentProps,
-  type MixedId,
-  buildGetUserDataQueryOptions,
-  Loader,
-  uploadImage,
-  getObjectsDiff,
-  buildGetInitialDataQueryOptions,
-} from '~/shared';
+import { BookOrderSelect } from '~/routes/console/books/-components/book-order-select';
+import { getBookFormFullDefaultValues } from '~/routes/console/books/-configs/book-form-default-values';
+import { AppForm } from '~/shared/components/form/app-form';
+import { Loader } from '~/shared/components/ui/loader';
+import { useFormModal } from '~/shared/context/form-modal-context';
+import { getFormTitle } from '~/shared/helpers/get-form-title';
+import { getObjectsDiff } from '~/shared/helpers/get-objects-diff';
+import { isNewItem } from '~/shared/helpers/is-new-item';
+import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
+import { uploadImage } from '~/shared/helpers/upload-image';
+import { BookFormSchema } from '~/shared/schemas/book-form.schema';
+import { api, queryKey } from '~/shared/services/api';
+import type { ApiResponse } from '~/shared/types/extract-params';
+import type { FormComponentProps } from '~/shared/types/form-component-props';
+import type { MixedId } from '~/shared/types/mixed-id';
 
 export type BookFormInitialValue = Omit<
   ApiResponse<typeof api.books.getAdminList>['list'][number],
@@ -35,14 +28,11 @@ export type BookFormInitialValue = Omit<
   id: MixedId;
 };
 
-type BookFormProps = FormComponentProps<BookFormInitialValue>;
-
 const bookReadStatusOptions = convertEnumValuesToOption(Object.values(BookReadStatus));
 
-export const BookForm = ({ values }: BookFormProps) => {
+export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) => {
   const { onClose } = useFormModal();
   const { data: initialData } = useSuspenseQuery(buildGetInitialDataQueryOptions());
-  const { data: user } = useQuery(buildGetUserDataQueryOptions());
   const { data: defaultValues, isLoading } = useQuery({
     queryKey: queryKey('books.getEditableBook', values.id),
     queryFn: async () => {
@@ -61,8 +51,6 @@ export const BookForm = ({ values }: BookFormProps) => {
 
   const { isPending, mutate } = useMutation({
     mutationFn: async (formData: z.infer<typeof BookFormSchema>) => {
-      validateLanguage(formData.description, user);
-
       const imagePath = await uploadImage({
         image: formData.imagePath,
         title: formData.title,
@@ -119,21 +107,20 @@ export const BookForm = ({ values }: BookFormProps) => {
   }
 
   return (
-    <Form
+    <AppForm
       defaultValues={defaultValues}
       schema={BookFormSchema}
       onSubmit={mutate}
       title={getFormTitle(values, 'Book')}
       isLoading={isPending}
     >
-      <Form.TextInput name="title" label="Title" />
-      <Form.FileInput name="imagePath" label="Cover" />
-      <Form.RatingInput name="rating" label="Rating" size={3} />
-      <DescriptionEditor name="description" label="Description" />
-      <Form.Select name="genres" label="Genres" isMulti options={initialData.options.genres} />
-      <Form.TextInput name="publicationYear" label="Publication year" type="number" />
-      <Form.TextInput name="pagesNumber" label="Pages number" type="number" />
-      <Form.AsyncSelect
+      <AppForm.TextInput name="title" label="Title" />
+      <AppForm.FileInput name="imagePath" label="Cover" />
+      <AppForm.RatingInput name="rating" label="Rating" size={3} />
+      <AppForm.Select name="genres" label="Genres" isMulti options={initialData.options.genres} />
+      <AppForm.TextInput name="publicationYear" label="Publication year" type="number" />
+      <AppForm.TextInput name="pagesNumber" label="Pages number" type="number" />
+      <AppForm.AsyncSelect
         name="authors"
         label="Authors"
         optionsLoader={api.people.search}
@@ -142,14 +129,14 @@ export const BookForm = ({ values }: BookFormProps) => {
         onCreateOption={(value) => createNewPerson({ value })}
         isMulti
       />
-      <Form.AsyncSelect
+      <AppForm.AsyncSelect
         name="readingOrder"
         label="Reading order"
         optionsLoader={api.books.getReadingOrder}
         queryKeyParams={{ key: 'searchReadingOrder' }}
       />
-      <Form.Select name="status" label="Status" options={bookReadStatusOptions} />
+      <AppForm.Select name="status" label="Status" options={bookReadStatusOptions} />
       <BookOrderSelect currentId={values.id} value={defaultValues?.firstBookId} />
-    </Form>
+    </AppForm>
   );
 };

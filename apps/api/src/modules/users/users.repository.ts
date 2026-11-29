@@ -52,7 +52,7 @@ export class UsersRepository {
       });
   }
 
-  createSession(payload: UserSession) {
+  createSession(payload: Omit<UserSession, 'id' | 'createdAt' | 'updatedAt'>) {
     return getFirstValue(
       this.deps.db
         .insert(usersSessions)

@@ -4,12 +4,12 @@ import { RefreshCcwIcon, SearchIcon, XIcon } from 'lucide-react';
 import { BLOCKING_SCROLL_CLASS_NAME } from '~/shared/constants/app';
 import type { FilterItem } from '~/shared/types/filter';
 import { FormProvider, type DefaultValues } from 'react-hook-form';
-import { useFiltersForm } from '~/shared/components/filters-sidebar/hooks/use-filters-form';
 import { defineCssProperties } from '~/shared/helpers/define-css-properties';
 import type z from 'zod';
 import { TextInput } from '~/shared/components/controls/text-input';
-import { FilterOptions } from '~/shared/components/filters-sidebar/filter-option-variants';
 import { Button } from '~/shared/components/controls/button';
+import { useFiltersForm } from '~/shared/hooks/use-filters-form';
+import { FilterOptions } from '~/shared/components/filters/filter-option-variants';
 
 type Props<TDefaultValues extends Record<string, any>, TSchema extends z.ZodType> = {
   isOpen: boolean;
@@ -83,15 +83,18 @@ export const FiltersSidebar = <
       style={cssProperties}
     >
       <FormProvider {...filtersForm}>
-        <div className={styles.search_wrapper}>
+        <div className="flex items-center h-15 px-2.5 bg-slate-100">
           <TextInput
             onChange={searchFilter}
             icon={<SearchIcon />}
             placeholder="Search filter or group"
           />
         </div>
-        <form onSubmit={filtersForm.handleSubmit(handleSubmit)} className={styles.filters}>
-          <div className={styles.filter_groups}>
+        <form
+          onSubmit={filtersForm.handleSubmit(handleSubmit)}
+          className="flex flex-col h-[calc(100%-60px)] overflow-hidden bg-white"
+        >
+          <div className="flex flex-col gap-5 p-5 overflow-y-auto h-full">
             {filteredConfig.length === 0 && <div>No config values found</div>}
 
             {filteredConfig.map((filter) => {
@@ -102,7 +105,7 @@ export const FiltersSidebar = <
               return <FilterOptions filter={filter} key={filter.title} />;
             })}
           </div>
-          <div className={styles.controls}>
+          <div className="flex flex-col w-full gap-2.5 mt-auto p-5 pr-15 md:pr-5">
             <Button icon={<SearchIcon />} type="submit">
               Search
             </Button>

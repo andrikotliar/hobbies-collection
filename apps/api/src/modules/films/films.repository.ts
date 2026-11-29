@@ -8,7 +8,6 @@ import {
   type SortingOrder,
   type UpdateFilmInput,
 } from '@hobbies-collection/shared';
-import { mapListFilters, type PlainFilmFilters } from '~/modules/films/helpers/index.js';
 import {
   and,
   asc,
@@ -50,6 +49,7 @@ import { getLatestEntriesFilter } from '~/shared/helpers/get-latest-entries-filt
 import { thisDateReleaseSql } from '~/shared/helpers/this-date-release-sql.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
 import { updateTableRelations } from '~/shared/helpers/update-table-relations.js';
+import { mapListFilters, type PlainFilmFilters } from '~/modules/films/helpers/map-list-filters.js';
 
 type FilterLevel = 'public' | 'admin';
 

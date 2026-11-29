@@ -2,22 +2,25 @@ import { BooksAdminListQueryParamsSchema, type ListOption } from '@hobbies-colle
 import { mutationOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ContentWithSidebar, List, useFormModal, withFormModal } from '~/routes/console/-shared';
-import { BookForm } from '~/routes/console/books/-components';
-import { getBookFormBaseDefaultValues } from '~/routes/console/books/-configs';
+import type z from 'zod';
+import { BookForm } from '~/routes/console/books/-components/book-form';
+import { getBookFormBaseDefaultValues } from '~/routes/console/books/-configs/book-form-default-values';
+import { FiltersSidebar } from '~/shared/components/filters/filters-sidebar';
+import { ConsolePageList } from '~/shared/components/layout/console-page-list';
+import { ContentWithSidebar } from '~/shared/components/layout/content-with-sidebar';
+import type { SortingParams } from '~/shared/components/modals/sorting-popup';
 import {
-  api,
   booksAdminFiltersDefaultConfig,
   BooksAdminFiltersSchema,
-  buildGetBooksAdminListQueryOptions,
-  buildGetInitialDataQueryOptions,
-  countObjectKeys,
-  FiltersSidebar,
-  filterValues,
   getBooksAdminFiltersConfig,
-  queryKey,
-  type SortingParams,
-} from '~/shared';
+} from '~/shared/configs/books-filters-config';
+import { useFormModal } from '~/shared/context/form-modal-context';
+import { countObjectKeys } from '~/shared/helpers/count-keys';
+import { filterValues } from '~/shared/helpers/filter-values';
+import { buildGetBooksAdminListQueryOptions } from '~/shared/helpers/query-options/books.options';
+import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
+import { withFormModal } from '~/shared/helpers/with-form-modal';
+import { api, queryKey } from '~/shared/services/api';
 
 export const Route = createFileRoute('/console/books')({
   validateSearch: (search) => BooksAdminListQueryParamsSchema.parse(search),
@@ -86,7 +89,7 @@ function RouteComponent() {
 
   const filtersCount = countObjectKeys(search, ['order', 'orderKey', 'pageIndex', 'q']);
 
-  const submitFilter: React.ComponentProps<typeof FiltersSidebar>['onSubmit'] = (data) => {
+  const submitFilter = (data: z.infer<typeof BooksAdminFiltersSchema>) => {
     const filledOptions = filterValues(data);
     navigate({
       search: (prev) => ({
@@ -130,7 +133,7 @@ function RouteComponent() {
         heightReducer="60px"
         topPositionMargin="80px"
       />
-      <List
+      <ConsolePageList
         data={data}
         isFetching={isLoading}
         getDeleteMutationOptions={getDeleteMutationOptions}
