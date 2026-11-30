@@ -52,6 +52,10 @@
     "id": 17
   },
   {
+    "title": "Iceland",
+    "id": 34
+  },
+  {
     "title": "Ireland",
     "id": 25
   },
@@ -114,17 +118,5 @@
   {
     "title": "Thailand",
     "id": 21
-  },
-  {
-    "title": "Turkey",
-    "id": 29
-  },
-  {
-    "title": "UK",
-    "id": 2
-  },
-  {
-    "title": "USA",
-    "id": 1
   }
 ]

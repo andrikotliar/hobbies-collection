@@ -1,0 +1,108 @@
+{
+  "id": 427,
+  "title": "Moana 2",
+  "releaseDate": "2024-11-27",
+  "type": "ANIMATION",
+  "duration": 100,
+  "budget": 150000000,
+  "boxOffice": 1000000000,
+  "imagePath": "posters/moana_2.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Adventures",
+      "id": 3
+    },
+    {
+      "title": "Fantasy",
+      "id": 2
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Canada",
+      "id": 3
+    }
+  ],
+  "studios": [
+    {
+      "title": "Walt Disney Pictures",
+      "id": 1
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=hDZ7y8RP5HE&pp=ygUPbW9hbmEgMiB0cmFpbGVy",
+      "order": 1,
+      "id": 428
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3065,
+      "name": "David G. Derrick Jr.",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3066,
+      "name": "Jason Hand",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3067,
+      "name": "Dana Ledoux Miller",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 2388,
+      "name": "Jared Bush",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3067,
+      "name": "Dana Ledoux Miller",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3068,
+      "name": "Christina Chen",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 2395,
+      "name": "Yvett Merino",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1968,
+      "name": "Mark Mancina",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3061,
+      "name": "Auli'i Cravalho",
+      "role": "ACTOR",
+      "details": "Moana"
+    },
+    {
+      "id": 314,
+      "name": "Dwayne Johnson",
+      "role": "ACTOR",
+      "details": "Maui"
+    }
+  ]
+}
