@@ -1,8 +1,9 @@
+import { NEW_ITEM_ID } from '@hobbies-collection/shared';
 import type z from 'zod';
 import type { BookFormSchema } from '~/shared/schemas/book-form.schema';
 
 export const getBookFormBaseDefaultValues = () => ({
-  id: 'new' as const,
+  id: NEW_ITEM_ID,
   title: '',
   imagePath: null,
   publicationYear: new Date().getFullYear(),

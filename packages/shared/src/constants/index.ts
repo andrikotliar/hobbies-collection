@@ -5,7 +5,7 @@ export const PAGE_LIMITS = {
   booksList: 48,
   boardGames: 48,
 } as const;
-export const NEW_ITEM_ID = 'new';
+export const NEW_ITEM_ID = 'new' as const;
 
 export const SANITIZE_CONFIG = {
   allowedTags: [
