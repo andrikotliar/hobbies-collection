@@ -5,11 +5,12 @@ import { CommonListQuerySchema } from '@hobbies-collection/shared';
 import { getEmptyFormValues } from '~/shared/helpers/get-empty-form-values';
 import type { Input } from '~/shared/types/extract-params';
 import { api, queryKey } from '~/shared/services/api';
-import { getCollectionsListQueryOptions } from '~/shared/helpers/query-options/collections/get-collections-list-query-options';
 import { withFormModal } from '~/shared/helpers/with-form-modal';
 import { CollectionForm } from '~/routes/console/collections/-components/collection-form';
 import { useFormModal } from '~/shared/context/form-modal-context';
 import { ConsolePageList } from '~/shared/components/layout/console-page-list';
+import { buildGetCollectionsListQueryOptions } from '~/shared/helpers/query-options/collections.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 
 const collectionFormDefaultValues = getEmptyFormValues<Input<typeof api.collections.create>>({
   title: '',
@@ -19,7 +20,7 @@ const collectionFormDefaultValues = getEmptyFormValues<Input<typeof api.collecti
 export const Route = createFileRoute('/console/collections')({
   validateSearch: (search) => CommonListQuerySchema.parse(search),
   loader: async ({ context: { queryClient }, location }) => {
-    await queryClient.ensureQueryData(getCollectionsListQueryOptions(location.search));
+    await queryClient.ensureQueryData(buildGetCollectionsListQueryOptions(location.search));
   },
   component: withFormModal(CollectionForm, PageContainer),
   staticData: {
@@ -29,7 +30,7 @@ export const Route = createFileRoute('/console/collections')({
   head: () => ({
     meta: [
       {
-        title: 'Collections - Films Collection',
+        title: buildMetaTitle('Collections'),
       },
     ],
   }),
@@ -48,7 +49,7 @@ const getDeleteMutationsOptions = () => {
 
 function PageContainer() {
   const search = Route.useSearch();
-  const { data, isFetching } = useQuery(getCollectionsListQueryOptions(search));
+  const { data, isFetching } = useQuery(buildGetCollectionsListQueryOptions(search));
   const { onOpen } = useFormModal();
   const navigate = Route.useNavigate();
 

@@ -8,7 +8,11 @@ import {
 import type { Deps } from '~/shared/types/deps.js';
 
 export class CollectionEventsService {
-  constructor(private readonly deps: Deps<'collectionEventsRepository' | 'inMemoryCacheService'>) {
+  constructor(
+    private readonly deps: Deps<
+      'collectionEventsRepository' | 'inMemoryCacheService' | 'storageService'
+    >,
+  ) {
     deps.inMemoryCacheService.setDefaultValue('todayEvents', {
       dateCode: 0,
       events: null,
@@ -53,7 +57,10 @@ export class CollectionEventsService {
       events,
     });
 
-    return events;
+    return events.map((event) => ({
+      ...event,
+      imagePath: this.deps.storageService.constructFullObjectPath(event.imagePath),
+    }));
   }
 
   async createEvent(input: CreateCollectionEventInput) {

@@ -5,11 +5,12 @@ import { CommonListQuerySchema } from '@hobbies-collection/shared';
 import { getEmptyFormValues } from '~/shared/helpers/get-empty-form-values';
 import type { Input } from '~/shared/types/extract-params';
 import { api, queryKey } from '~/shared/services/api';
-import { getCountriesListQueryOptions } from '~/shared/helpers/query-options/countries/get-countries-list-query-options';
 import { withFormModal } from '~/shared/helpers/with-form-modal';
 import { useFormModal } from '~/shared/context/form-modal-context';
 import { ConsolePageList } from '~/shared/components/layout/console-page-list';
 import { CountryForm } from './-components/country-form';
+import { buildGetCountriesListQueryOptions } from '~/shared/helpers/query-options/countries.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 
 const countryDefaultValues = getEmptyFormValues<Input<typeof api.countries.create>>({
   title: '',
@@ -18,7 +19,7 @@ const countryDefaultValues = getEmptyFormValues<Input<typeof api.countries.creat
 export const Route = createFileRoute('/console/countries')({
   validateSearch: (search) => CommonListQuerySchema.parse(search),
   loader: async ({ context: { queryClient }, location }) => {
-    return await queryClient.ensureQueryData(getCountriesListQueryOptions(location.search));
+    return await queryClient.ensureQueryData(buildGetCountriesListQueryOptions(location.search));
   },
   component: withFormModal(CountryForm, PageContainer),
   staticData: {
@@ -28,7 +29,7 @@ export const Route = createFileRoute('/console/countries')({
   head: () => ({
     meta: [
       {
-        title: 'Countries - Films Collection',
+        title: buildMetaTitle('Countries'),
       },
     ],
   }),
@@ -48,7 +49,7 @@ const getDeleteMutationOptions = () => {
 
 function PageContainer() {
   const search = Route.useSearch();
-  const { data, isFetching } = useQuery(getCountriesListQueryOptions(search));
+  const { data, isFetching } = useQuery(buildGetCountriesListQueryOptions(search));
   const { onOpen } = useFormModal();
   const navigate = Route.useNavigate();
 

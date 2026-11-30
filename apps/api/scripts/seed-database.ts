@@ -179,9 +179,11 @@ const seedFilms = async () => {
 
 const run = async () => {
   await seedFilms();
+  process.exit(0);
 };
 
 run().catch((error) => {
-  logger.error(error);
+  // eslint-disable-next-line
+  console.log(error);
   process.exit(1);
 });

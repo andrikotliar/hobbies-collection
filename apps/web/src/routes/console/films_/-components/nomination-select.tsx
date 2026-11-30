@@ -4,13 +4,13 @@ import type z from 'zod';
 import { PlusIcon, TrashIcon } from 'lucide-react';
 import { useMemo } from 'react';
 import type { FilmFormSchema } from '~/shared/schemas/film-form.schema';
-import { getNominationsByAwardQueryOptions } from '~/shared/helpers/query-options/awards/get-nominations-by-award-query-options';
 import { api, queryKey } from '~/shared/services/api';
 import { FieldError } from '~/shared/components/ui/field-error';
 import { Loader } from '~/shared/components/ui/loader';
 import { AppForm } from '~/shared/components/form/app-form';
 import { Button } from '~/shared/components/controls/button';
 import { autoDetectShouldIncludeActor } from '~/shared/helpers/auto-detect-should-include-actor';
+import { buildGetNominationsByAwardQueryOptions } from '~/shared/helpers/query-options/awards.options';
 
 type Props = {
   index: number;
@@ -30,7 +30,9 @@ export const NominationSelect = ({ index }: Props) => {
 
   const currentAward = awards[index];
 
-  const { data, isLoading } = useQuery(getNominationsByAwardQueryOptions(currentAward.awardId));
+  const { data, isLoading } = useQuery(
+    buildGetNominationsByAwardQueryOptions(currentAward.awardId),
+  );
 
   const includeActorsMap = useMemo(() => {
     const map: Record<number, boolean> = {};

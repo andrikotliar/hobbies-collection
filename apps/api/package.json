@@ -11,8 +11,8 @@
     "start": "node dist/server.js",
     "db:gen": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
     "db:seed": "tsx scripts/seed-database",
+    "gen:pwd": "tsx scripts/create-password",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --quiet --ext .ts"
   },

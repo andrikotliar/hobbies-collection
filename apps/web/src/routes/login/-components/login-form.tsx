@@ -4,7 +4,7 @@ import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useMutation } from '@tanstack/react-query';
 import type { Input } from '~/shared/types/extract-params';
 import { api } from '~/shared/services/api';
-import { LOGIN_BLOCK_KEY } from '~/shared/constants/app';
+import { EXPIRATION_TIME_KEY, LOGIN_BLOCK_KEY } from '~/shared/constants/app';
 import { AppForm } from '~/shared/components/form/app-form';
 import { Logo } from '~/shared/components/ui/logo';
 
@@ -22,8 +22,13 @@ export const LoginForm = () => {
       return api.auth.login({ input });
     },
     onSuccess: (result) => {
-      if (result.id) {
+      if (result.expiresAt) {
+        localStorage.setItem(EXPIRATION_TIME_KEY, result.expiresAt.toString());
+      }
+
+      if (result.userId) {
         localStorage.setItem(LOGIN_BLOCK_KEY, 'true');
+
         if (search.from && search.from.includes('console')) {
           navigate({ to: search.from, replace: true });
           return;

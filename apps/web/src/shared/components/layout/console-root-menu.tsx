@@ -20,7 +20,7 @@ export const ConsoleRootMenu = () => {
                   to={menuItem.route}
                   className={clsx(
                     'text-white flex flex-col items-center justify-center gap-2.5 w-full h-30 shrink-0 rounded-lg text-center',
-                    'transition-shadow shadow-md hover:shadow-xl',
+                    'transition-shadow shadow-md hover:shadow-2xl',
                     `bg-linear-to-br from-(--gradient-from-color) to-(--gradient-to-color)`,
                     menuItem.bg,
                   )}

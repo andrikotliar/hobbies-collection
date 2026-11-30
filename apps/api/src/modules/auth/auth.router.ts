@@ -35,7 +35,7 @@ export const authRouter = createRouter(contracts.auth, {
       cookiesService.setCookie('SESSION_ID', data.sessionId);
 
       return {
-        data: { id: data.id },
+        data: { userId: data.id, expiresAt: data.expiresAt },
       };
     },
   },
@@ -62,7 +62,7 @@ export const authRouter = createRouter(contracts.auth, {
       cookiesService.setCookie('REFRESH_TOKEN', data.refreshToken);
 
       return {
-        data: { id: data.id },
+        data: { userId: data.id, expiresAt: data.expiresAt },
       };
     },
   },

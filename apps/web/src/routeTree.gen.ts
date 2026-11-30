@@ -10,30 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteRouteImport } from './routes/login/route'
+import { Route as FilmsRouteRouteImport } from './routes/films/route'
 import { Route as ConsoleRouteRouteImport } from './routes/console/route'
 import { Route as BooksRouteRouteImport } from './routes/books/route'
 import { Route as BoardGamesRouteRouteImport } from './routes/board-games/route'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as ConsoleIndexRouteImport } from './routes/console/index'
-import { Route as HomeIndexRouteImport } from './routes/_home/index'
-import { Route as FilmsStatsRouteRouteImport } from './routes/films/stats/route'
+import { Route as FilmsIdRouteImport } from './routes/films/$id'
+import { Route as BooksIdRouteImport } from './routes/books/$id'
+import { Route as FilmsStatsRouteRouteImport } from './routes/films_/stats/route'
 import { Route as ConsoleUserRouteRouteImport } from './routes/console/user/route'
 import { Route as ConsoleStudiosRouteRouteImport } from './routes/console/studios/route'
 import { Route as ConsoleSessionsRouteRouteImport } from './routes/console/sessions/route'
 import { Route as ConsolePeopleRouteRouteImport } from './routes/console/people/route'
-import { Route as ConsoleHobbiesRouteRouteImport } from './routes/console/hobbies/route'
 import { Route as ConsoleGenresRouteRouteImport } from './routes/console/genres/route'
 import { Route as ConsoleFilmsRouteRouteImport } from './routes/console/films/route'
 import { Route as ConsoleCountriesRouteRouteImport } from './routes/console/countries/route'
 import { Route as ConsoleCollectionsRouteRouteImport } from './routes/console/collections/route'
 import { Route as ConsoleCollectionEventsRouteRouteImport } from './routes/console/collection-events/route'
+import { Route as ConsoleBooksRouteRouteImport } from './routes/console/books/route'
+import { Route as ConsoleBoardGamesRouteRouteImport } from './routes/console/board-games/route'
 import { Route as ConsoleAwardsRouteRouteImport } from './routes/console/awards/route'
-import { Route as ConsoleHobbiesIdRouteImport } from './routes/console/hobbies_/$id'
 import { Route as ConsoleFilmsIdRouteImport } from './routes/console/films_/$id'
+import { Route as ConsoleBooksIdRouteImport } from './routes/console/books/$id'
+import { Route as ConsoleBoardGamesIdRouteImport } from './routes/console/board-games/$id'
 import { Route as ConsoleAwardsIdRouteImport } from './routes/console/awards_/$id'
+import { Route as ConsoleFilmsViewIdRouteImport } from './routes/console/films/view/$id'
 
 const LoginRouteRoute = LoginRouteRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FilmsRouteRoute = FilmsRouteRouteImport.update({
+  id: '/films',
+  path: '/films',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConsoleRouteRoute = ConsoleRouteRouteImport.update({
@@ -51,18 +62,28 @@ const BoardGamesRouteRoute = BoardGamesRouteRouteImport.update({
   path: '/board-games',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConsoleIndexRoute = ConsoleIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => ConsoleRouteRoute,
 } as any)
-const HomeIndexRoute = HomeIndexRouteImport.update({
-  id: '/_home/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
+const FilmsIdRoute = FilmsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => FilmsRouteRoute,
+} as any)
+const BooksIdRoute = BooksIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => BooksRouteRoute,
 } as any)
 const FilmsStatsRouteRoute = FilmsStatsRouteRouteImport.update({
-  id: '/films/stats',
+  id: '/films_/stats',
   path: '/films/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
@@ -84,11 +105,6 @@ const ConsoleSessionsRouteRoute = ConsoleSessionsRouteRouteImport.update({
 const ConsolePeopleRouteRoute = ConsolePeopleRouteRouteImport.update({
   id: '/people',
   path: '/people',
-  getParentRoute: () => ConsoleRouteRoute,
-} as any)
-const ConsoleHobbiesRouteRoute = ConsoleHobbiesRouteRouteImport.update({
-  id: '/hobbies',
-  path: '/hobbies',
   getParentRoute: () => ConsoleRouteRoute,
 } as any)
 const ConsoleGenresRouteRoute = ConsoleGenresRouteRouteImport.update({
@@ -117,14 +133,19 @@ const ConsoleCollectionEventsRouteRoute =
     path: '/collection-events',
     getParentRoute: () => ConsoleRouteRoute,
   } as any)
+const ConsoleBooksRouteRoute = ConsoleBooksRouteRouteImport.update({
+  id: '/books',
+  path: '/books',
+  getParentRoute: () => ConsoleRouteRoute,
+} as any)
+const ConsoleBoardGamesRouteRoute = ConsoleBoardGamesRouteRouteImport.update({
+  id: '/board-games',
+  path: '/board-games',
+  getParentRoute: () => ConsoleRouteRoute,
+} as any)
 const ConsoleAwardsRouteRoute = ConsoleAwardsRouteRouteImport.update({
   id: '/awards',
   path: '/awards',
-  getParentRoute: () => ConsoleRouteRoute,
-} as any)
-const ConsoleHobbiesIdRoute = ConsoleHobbiesIdRouteImport.update({
-  id: '/hobbies_/$id',
-  path: '/hobbies/$id',
   getParentRoute: () => ConsoleRouteRoute,
 } as any)
 const ConsoleFilmsIdRoute = ConsoleFilmsIdRouteImport.update({
@@ -132,159 +153,211 @@ const ConsoleFilmsIdRoute = ConsoleFilmsIdRouteImport.update({
   path: '/films/$id',
   getParentRoute: () => ConsoleRouteRoute,
 } as any)
+const ConsoleBooksIdRoute = ConsoleBooksIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ConsoleBooksRouteRoute,
+} as any)
+const ConsoleBoardGamesIdRoute = ConsoleBoardGamesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ConsoleBoardGamesRouteRoute,
+} as any)
 const ConsoleAwardsIdRoute = ConsoleAwardsIdRouteImport.update({
   id: '/awards_/$id',
   path: '/awards/$id',
   getParentRoute: () => ConsoleRouteRoute,
 } as any)
+const ConsoleFilmsViewIdRoute = ConsoleFilmsViewIdRouteImport.update({
+  id: '/view/$id',
+  path: '/view/$id',
+  getParentRoute: () => ConsoleFilmsRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
   '/board-games': typeof BoardGamesRouteRoute
-  '/books': typeof BooksRouteRoute
+  '/books': typeof BooksRouteRouteWithChildren
   '/console': typeof ConsoleRouteRouteWithChildren
+  '/films': typeof FilmsRouteRouteWithChildren
   '/login': typeof LoginRouteRoute
   '/console/awards': typeof ConsoleAwardsRouteRoute
+  '/console/board-games': typeof ConsoleBoardGamesRouteRouteWithChildren
+  '/console/books': typeof ConsoleBooksRouteRouteWithChildren
   '/console/collection-events': typeof ConsoleCollectionEventsRouteRoute
   '/console/collections': typeof ConsoleCollectionsRouteRoute
   '/console/countries': typeof ConsoleCountriesRouteRoute
-  '/console/films': typeof ConsoleFilmsRouteRoute
+  '/console/films': typeof ConsoleFilmsRouteRouteWithChildren
   '/console/genres': typeof ConsoleGenresRouteRoute
-  '/console/hobbies': typeof ConsoleHobbiesRouteRoute
   '/console/people': typeof ConsolePeopleRouteRoute
   '/console/sessions': typeof ConsoleSessionsRouteRoute
   '/console/studios': typeof ConsoleStudiosRouteRoute
   '/console/user': typeof ConsoleUserRouteRoute
   '/films/stats': typeof FilmsStatsRouteRoute
-  '/': typeof HomeIndexRoute
+  '/books/$id': typeof BooksIdRoute
+  '/films/$id': typeof FilmsIdRoute
   '/console/': typeof ConsoleIndexRoute
   '/console/awards/$id': typeof ConsoleAwardsIdRoute
+  '/console/board-games/$id': typeof ConsoleBoardGamesIdRoute
+  '/console/books/$id': typeof ConsoleBooksIdRoute
   '/console/films/$id': typeof ConsoleFilmsIdRoute
-  '/console/hobbies/$id': typeof ConsoleHobbiesIdRoute
+  '/console/films/view/$id': typeof ConsoleFilmsViewIdRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/board-games': typeof BoardGamesRouteRoute
-  '/books': typeof BooksRouteRoute
+  '/books': typeof BooksRouteRouteWithChildren
+  '/films': typeof FilmsRouteRouteWithChildren
   '/login': typeof LoginRouteRoute
   '/console/awards': typeof ConsoleAwardsRouteRoute
+  '/console/board-games': typeof ConsoleBoardGamesRouteRouteWithChildren
+  '/console/books': typeof ConsoleBooksRouteRouteWithChildren
   '/console/collection-events': typeof ConsoleCollectionEventsRouteRoute
   '/console/collections': typeof ConsoleCollectionsRouteRoute
   '/console/countries': typeof ConsoleCountriesRouteRoute
-  '/console/films': typeof ConsoleFilmsRouteRoute
+  '/console/films': typeof ConsoleFilmsRouteRouteWithChildren
   '/console/genres': typeof ConsoleGenresRouteRoute
-  '/console/hobbies': typeof ConsoleHobbiesRouteRoute
   '/console/people': typeof ConsolePeopleRouteRoute
   '/console/sessions': typeof ConsoleSessionsRouteRoute
   '/console/studios': typeof ConsoleStudiosRouteRoute
   '/console/user': typeof ConsoleUserRouteRoute
   '/films/stats': typeof FilmsStatsRouteRoute
-  '/': typeof HomeIndexRoute
+  '/books/$id': typeof BooksIdRoute
+  '/films/$id': typeof FilmsIdRoute
   '/console': typeof ConsoleIndexRoute
   '/console/awards/$id': typeof ConsoleAwardsIdRoute
+  '/console/board-games/$id': typeof ConsoleBoardGamesIdRoute
+  '/console/books/$id': typeof ConsoleBooksIdRoute
   '/console/films/$id': typeof ConsoleFilmsIdRoute
-  '/console/hobbies/$id': typeof ConsoleHobbiesIdRoute
+  '/console/films/view/$id': typeof ConsoleFilmsViewIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/board-games': typeof BoardGamesRouteRoute
-  '/books': typeof BooksRouteRoute
+  '/books': typeof BooksRouteRouteWithChildren
   '/console': typeof ConsoleRouteRouteWithChildren
+  '/films': typeof FilmsRouteRouteWithChildren
   '/login': typeof LoginRouteRoute
   '/console/awards': typeof ConsoleAwardsRouteRoute
+  '/console/board-games': typeof ConsoleBoardGamesRouteRouteWithChildren
+  '/console/books': typeof ConsoleBooksRouteRouteWithChildren
   '/console/collection-events': typeof ConsoleCollectionEventsRouteRoute
   '/console/collections': typeof ConsoleCollectionsRouteRoute
   '/console/countries': typeof ConsoleCountriesRouteRoute
-  '/console/films': typeof ConsoleFilmsRouteRoute
+  '/console/films': typeof ConsoleFilmsRouteRouteWithChildren
   '/console/genres': typeof ConsoleGenresRouteRoute
-  '/console/hobbies': typeof ConsoleHobbiesRouteRoute
   '/console/people': typeof ConsolePeopleRouteRoute
   '/console/sessions': typeof ConsoleSessionsRouteRoute
   '/console/studios': typeof ConsoleStudiosRouteRoute
   '/console/user': typeof ConsoleUserRouteRoute
-  '/films/stats': typeof FilmsStatsRouteRoute
-  '/_home/': typeof HomeIndexRoute
+  '/films_/stats': typeof FilmsStatsRouteRoute
+  '/books/$id': typeof BooksIdRoute
+  '/films/$id': typeof FilmsIdRoute
   '/console/': typeof ConsoleIndexRoute
   '/console/awards_/$id': typeof ConsoleAwardsIdRoute
+  '/console/board-games/$id': typeof ConsoleBoardGamesIdRoute
+  '/console/books/$id': typeof ConsoleBooksIdRoute
   '/console/films_/$id': typeof ConsoleFilmsIdRoute
-  '/console/hobbies_/$id': typeof ConsoleHobbiesIdRoute
+  '/console/films/view/$id': typeof ConsoleFilmsViewIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/board-games'
     | '/books'
     | '/console'
+    | '/films'
     | '/login'
     | '/console/awards'
+    | '/console/board-games'
+    | '/console/books'
     | '/console/collection-events'
     | '/console/collections'
     | '/console/countries'
     | '/console/films'
     | '/console/genres'
-    | '/console/hobbies'
     | '/console/people'
     | '/console/sessions'
     | '/console/studios'
     | '/console/user'
     | '/films/stats'
-    | '/'
+    | '/books/$id'
+    | '/films/$id'
     | '/console/'
     | '/console/awards/$id'
+    | '/console/board-games/$id'
+    | '/console/books/$id'
     | '/console/films/$id'
-    | '/console/hobbies/$id'
+    | '/console/films/view/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/board-games'
     | '/books'
+    | '/films'
     | '/login'
     | '/console/awards'
+    | '/console/board-games'
+    | '/console/books'
     | '/console/collection-events'
     | '/console/collections'
     | '/console/countries'
     | '/console/films'
     | '/console/genres'
-    | '/console/hobbies'
     | '/console/people'
     | '/console/sessions'
     | '/console/studios'
     | '/console/user'
     | '/films/stats'
-    | '/'
+    | '/books/$id'
+    | '/films/$id'
     | '/console'
     | '/console/awards/$id'
+    | '/console/board-games/$id'
+    | '/console/books/$id'
     | '/console/films/$id'
-    | '/console/hobbies/$id'
+    | '/console/films/view/$id'
   id:
     | '__root__'
+    | '/'
     | '/board-games'
     | '/books'
     | '/console'
+    | '/films'
     | '/login'
     | '/console/awards'
+    | '/console/board-games'
+    | '/console/books'
     | '/console/collection-events'
     | '/console/collections'
     | '/console/countries'
     | '/console/films'
     | '/console/genres'
-    | '/console/hobbies'
     | '/console/people'
     | '/console/sessions'
     | '/console/studios'
     | '/console/user'
-    | '/films/stats'
-    | '/_home/'
+    | '/films_/stats'
+    | '/books/$id'
+    | '/films/$id'
     | '/console/'
     | '/console/awards_/$id'
+    | '/console/board-games/$id'
+    | '/console/books/$id'
     | '/console/films_/$id'
-    | '/console/hobbies_/$id'
+    | '/console/films/view/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   BoardGamesRouteRoute: typeof BoardGamesRouteRoute
-  BooksRouteRoute: typeof BooksRouteRoute
+  BooksRouteRoute: typeof BooksRouteRouteWithChildren
   ConsoleRouteRoute: typeof ConsoleRouteRouteWithChildren
+  FilmsRouteRoute: typeof FilmsRouteRouteWithChildren
   LoginRouteRoute: typeof LoginRouteRoute
   FilmsStatsRouteRoute: typeof FilmsStatsRouteRoute
-  HomeIndexRoute: typeof HomeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -294,6 +367,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/films': {
+      id: '/films'
+      path: '/films'
+      fullPath: '/films'
+      preLoaderRoute: typeof FilmsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/console': {
@@ -317,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BoardGamesRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/console/': {
       id: '/console/'
       path: '/'
@@ -324,15 +411,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsoleIndexRouteImport
       parentRoute: typeof ConsoleRouteRoute
     }
-    '/_home/': {
-      id: '/_home/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof HomeIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/films/$id': {
+      id: '/films/$id'
+      path: '/$id'
+      fullPath: '/films/$id'
+      preLoaderRoute: typeof FilmsIdRouteImport
+      parentRoute: typeof FilmsRouteRoute
     }
-    '/films/stats': {
-      id: '/films/stats'
+    '/books/$id': {
+      id: '/books/$id'
+      path: '/$id'
+      fullPath: '/books/$id'
+      preLoaderRoute: typeof BooksIdRouteImport
+      parentRoute: typeof BooksRouteRoute
+    }
+    '/films_/stats': {
+      id: '/films_/stats'
       path: '/films/stats'
       fullPath: '/films/stats'
       preLoaderRoute: typeof FilmsStatsRouteRouteImport
@@ -364,13 +458,6 @@ declare module '@tanstack/react-router' {
       path: '/people'
       fullPath: '/console/people'
       preLoaderRoute: typeof ConsolePeopleRouteRouteImport
-      parentRoute: typeof ConsoleRouteRoute
-    }
-    '/console/hobbies': {
-      id: '/console/hobbies'
-      path: '/hobbies'
-      fullPath: '/console/hobbies'
-      preLoaderRoute: typeof ConsoleHobbiesRouteRouteImport
       parentRoute: typeof ConsoleRouteRoute
     }
     '/console/genres': {
@@ -408,18 +495,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsoleCollectionEventsRouteRouteImport
       parentRoute: typeof ConsoleRouteRoute
     }
+    '/console/books': {
+      id: '/console/books'
+      path: '/books'
+      fullPath: '/console/books'
+      preLoaderRoute: typeof ConsoleBooksRouteRouteImport
+      parentRoute: typeof ConsoleRouteRoute
+    }
+    '/console/board-games': {
+      id: '/console/board-games'
+      path: '/board-games'
+      fullPath: '/console/board-games'
+      preLoaderRoute: typeof ConsoleBoardGamesRouteRouteImport
+      parentRoute: typeof ConsoleRouteRoute
+    }
     '/console/awards': {
       id: '/console/awards'
       path: '/awards'
       fullPath: '/console/awards'
       preLoaderRoute: typeof ConsoleAwardsRouteRouteImport
-      parentRoute: typeof ConsoleRouteRoute
-    }
-    '/console/hobbies_/$id': {
-      id: '/console/hobbies_/$id'
-      path: '/hobbies/$id'
-      fullPath: '/console/hobbies/$id'
-      preLoaderRoute: typeof ConsoleHobbiesIdRouteImport
       parentRoute: typeof ConsoleRouteRoute
     }
     '/console/films_/$id': {
@@ -429,6 +523,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsoleFilmsIdRouteImport
       parentRoute: typeof ConsoleRouteRoute
     }
+    '/console/books/$id': {
+      id: '/console/books/$id'
+      path: '/$id'
+      fullPath: '/console/books/$id'
+      preLoaderRoute: typeof ConsoleBooksIdRouteImport
+      parentRoute: typeof ConsoleBooksRouteRoute
+    }
+    '/console/board-games/$id': {
+      id: '/console/board-games/$id'
+      path: '/$id'
+      fullPath: '/console/board-games/$id'
+      preLoaderRoute: typeof ConsoleBoardGamesIdRouteImport
+      parentRoute: typeof ConsoleBoardGamesRouteRoute
+    }
     '/console/awards_/$id': {
       id: '/console/awards_/$id'
       path: '/awards/$id'
@@ -436,17 +544,73 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsoleAwardsIdRouteImport
       parentRoute: typeof ConsoleRouteRoute
     }
+    '/console/films/view/$id': {
+      id: '/console/films/view/$id'
+      path: '/view/$id'
+      fullPath: '/console/films/view/$id'
+      preLoaderRoute: typeof ConsoleFilmsViewIdRouteImport
+      parentRoute: typeof ConsoleFilmsRouteRoute
+    }
   }
 }
 
+interface BooksRouteRouteChildren {
+  BooksIdRoute: typeof BooksIdRoute
+}
+
+const BooksRouteRouteChildren: BooksRouteRouteChildren = {
+  BooksIdRoute: BooksIdRoute,
+}
+
+const BooksRouteRouteWithChildren = BooksRouteRoute._addFileChildren(
+  BooksRouteRouteChildren,
+)
+
+interface ConsoleBoardGamesRouteRouteChildren {
+  ConsoleBoardGamesIdRoute: typeof ConsoleBoardGamesIdRoute
+}
+
+const ConsoleBoardGamesRouteRouteChildren: ConsoleBoardGamesRouteRouteChildren =
+  {
+    ConsoleBoardGamesIdRoute: ConsoleBoardGamesIdRoute,
+  }
+
+const ConsoleBoardGamesRouteRouteWithChildren =
+  ConsoleBoardGamesRouteRoute._addFileChildren(
+    ConsoleBoardGamesRouteRouteChildren,
+  )
+
+interface ConsoleBooksRouteRouteChildren {
+  ConsoleBooksIdRoute: typeof ConsoleBooksIdRoute
+}
+
+const ConsoleBooksRouteRouteChildren: ConsoleBooksRouteRouteChildren = {
+  ConsoleBooksIdRoute: ConsoleBooksIdRoute,
+}
+
+const ConsoleBooksRouteRouteWithChildren =
+  ConsoleBooksRouteRoute._addFileChildren(ConsoleBooksRouteRouteChildren)
+
+interface ConsoleFilmsRouteRouteChildren {
+  ConsoleFilmsViewIdRoute: typeof ConsoleFilmsViewIdRoute
+}
+
+const ConsoleFilmsRouteRouteChildren: ConsoleFilmsRouteRouteChildren = {
+  ConsoleFilmsViewIdRoute: ConsoleFilmsViewIdRoute,
+}
+
+const ConsoleFilmsRouteRouteWithChildren =
+  ConsoleFilmsRouteRoute._addFileChildren(ConsoleFilmsRouteRouteChildren)
+
 interface ConsoleRouteRouteChildren {
   ConsoleAwardsRouteRoute: typeof ConsoleAwardsRouteRoute
+  ConsoleBoardGamesRouteRoute: typeof ConsoleBoardGamesRouteRouteWithChildren
+  ConsoleBooksRouteRoute: typeof ConsoleBooksRouteRouteWithChildren
   ConsoleCollectionEventsRouteRoute: typeof ConsoleCollectionEventsRouteRoute
   ConsoleCollectionsRouteRoute: typeof ConsoleCollectionsRouteRoute
   ConsoleCountriesRouteRoute: typeof ConsoleCountriesRouteRoute
-  ConsoleFilmsRouteRoute: typeof ConsoleFilmsRouteRoute
+  ConsoleFilmsRouteRoute: typeof ConsoleFilmsRouteRouteWithChildren
   ConsoleGenresRouteRoute: typeof ConsoleGenresRouteRoute
-  ConsoleHobbiesRouteRoute: typeof ConsoleHobbiesRouteRoute
   ConsolePeopleRouteRoute: typeof ConsolePeopleRouteRoute
   ConsoleSessionsRouteRoute: typeof ConsoleSessionsRouteRoute
   ConsoleStudiosRouteRoute: typeof ConsoleStudiosRouteRoute
@@ -454,17 +618,17 @@ interface ConsoleRouteRouteChildren {
   ConsoleIndexRoute: typeof ConsoleIndexRoute
   ConsoleAwardsIdRoute: typeof ConsoleAwardsIdRoute
   ConsoleFilmsIdRoute: typeof ConsoleFilmsIdRoute
-  ConsoleHobbiesIdRoute: typeof ConsoleHobbiesIdRoute
 }
 
 const ConsoleRouteRouteChildren: ConsoleRouteRouteChildren = {
   ConsoleAwardsRouteRoute: ConsoleAwardsRouteRoute,
+  ConsoleBoardGamesRouteRoute: ConsoleBoardGamesRouteRouteWithChildren,
+  ConsoleBooksRouteRoute: ConsoleBooksRouteRouteWithChildren,
   ConsoleCollectionEventsRouteRoute: ConsoleCollectionEventsRouteRoute,
   ConsoleCollectionsRouteRoute: ConsoleCollectionsRouteRoute,
   ConsoleCountriesRouteRoute: ConsoleCountriesRouteRoute,
-  ConsoleFilmsRouteRoute: ConsoleFilmsRouteRoute,
+  ConsoleFilmsRouteRoute: ConsoleFilmsRouteRouteWithChildren,
   ConsoleGenresRouteRoute: ConsoleGenresRouteRoute,
-  ConsoleHobbiesRouteRoute: ConsoleHobbiesRouteRoute,
   ConsolePeopleRouteRoute: ConsolePeopleRouteRoute,
   ConsoleSessionsRouteRoute: ConsoleSessionsRouteRoute,
   ConsoleStudiosRouteRoute: ConsoleStudiosRouteRoute,
@@ -472,20 +636,32 @@ const ConsoleRouteRouteChildren: ConsoleRouteRouteChildren = {
   ConsoleIndexRoute: ConsoleIndexRoute,
   ConsoleAwardsIdRoute: ConsoleAwardsIdRoute,
   ConsoleFilmsIdRoute: ConsoleFilmsIdRoute,
-  ConsoleHobbiesIdRoute: ConsoleHobbiesIdRoute,
 }
 
 const ConsoleRouteRouteWithChildren = ConsoleRouteRoute._addFileChildren(
   ConsoleRouteRouteChildren,
 )
 
+interface FilmsRouteRouteChildren {
+  FilmsIdRoute: typeof FilmsIdRoute
+}
+
+const FilmsRouteRouteChildren: FilmsRouteRouteChildren = {
+  FilmsIdRoute: FilmsIdRoute,
+}
+
+const FilmsRouteRouteWithChildren = FilmsRouteRoute._addFileChildren(
+  FilmsRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   BoardGamesRouteRoute: BoardGamesRouteRoute,
-  BooksRouteRoute: BooksRouteRoute,
+  BooksRouteRoute: BooksRouteRouteWithChildren,
   ConsoleRouteRoute: ConsoleRouteRouteWithChildren,
+  FilmsRouteRoute: FilmsRouteRouteWithChildren,
   LoginRouteRoute: LoginRouteRoute,
   FilmsStatsRouteRoute: FilmsStatsRouteRoute,
-  HomeIndexRoute: HomeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

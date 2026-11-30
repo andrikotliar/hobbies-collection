@@ -5,10 +5,11 @@ import z from 'zod';
 import { AppForm } from '~/shared/components/form/app-form';
 import { Panel } from '~/shared/components/ui/panel';
 import { SectionTitle } from '~/shared/components/layout/section-title';
-import { getUserDataQueryOptions } from '~/shared/helpers/query-options/users/get-user-data-query-options';
 import { api, queryKey } from '~/shared/services/api';
 import type { Input } from '~/shared/types/extract-params';
 import { toaster } from '~/shared/utils/toaster';
+import { buildGetUserDataQueryOptions } from '~/shared/helpers/query-options/users.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 
 const UserFormSchema = z
   .object({
@@ -33,7 +34,7 @@ type UserFormValues = z.infer<typeof UserFormSchema>;
 export const Route = createFileRoute('/console/user')({
   component: RouteComponent,
   beforeLoad: async ({ context: { queryClient } }) => {
-    await queryClient.ensureQueryData(getUserDataQueryOptions());
+    await queryClient.ensureQueryData(buildGetUserDataQueryOptions());
   },
   staticData: {
     title: 'User',
@@ -42,7 +43,7 @@ export const Route = createFileRoute('/console/user')({
   head: () => ({
     meta: [
       {
-        title: 'User - Films Collection',
+        title: buildMetaTitle('User'),
       },
     ],
   }),

@@ -14,12 +14,14 @@ import {
   PAGE_LIMITS,
   type FilmStatsResponse,
 } from '@hobbies-collection/shared';
-import { mapFilmDetails, mapAdminFilmDetails, mapCompleteDataList } from './helpers/index.js';
 import type { FilmCollection } from '~/database/schema.js';
 import type { Timestamps } from '~/modules/films/types.js';
 import type { Deps } from '~/shared/types/deps.js';
 import { throwIfNotFound } from '~/shared/helpers/throw-if-not-found.js';
 import { BadRequestException } from '~/shared/exceptions/bad-request.js';
+import { mapFilmDetails } from '~/modules/films/helpers/map-film-details.js';
+import { mapAdminFilmDetails } from '~/modules/films/helpers/map-admin-fim-details.js';
+import { mapCompleteDataList } from '~/modules/films/helpers/map-complete-data-list.js';
 
 type GenericOption = {
   id: number;
@@ -42,6 +44,7 @@ export class FilmsService {
       | 'studiosService'
       | 'usersService'
       | 'inMemoryCacheService'
+      | 'storageService'
     >,
   ) {
     deps.inMemoryCacheService.setDefaultValue('filmsCount', 0);
@@ -92,6 +95,7 @@ export class FilmsService {
 
     const mappedList = data.list.map((film, index) => ({
       ...film,
+      imagePath: this.deps.storageService.constructFullObjectPath(film.imagePath),
       upcoming: film.draft,
       inDays: film.draft && film.releaseDate ? this.getDaysDiffFromToday(film.releaseDate) : null,
       sequenceNumber: index + 1,
@@ -104,7 +108,7 @@ export class FilmsService {
     const events = await this.deps.collectionEventsService.findTodayEvents();
     const anniversary = await this.getAnniversaryFilm();
 
-    return {
+    const params = {
       list: mappedList,
       total: data.total,
       additionalInfo,
@@ -113,6 +117,8 @@ export class FilmsService {
       anniversaryImagePath: anniversary?.imagePath ?? null,
       allFilmsCount,
     };
+
+    return params;
   }
 
   async getFilmDetails(id: number, level: 'admin' | 'public' = 'public') {
@@ -122,7 +128,10 @@ export class FilmsService {
       return null;
     }
 
-    const mappedFilm = mapFilmDetails(film);
+    const mappedFilm = mapFilmDetails(
+      film,
+      this.deps.storageService.constructFullObjectPath.bind(this.deps.storageService),
+    );
 
     return mappedFilm;
   }
@@ -135,6 +144,7 @@ export class FilmsService {
 
     return films.map((film) => ({
       ...film,
+      imagePath: this.deps.storageService.constructFullObjectPath(film.imagePath),
       genres: film.genres.map((g) => g.genre),
     }));
   }
@@ -159,7 +169,10 @@ export class FilmsService {
   async getEditableFilm(id: number) {
     const film = await throwIfNotFound(this.deps.filmsRepository.getEditableFilm(id));
 
-    return mapAdminFilmDetails(film);
+    return mapAdminFilmDetails(
+      film,
+      this.deps.storageService.constructFullObjectPath.bind(this.deps.storageService),
+    );
   }
 
   async createFilm(input: CreateFilmInput) {
@@ -180,7 +193,10 @@ export class FilmsService {
   async getFilmsByCollection(collectionId: number) {
     const films = await this.deps.filmsRepository.getByCollectionId(collectionId);
 
-    return films;
+    return films.map((film) => ({
+      ...film,
+      imagePath: this.deps.storageService.constructFullObjectPath(film.imagePath),
+    }));
   }
 
   private async populateAdditionalData(query: GetFilmsListQuery) {

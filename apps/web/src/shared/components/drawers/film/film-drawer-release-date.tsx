@@ -16,7 +16,7 @@ export const ReleaseDate = ({ value }: Props) => {
 
   return (
     <DataLink
-      basePath="/"
+      to="/films"
       query={{
         startDate: dateOnly,
         endDate: dateOnly,

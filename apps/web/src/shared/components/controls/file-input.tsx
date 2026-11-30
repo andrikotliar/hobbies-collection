@@ -5,7 +5,6 @@ import { Trash2Icon, UploadIcon } from 'lucide-react';
 import { Button } from '~/shared/components/controls/button';
 import { FieldError } from '~/shared/components/ui/field-error';
 import type { FormError } from '~/shared/types/form-error';
-import { getExternalImageUrl } from '~/shared/helpers/get-external-image-url';
 import { imagePaths } from '~/shared/configs/image-paths';
 import clsx from 'clsx';
 
@@ -53,7 +52,7 @@ export const FileInput = ({
 
   useEffect(() => {
     if (!imagePreview) {
-      setImagePreview(getExternalImageUrl(defaultValue));
+      setImagePreview(defaultValue);
     }
   }, [defaultValue]);
 

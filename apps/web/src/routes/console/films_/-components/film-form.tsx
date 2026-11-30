@@ -3,7 +3,6 @@ import type { FilmDraftResponse } from '@hobbies-collection/shared';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { getInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data/get-initial-data-query-options';
 import { uploadImage } from '~/shared/helpers/upload-image';
 import { isNewItem } from '~/shared/helpers/is-new-item';
 import { getObjectsDiff } from '~/shared/helpers/get-objects-diff';
@@ -19,6 +18,7 @@ import { CastAndCrewSelect } from './cast-and-crew-select';
 import { FilmValuesWatcher } from './film-values-watcher';
 import { FilmFormSchema } from '~/shared/schemas/film-form.schema';
 import { FilmChapterSelect } from '~/routes/console/films_/-components/film-chapter-select';
+import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
 
 type Props = {
   values: z.infer<typeof FilmFormSchema>;
@@ -30,7 +30,7 @@ type CreateNewEntityInput = {
 };
 
 export const FilmForm = ({ values }: Props) => {
-  const { data: initialOptions } = useSuspenseQuery(getInitialDataQueryOptions());
+  const { data: initialOptions } = useSuspenseQuery(buildGetInitialDataQueryOptions());
   const [selectedDraft, setSelectedDraft] = useState<FilmDraftResponse | null>(null);
   const navigate = useNavigate();
   const searchParams = useSearch({ from: '/console/films_/$id' });

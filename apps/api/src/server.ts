@@ -20,6 +20,9 @@ declare module 'fastify' {
     db: Database;
     resolve: <K extends keyof ServiceInstances>(key: K) => ServiceInstances[K];
   }
+  export interface FastifyRequest {
+    isAdminAccessPermitted?: boolean;
+  }
 }
 
 const startServer = async () => {

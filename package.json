@@ -8,8 +8,8 @@
     "build:packages": "pnpm -r --filter \"./packages/*\" run build",
     "build:api": "pnpm run build:packages && pnpm --filter @hobbies-collection/api build",
     "db:start": "docker compose up database -d",
-    "db:init": "pnpm --filter @hobbies-collection/api run db:push && pnpm --filter @hobbies-collection/api run db:seed",
-    "db:init:empty": "pnpm --filter @hobbies-collection/api run db:push",
+    "db:init": "pnpm db:init:empty && pnpm --filter @hobbies-collection/api run db:seed",
+    "db:init:empty": "pnpm --filter @hobbies-collection/api run db:migrate",
     "dev": "pnpm run -r --parallel --aggregate-output dev",
     "typecheck": "pnpm run build:packages && pnpm run -r typecheck"
   },
@@ -21,6 +21,6 @@
   "author": "Andrii Kotliar",
   "repository": {
     "type": "git",
-    "url": "https://github.com/andrikotliar/films-collection"
+    "url": "https://github.com/andrikotliar/hobbies-collection"
   }
 }

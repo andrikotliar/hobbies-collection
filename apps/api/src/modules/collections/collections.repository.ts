@@ -5,8 +5,8 @@ import {
   type CreateCollectionInput,
   type UpdateCollectionInput,
 } from '@hobbies-collection/shared';
-import { and, asc, desc, eq, type SQL, exists } from 'drizzle-orm';
-import { collections, hobbyItems, hobbyItemsCollections } from '~/database/schema.js';
+import { and, asc, desc, count, eq, type SQL } from 'drizzle-orm';
+import { collections, filmsCollections } from '~/database/schema.js';
 import { getCount } from '~/shared/helpers/get-count.js';
 import { getFirstValue } from '~/shared/helpers/get-first-value.js';
 import { mapCommonFilters } from '~/shared/helpers/map-common-filters.js';
@@ -69,24 +69,14 @@ export class CollectionsRepository {
     return collection;
   }
 
-  async getHobbyRelatedCollections(hobbyId: number) {
-    return this.deps.db
-      .select()
-      .from(collections)
-      .where(
-        exists(
-          this.deps.db
-            .select()
-            .from(hobbyItemsCollections)
-            .innerJoin(
-              hobbyItems,
-              and(
-                eq(hobbyItems.id, hobbyItemsCollections.hobbyItemId),
-                eq(hobbyItems.hobbyId, hobbyId),
-              ),
-            )
-            .where(eq(hobbyItemsCollections.collectionId, collections.id)),
-        ),
-      );
+  async countFilmsByCollection(collectionId: number) {
+    const [result] = await this.deps.db
+      .select({
+        count: count(),
+      })
+      .from(filmsCollections)
+      .where(eq(filmsCollections.collectionId, collectionId));
+
+    return result.count;
   }
 }

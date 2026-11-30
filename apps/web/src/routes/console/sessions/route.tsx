@@ -1,12 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Sessions } from '~/routes/console/sessions/-components/sessions';
-import { getUserSessionsQueryOptions } from '~/shared/helpers/query-options/users/get-user-sessions';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
+import { buildGetUserSessionsQueryOptions } from '~/shared/helpers/query-options/users.options';
 
 export const Route = createFileRoute('/console/sessions')({
   loader: async ({ context: { queryClient } }) => {
-    await queryClient.ensureQueryData(getUserSessionsQueryOptions());
+    await queryClient.ensureQueryData(buildGetUserSessionsQueryOptions());
   },
-  component: RouteComponent,
+  component: Sessions,
   staticData: {
     title: 'Sessions',
     backPath: '/console',
@@ -14,12 +15,8 @@ export const Route = createFileRoute('/console/sessions')({
   head: () => ({
     meta: [
       {
-        title: 'Sessions - Films Collection',
+        title: buildMetaTitle('Sessions'),
       },
     ],
   }),
 });
-
-function RouteComponent() {
-  return <Sessions />;
-}

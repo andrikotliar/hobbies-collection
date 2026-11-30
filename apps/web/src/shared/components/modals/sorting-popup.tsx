@@ -17,7 +17,6 @@ type Props = {
   defaultOrder: SortingOrder;
   onSorting: (params: SortingParams) => void;
   isDisabled?: boolean;
-  buttonWrapperClassName?: string;
 };
 
 const getDefaultLabel = (fields: ListOption<string>[], selectedSortingField?: string) => {
@@ -36,7 +35,6 @@ export const SortingPopup = ({
   defaultOrderKey,
   defaultOrder,
   isDisabled = false,
-  buttonWrapperClassName,
 }: Props) => {
   const sortingPopupButton = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -65,17 +63,15 @@ export const SortingPopup = ({
   };
 
   return (
-    <>
-      <div className={buttonWrapperClassName}>
-        <Button
-          onClick={handleToggle}
-          ref={sortingPopupButton}
-          variant="light"
-          icon={selectedData.order === 'asc' ? <ArrowDownAZIcon /> : <ArrowUpAZIcon />}
-          fitWidth
-          isDisabled={isDisabled}
-        />
-      </div>
+    <div className="shrink-0">
+      <Button
+        onClick={handleToggle}
+        ref={sortingPopupButton}
+        variant="light"
+        icon={selectedData.order === 'asc' ? <ArrowDownAZIcon /> : <ArrowUpAZIcon />}
+        fitWidth
+        isDisabled={isDisabled}
+      />
       <PopupMenu
         isOpen={isOpen}
         triggerRef={sortingPopupButton}
@@ -118,6 +114,6 @@ export const SortingPopup = ({
           );
         })}
       </PopupMenu>
-    </>
+    </div>
   );
 };

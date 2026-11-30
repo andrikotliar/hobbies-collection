@@ -3,13 +3,14 @@ import { mutationOptions, useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { useCallback } from 'react';
 import { ConsolePageList } from '~/shared/components/layout/console-page-list';
-import { getAwardsBaseDataListQueryOptions } from '~/shared/helpers/query-options/awards/get-awards-base-data-list-query-options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
+import { buildGetAwardsBaseDataListQueryOptions } from '~/shared/helpers/query-options/awards.options';
 import { api, queryKey } from '~/shared/services/api';
 
 export const Route = createFileRoute('/console/awards')({
   validateSearch: (search) => CommonListQuerySchema.parse(search),
   loader: async ({ context: { queryClient }, location }) => {
-    await queryClient.ensureQueryData(getAwardsBaseDataListQueryOptions(location.search));
+    await queryClient.ensureQueryData(buildGetAwardsBaseDataListQueryOptions(location.search));
   },
   component: PageContainer,
   staticData: {
@@ -19,7 +20,7 @@ export const Route = createFileRoute('/console/awards')({
   head: () => ({
     meta: [
       {
-        title: 'Awards - Films Collection',
+        title: buildMetaTitle('Awards'),
       },
     ],
   }),
@@ -37,7 +38,7 @@ const getDeleteMutationOptions = () => {
 function PageContainer() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data, isFetching } = useQuery(getAwardsBaseDataListQueryOptions(search));
+  const { data, isFetching } = useQuery(buildGetAwardsBaseDataListQueryOptions(search));
 
   const handleOnEdit = (id: number) => {
     navigate({

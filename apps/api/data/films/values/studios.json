@@ -1,19 +1,23 @@
 [
   {
-    "title": " Metro-Goldwyn-Mayer",
-    "id": 104
+    "id": 1,
+    "title": "Walt Disney Pictures"
   },
   {
-    "title": " The Weinstein Company",
-    "id": 101
+    "id": 2,
+    "title": "Disney+"
   },
   {
-    "title": "20th Century FOX",
-    "id": 6
+    "id": 3,
+    "title": "Pixar Animation"
   },
   {
-    "title": "20th Century Studio",
-    "id": 7
+    "id": 4,
+    "title": "Marvel Studios"
+  },
+  {
+    "id": 5,
+    "title": "Marvel Entertainment"
   },
   {
     "title": "87North",
@@ -24,99 +28,407 @@
     "id": 72
   },
   {
-    "title": "ARP Selectio",
-    "id": 49
+    "id": 6,
+    "title": "20th Century FOX"
   },
   {
-    "title": "Alcon Entertainment",
-    "id": 96
+    "id": 7,
+    "title": "20th Century Studio"
   },
   {
-    "title": "Amblin Entertainment",
-    "id": 39
+    "id": 8,
+    "title": "Warner Bros. Pictures"
   },
   {
-    "title": "Anton",
-    "id": 29
+    "id": 9,
+    "title": "Warner Bros. Television"
   },
   {
-    "title": "Apple TV+",
-    "id": 73
+    "id": 10,
+    "title": "Sony Pictures"
   },
   {
-    "title": "Atresmedia",
-    "id": 66
+    "id": 11,
+    "title": "Sony Pictures Animation"
   },
   {
-    "title": "Atresmedia Cine",
-    "id": 42
+    "id": 12,
+    "title": "Columbia Pictures"
+  },
+  {
+    "id": 13,
+    "title": "Universal Pictures"
   },
   {
     "title": "Australian Government",
     "id": 112
   },
   {
-    "title": "Avatar Studio",
-    "id": 98
+    "id": 14,
+    "title": "Paramount Pictures"
   },
   {
-    "title": "Awesomeness Studio",
-    "id": 80
+    "id": 15,
+    "title": "DreamWorks Pictures"
   },
   {
-    "title": "B24",
-    "id": 105
+    "id": 16,
+    "title": "DreamWorks Animation"
   },
   {
-    "title": "BBC One",
-    "id": 45
+    "id": 17,
+    "title": "Netflix"
   },
   {
-    "title": "Bad Robot Productions",
-    "id": 46
+    "id": 18,
+    "title": "DC Entertainment"
   },
   {
-    "title": "Bandai Visual Company",
-    "id": 103
+    "id": 19,
+    "title": "Cross Creek Pictures"
   },
   {
-    "title": "Base Animation",
-    "id": 85
+    "id": 20,
+    "title": "Imagine Entertainment"
   },
   {
-    "title": "Blue Sky Studios",
-    "id": 36
+    "id": 21,
+    "title": "Riot Games"
   },
   {
-    "title": "Blue Tulip Productions",
-    "id": 87
+    "id": 22,
+    "title": "Nickelodeon Animation Studios"
   },
   {
-    "title": "CBS Television Studios",
-    "id": 53
+    "id": 23,
+    "title": "Lightstorm Entertainment"
   },
   {
-    "title": "Carolco Pictures",
-    "id": 50
+    "id": 24,
+    "title": "TSG Entertainment"
   },
   {
-    "title": "Cinema_84",
-    "id": 61
+    "id": 25,
+    "title": "Legendary"
   },
   {
-    "title": "Columbia Pictures",
-    "id": 12
+    "id": 26,
+    "title": "HBO"
   },
   {
-    "title": "Comix Wave Films",
-    "id": 64
+    "id": 27,
+    "title": "Europacorp"
   },
   {
-    "title": "Cross Creek Pictures",
-    "id": 19
+    "id": 28,
+    "title": "Thunder Road"
   },
   {
-    "title": "DC Comics",
-    "id": 89
+    "id": 29,
+    "title": "Anton"
+  },
+  {
+    "id": 30,
+    "title": "G-base"
+  },
+  {
+    "id": 31,
+    "title": "Village Roadshow Pictures"
+  },
+  {
+    "id": 32,
+    "title": "Tailwind Productions"
+  },
+  {
+    "id": 33,
+    "title": "NBC Universal Television"
+  },
+  {
+    "id": 34,
+    "title": "Universal Media Studios"
+  },
+  {
+    "id": 35,
+    "title": "Metropolitan Filmexport"
+  },
+  {
+    "id": 36,
+    "title": "Blue Sky Studios"
+  },
+  {
+    "id": 37,
+    "title": "Lucasfilm"
+  },
+  {
+    "id": 38,
+    "title": "Tristar"
+  },
+  {
+    "id": 39,
+    "title": "Amblin Entertainment"
+  },
+  {
+    "id": 40,
+    "title": "HBO Max"
+  },
+  {
+    "id": 41,
+    "title": "The SPA Studios"
+  },
+  {
+    "id": 42,
+    "title": "Atresmedia Cine"
+  },
+  {
+    "id": 43,
+    "title": "Summit Entertainment"
+  },
+  {
+    "id": 44,
+    "title": "Jerry Bruckheimer Films"
+  },
+  {
+    "id": 45,
+    "title": "BBC One"
+  },
+  {
+    "id": 46,
+    "title": "Bad Robot Productions"
+  },
+  {
+    "id": 47,
+    "title": "Syncopy"
+  },
+  {
+    "id": 48,
+    "title": "TF1 Films Productions"
+  },
+  {
+    "id": 49,
+    "title": "ARP Selectio"
+  },
+  {
+    "id": 50,
+    "title": "Carolco Pictures"
+  },
+  {
+    "id": 51,
+    "title": "The Halcyon Company"
+  },
+  {
+    "id": 52,
+    "title": "The CW"
+  },
+  {
+    "id": 53,
+    "title": "CBS Television Studios"
+  },
+  {
+    "id": 54,
+    "title": "STX Films"
+  },
+  {
+    "id": 55,
+    "title": "MIRAMAX"
+  },
+  {
+    "id": 56,
+    "title": "New Line Cinema"
+  },
+  {
+    "id": 57,
+    "title": "Lionsgate"
+  },
+  {
+    "id": 58,
+    "title": "Gaumont"
+  },
+  {
+    "id": 59,
+    "title": "TNT"
+  },
+  {
+    "id": 60,
+    "title": "Orion Pictures"
+  },
+  {
+    "id": 61,
+    "title": "Cinema_84"
+  },
+  {
+    "id": 62,
+    "title": "Skydance Productions"
+  },
+  {
+    "id": 63,
+    "title": "Toho Animation"
+  },
+  {
+    "id": 64,
+    "title": "Comix Wave Films"
+  },
+  {
+    "id": 67,
+    "title": "Dream Well Studio"
+  },
+  {
+    "id": 68,
+    "title": "Sacrebleu Productions"
+  },
+  {
+    "id": 69,
+    "title": "Take Five"
+  },
+  {
+    "id": 70,
+    "title": "Gondon Company"
+  },
+  {
+    "id": 72,
+    "title": "AMC Studios"
+  },
+  {
+    "id": 75,
+    "title": "Legendary Television"
+  },
+  {
+    "id": 76,
+    "title": "Synthesis Entertainment"
+  },
+  {
+    "id": 77,
+    "title": "Lawa Bear Films"
+  },
+  {
+    "id": 79,
+    "title": "Paramount+"
+  },
+  {
+    "id": 71,
+    "title": "Silver Pictures"
+  },
+  {
+    "id": 73,
+    "title": "Apple TV+"
+  },
+  {
+    "id": 74,
+    "title": "DC Films"
+  },
+  {
+    "id": 78,
+    "title": "FilmNation Entertainment"
+  },
+  {
+    "id": 80,
+    "title": "Awesomeness Studio"
+  },
+  {
+    "id": 65,
+    "title": "Vancouver Media"
+  },
+  {
+    "id": 66,
+    "title": "Atresmedia"
+  },
+  {
+    "id": 81,
+    "title": "Hughes Entertainment"
+  },
+  {
+    "id": 82,
+    "title": "DC Studios"
+  },
+  {
+    "id": 83,
+    "title": "Imagi Animation Studios"
+  },
+  {
+    "id": 84,
+    "title": "Fantefilm"
+  },
+  {
+    "id": 85,
+    "title": "Base Animation"
+  },
+  {
+    "id": 86,
+    "title": "Dimension Films"
+  },
+  {
+    "id": 87,
+    "title": "Blue Tulip Productions"
+  },
+  {
+    "id": 88,
+    "title": "Davis Entertainment"
+  },
+  {
+    "id": 89,
+    "title": "DC Comics"
+  },
+  {
+    "id": 90,
+    "title": "Focus Features"
+  },
+  {
+    "id": 91,
+    "title": "Relativity Media"
+  },
+  {
+    "id": 92,
+    "title": "Touchstone Pictures"
+  },
+  {
+    "id": 93,
+    "title": "Marvel Television"
+  },
+  {
+    "id": 94,
+    "title": "MGM Television"
+  },
+  {
+    "id": 95,
+    "title": "Tomorrow Studios"
+  },
+  {
+    "id": 96,
+    "title": "Alcon Entertainment"
+  },
+  {
+    "id": 97,
+    "title": "Skydance Televison"
+  },
+  {
+    "id": 98,
+    "title": "Avatar Studio"
+  },
+  {
+    "id": 99,
+    "title": "STX Entertainment"
+  },
+  {
+    "id": 100,
+    "title": "Dune Entertainment"
+  },
+  {
+    "id": 101,
+    "title": " The Weinstein Company"
+  },
+  {
+    "id": 102,
+    "title": "Kondansha"
+  },
+  {
+    "id": 103,
+    "title": "Bandai Visual Company"
+  },
+  {
+    "id": 104,
+    "title": " Metro-Goldwyn-Mayer"
+  },
+  {
+    "id": 105,
+    "title": "B24"
   }
 ]

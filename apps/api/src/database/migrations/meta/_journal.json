@@ -3,6 +3,13 @@
   "dialect": "postgresql",
   "entries": [
     {
+      "idx": 0,
+      "version": "7",
+      "when": 1771784533650,
+      "tag": "0000_init",
+      "breakpoints": true
+    },
+    {
       "idx": 1,
       "version": "7",
       "when": 1771784533664,
@@ -266,6 +273,13 @@
       "version": "7",
       "when": 1792863020593,
       "tag": "0039_remove-deprecated-columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796046421764,
+      "tag": "0040_add-books-and-board-games",
       "breakpoints": true
     }
   ]

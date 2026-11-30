@@ -3,6 +3,12 @@ import { AuthService } from '~/modules/auth/auth.service.js';
 import { AwardsRepository } from '~/modules/awards/awards.repository.js';
 import { awardsRouter } from '~/modules/awards/awards.router.js';
 import { AwardsService } from '~/modules/awards/awards.service.js';
+import { BoardGamesRepository } from '~/modules/board-games/board-games.repository.js';
+import { boardGamesRouter } from '~/modules/board-games/board-games.router.js';
+import { BoardGamesService } from '~/modules/board-games/board-games.service.js';
+import { BooksRepository } from '~/modules/books/books.repository.js';
+import { booksRouter } from '~/modules/books/books.router.js';
+import { BooksService } from '~/modules/books/books.service.js';
 import { InMemoryCacheService } from '~/modules/cache/cache.service.js';
 import { CollectionEventsRepository } from '~/modules/collection-events/collection-events.repository.js';
 import { collectionEventsRouter } from '~/modules/collection-events/collection-events.router.js';
@@ -23,9 +29,6 @@ import { FilmsService } from '~/modules/films/films.service.js';
 import { GenresRepository } from '~/modules/genres/genres.repository.js';
 import { genresRouter } from '~/modules/genres/genres.router.js';
 import { GenresService } from '~/modules/genres/genres.service.js';
-import { HobbiesRepository } from '~/modules/hobbies/hobbies.repository.js';
-import { hobbiesRouter } from '~/modules/hobbies/hobbies.router.js';
-import { HobbiesService } from '~/modules/hobbies/hobbies.service.js';
 import { HashService } from '~/modules/hash/hash.service.js';
 import { initialDataRouter } from '~/modules/initial-data/initial-data.router.js';
 import { InitialDataService } from '~/modules/initial-data/initial-data.service.js';
@@ -44,7 +47,10 @@ export const services = {
   authService: AuthService,
   awardsRepository: AwardsRepository,
   awardsService: AwardsService,
-  inMemoryCacheService: InMemoryCacheService,
+  boardGamesRepository: BoardGamesRepository,
+  boardGamesService: BoardGamesService,
+  booksRepository: BooksRepository,
+  booksService: BooksService,
   collectionEventsRepository: CollectionEventsRepository,
   collectionEventsService: CollectionEventsService,
   collectionsRepository: CollectionsRepository,
@@ -58,6 +64,7 @@ export const services = {
   genresRepository: GenresRepository,
   genresService: GenresService,
   initialDataService: InitialDataService,
+  inMemoryCacheService: InMemoryCacheService,
   peopleRepository: PeopleRepository,
   peopleService: PeopleService,
   storageService: StorageService,
@@ -66,14 +73,14 @@ export const services = {
   usersRepository: UsersRepository,
   usersService: UsersService,
   cookiesService: CookiesService,
-  hobbiesRepository: HobbiesRepository,
-  hobbiesService: HobbiesService,
   hashService: HashService,
 };
 
 export const routers = [
   authRouter,
   awardsRouter,
+  boardGamesRouter,
+  booksRouter,
   collectionEventsRouter,
   collectionsRouter,
   countriesRouter,
@@ -84,7 +91,6 @@ export const routers = [
   peopleRouter,
   studiosRouter,
   usersRouter,
-  hobbiesRouter,
 ];
 
 export type ApiServices = typeof services;

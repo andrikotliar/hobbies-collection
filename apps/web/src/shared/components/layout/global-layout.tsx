@@ -1,9 +1,7 @@
-import { HeadContent, Outlet, useSearch } from '@tanstack/react-router';
+import { HeadContent, Outlet } from '@tanstack/react-router';
 import { AppNavigation } from './app-navigation';
-import { FilmDrawer } from '~/shared/components/drawers/film/film-drawer';
 
 export const GlobalLayout = () => {
-  const search = useSearch({ from: '__root__' });
   return (
     <>
       <HeadContent />
@@ -11,7 +9,6 @@ export const GlobalLayout = () => {
         <AppNavigation />
         <Outlet />
       </div>
-      {search.filmId && <FilmDrawer filmId={search.filmId} />}
     </>
   );
 };

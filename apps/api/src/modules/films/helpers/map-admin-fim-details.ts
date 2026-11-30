@@ -31,7 +31,10 @@ export const mapInnerId = <T extends Record<string, number>>(
   return entities.map((item) => item[key]);
 };
 
-export const mapAdminFilmDetails = (film: EditableFilm): CreateFilmInput => {
+export const mapAdminFilmDetails = (
+  film: EditableFilm,
+  constructUrl: (objectKey: string | null) => string | null,
+): CreateFilmInput => {
   const groupedAwards = film.awards.reduce(
     (groups, award) => {
       if (!groups[award.awardId]) {
@@ -66,6 +69,7 @@ export const mapAdminFilmDetails = (film: EditableFilm): CreateFilmInput => {
 
   return {
     ...film,
+    imagePath: constructUrl(film.imagePath),
     genres: mapInnerId(film.genres, 'genreId'),
     countries: mapInnerId(film.countries, 'countryId'),
     studios: mapInnerId(film.studios, 'studioId'),

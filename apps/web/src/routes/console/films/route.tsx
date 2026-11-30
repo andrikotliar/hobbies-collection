@@ -1,32 +1,31 @@
 import type z from 'zod';
-import { createFileRoute } from '@tanstack/react-router';
-import { useCallback, useMemo } from 'react';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { useCallback, useMemo, useState } from 'react';
 import { mutationOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { GetAdminListQuerySchema, type ListOption } from '@hobbies-collection/shared';
-import { getFilmsAdminListQueryOptions } from '~/shared/helpers/query-options/films/get-films-admin-list-query-options';
-import { getInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data/get-initial-data-query-options';
 import { api, queryKey } from '~/shared/services/api';
-import { useSidebarVisibility } from '~/shared/hooks/use-sidebar-visibility';
-import { Filters } from '~/shared/components/filters/filters';
 import { filterValues } from '~/shared/helpers/filter-values';
 import { countObjectKeys } from '~/shared/helpers/count-keys';
 import type { SortingParams } from '~/shared/components/modals/sorting-popup';
 import { ContentWithSidebar } from '~/shared/components/layout/content-with-sidebar';
-import { FiltersSidebar } from '~/shared/components/filters/filters-sidebar';
 import { ConsolePageList } from '~/shared/components/layout/console-page-list';
 import {
   AdminFiltersSchema,
   defaultAdminFilters,
   getAdminFiltersConfig,
 } from '~/shared/configs/get-admin-filters-config';
+import { buildGetFilmsAdminListQueryOptions } from '~/shared/helpers/query-options/films.options';
+import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
+import { FiltersSidebar } from '~/shared/components/filters/filters-sidebar';
 
 export const Route = createFileRoute('/console/films')({
   validateSearch: (search) => {
     return GetAdminListQuerySchema.parse(search);
   },
   loader: async ({ context, location }) => {
-    await context.queryClient.ensureQueryData(getFilmsAdminListQueryOptions(location.search));
-    await context.queryClient.ensureQueryData(getInitialDataQueryOptions());
+    await context.queryClient.ensureQueryData(buildGetFilmsAdminListQueryOptions(location.search));
+    await context.queryClient.ensureQueryData(buildGetInitialDataQueryOptions());
   },
   component: PageContainer,
   staticData: {
@@ -36,7 +35,7 @@ export const Route = createFileRoute('/console/films')({
   head: () => ({
     meta: [
       {
-        title: 'Films - Films Collection',
+        title: buildMetaTitle('Films'),
       },
     ],
   }),
@@ -74,16 +73,13 @@ const sortingFields: ListOption<string>[] = [
 ];
 
 function PageContainer() {
-  const searchParams = Route.useSearch({
-    select: ({ filmId: _, ...params }) => params,
-  });
+  const searchParams = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data, isFetching } = useQuery(getFilmsAdminListQueryOptions(searchParams));
+  const { data, isFetching } = useQuery(buildGetFilmsAdminListQueryOptions(searchParams));
   const { data: initialData, isFetching: isInitialDataFetching } = useSuspenseQuery(
-    getInitialDataQueryOptions(),
+    buildGetInitialDataQueryOptions(),
   );
-
-  const { isFilterOpen, toggleFilter, hideFilter } = useSidebarVisibility('/console/films');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const handlePageChange = (pageIndex: number) => {
     navigate({
@@ -104,10 +100,9 @@ function PageContainer() {
 
   const handleViewFilm = (data: { id: number }) => {
     navigate({
-      search: (prev) => ({
-        ...prev,
-        filmId: data.id,
-      }),
+      to: '/console/films/view/$id',
+      params: { id: data.id.toString() },
+      search: (prev) => prev,
     });
   };
 
@@ -122,7 +117,7 @@ function PageContainer() {
     navigate({
       search: searchParams,
     });
-    hideFilter();
+    setIsSidebarOpen(false);
   };
 
   const handleReset = () => {
@@ -132,7 +127,7 @@ function PageContainer() {
         pageIndex: 0,
       },
     });
-    hideFilter();
+    setIsSidebarOpen(false);
   };
 
   const filtersConfig = useMemo(() => {
@@ -172,21 +167,18 @@ function PageContainer() {
     <ContentWithSidebar>
       <FiltersSidebar
         isLoading={isInitialDataFetching}
-        isOpen={isFilterOpen}
-        onToggle={toggleFilter}
+        isOpen={isSidebarOpen}
+        onToggle={setIsSidebarOpen}
         heightReducer="60px"
         topPositionMargin="80px"
-      >
-        <Filters
-          config={filtersConfig}
-          defaultValues={initialFilters}
-          resetValues={defaultAdminFilters}
-          onSubmit={filterFilms}
-          schema={AdminFiltersSchema}
-          filtersCount={filtersCount}
-          onReset={handleReset}
-        />
-      </FiltersSidebar>
+        config={filtersConfig}
+        defaultValues={initialFilters}
+        resetValues={defaultAdminFilters}
+        onSubmit={filterFilms}
+        schema={AdminFiltersSchema}
+        filtersCount={filtersCount}
+        onReset={handleReset}
+      />
       <ConsolePageList
         data={data}
         getDeleteMutationOptions={getDeleteMutationOptions}
@@ -194,14 +186,17 @@ function PageContainer() {
         onView={handleViewFilm}
         onSearch={handleSearch}
         isFetching={isFetching}
+        filterCount={filtersCount}
         onNavigateToForm="/console/films/$id"
         createItemTitle="New film"
         onPageChange={handlePageChange}
+        onOpenMobileFilter={() => setIsSidebarOpen(true)}
         sorting={{
           fields: sortingFields,
           apply: handleApplySorting,
         }}
       />
+      <Outlet />
     </ContentWithSidebar>
   );
 }

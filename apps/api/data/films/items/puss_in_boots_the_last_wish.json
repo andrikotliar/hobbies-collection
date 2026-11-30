@@ -8,7 +8,7 @@
   "boxOffice": 480000000,
   "chapterKey": null,
   "chapterOrder": null,
-  "poster": "posters/puss_in_boots_the_last_wish",
+  "imagePath": "posters/puss_in_boots_the_last_wish",
   "genres": [
     {
       "title": "Adventures",

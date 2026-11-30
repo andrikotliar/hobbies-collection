@@ -1,10 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { ConsoleRootMenu } from '~/shared/components/layout/console-root-menu';
-import { getAuthStateQueryOptions } from '~/shared/helpers/query-options/auth/get-auth-state-query-options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
+import { buildGetAuthStateQueryOptions } from '~/shared/helpers/query-options/auth.options';
 
 export const Route = createFileRoute('/console/')({
   loader: async ({ context: { queryClient } }) => {
-    await queryClient.fetchQuery(getAuthStateQueryOptions());
+    await queryClient.fetchQuery(buildGetAuthStateQueryOptions());
   },
   component: RouteComponent,
   staticData: {
@@ -13,7 +14,7 @@ export const Route = createFileRoute('/console/')({
   head: () => ({
     meta: [
       {
-        title: 'Console - Films Collection',
+        title: buildMetaTitle('Console'),
       },
     ],
   }),

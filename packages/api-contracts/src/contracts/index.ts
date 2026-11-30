@@ -10,11 +10,14 @@ import { initialDataContract } from './initial-data.contract.js';
 import { peopleContract } from './people.contract.js';
 import { studiosContract } from './studios.contract.js';
 import { usersContracts } from './users.contract.js';
-import { hobbiesContract } from './hobbies.contract.js';
+import { booksContract } from './books.contract.js';
+import { boardGamesContract } from './board-games.contract.js';
 
 export const contracts = {
   auth: authContract,
   awards: awardsContract,
+  boardGames: boardGamesContract,
+  books: booksContract,
   collectionEvents: collectionEventsContract,
   collections: collectionsContract,
   countries: countriesContract,
@@ -25,5 +28,4 @@ export const contracts = {
   people: peopleContract,
   studios: studiosContract,
   users: usersContracts,
-  hobbies: hobbiesContract,
 } as const;

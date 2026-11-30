@@ -8,7 +8,6 @@ import type { FileRoutesByTo } from '~/routeTree.gen';
 import { router } from '~/shared/services/router';
 import type { InvalidateQueryOption } from '~/shared/types/invalidate-query-option';
 import { queryClient } from '~/shared/services/query-client';
-import { FilterProvider } from '~/shared/components/filters/filter-provider';
 import { Toaster } from '~/shared/components/modals/toaster';
 
 declare module '@tanstack/react-router' {
@@ -35,11 +34,9 @@ declare module '@tanstack/react-query' {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <FilterProvider>
-        <RouterProvider router={router} />
-        <Toaster />
-        <ReactQueryDevtools buttonPosition="top-left" />
-      </FilterProvider>
+      <RouterProvider router={router} />
+      <Toaster />
+      <ReactQueryDevtools buttonPosition="top-left" />
     </QueryClientProvider>
   </StrictMode>,
 );

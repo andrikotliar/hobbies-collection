@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { LaptopMinimalIcon, RadioIcon, SmartphoneIcon, TabletIcon } from 'lucide-react';
 import type { ApiResponse } from '~/shared/types/extract-params';
 import { api, queryKey } from '~/shared/services/api';
-import { getUserSessionsQueryOptions } from '~/shared/helpers/query-options/users/get-user-sessions';
 import { Panel } from '~/shared/components/ui/panel';
 import { getLastActivity } from '~/shared/helpers/get-last-activity';
 import { Button } from '~/shared/components/controls/button';
 import { ConfirmModal } from '~/shared/components/modals/confirm-modal';
+import { buildGetUserSessionsQueryOptions } from '~/shared/helpers/query-options/users.options';
 
 const deviceTypeToIcon = {
   mobile: <SmartphoneIcon />,
@@ -29,7 +29,7 @@ const getDeviceIcon = (data: ApiResponse<typeof api.users.getSessions>[number]['
 };
 
 export const Sessions = () => {
-  const { data } = useSuspenseQuery(getUserSessionsQueryOptions());
+  const { data } = useSuspenseQuery(buildGetUserSessionsQueryOptions());
 
   const [selectedSession, setSelectedSession] = useState<
     ApiResponse<typeof api.users.getSessions>[number] | null

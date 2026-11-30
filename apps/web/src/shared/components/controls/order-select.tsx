@@ -2,7 +2,6 @@ import { FieldLabel } from '~/shared/components/ui/field-label';
 import { ScrollableLine } from '~/shared/components/layout/scrollable-line';
 import { AppImage } from '~/shared/components/ui/app-image';
 import clsx from 'clsx';
-import { getExternalImageUrl } from '~/shared/helpers/get-external-image-url';
 import type { MixedId } from '~/shared/types/mixed-id';
 import { getVirtualChapterValue } from '~/shared/helpers/get-virtual-chapter-value';
 
@@ -79,7 +78,7 @@ export const OrderSelect = ({
                 </label>
               ) : (
                 <div className={itemClassNames}>
-                  <AppImage src={getExternalImageUrl(item.imagePath)} />
+                  <AppImage src={item.imagePath} />
                 </div>
               )}
               {!isCurrentFilmSelected && !isNextChapterSelected && (

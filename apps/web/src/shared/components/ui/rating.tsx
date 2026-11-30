@@ -8,7 +8,7 @@ type Props = {
 
 export const Rating = ({ value }: Props) => {
   return (
-    <Link className="flex gap-1" to="/" search={{ rating: value }}>
+    <Link className="flex gap-1" to="/films" search={{ rating: value }}>
       {Array.from({ length: 3 }, (_, index) => (
         <StarIcon
           key={index}

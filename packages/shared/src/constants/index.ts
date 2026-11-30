@@ -2,9 +2,10 @@ export const PAGE_LIMITS = {
   default: 30,
   filmsList: 48,
   filmsSearch: 10,
-  hobbyItems: 30,
-};
-export const NEW_ITEM_ID = 'new';
+  booksList: 48,
+  boardGames: 48,
+} as const;
+export const NEW_ITEM_ID = 'new' as const;
 
 export const SANITIZE_CONFIG = {
   allowedTags: [

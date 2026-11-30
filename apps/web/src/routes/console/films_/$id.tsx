@@ -3,14 +3,18 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import type z from 'zod';
 import { GetAdminListQuerySchema } from '@hobbies-collection/shared';
-import { getInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data/get-initial-data-query-options';
-import { getFilmDraftsQueryOptions } from '~/shared/helpers/query-options/films/get-film-drafts-query-options';
 import { isNewItem } from '~/shared/helpers/is-new-item';
-import { getAdminFilmDetailsQueryOptions } from '~/shared/helpers/query-options/films/get-admin-film-details-query-options';
 import { getMixedId } from '~/shared/helpers/get-mixed-id';
 import { FilmForm } from './-components/film-form';
 import type { FilmFormSchema } from '~/shared/schemas/film-form.schema';
 import { filmDefaultFormValues } from '~/shared/configs/film-default-form-values';
+import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
+import {
+  buildGetAdminFilmDetailsQueryOptions,
+  buildGetFilmDraftsQueryOptions,
+} from '~/shared/helpers/query-options/films.options';
+import { buildGetAllCollectionOptionsQueryOptions } from '~/shared/helpers/query-options/collections.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 
 export const Route = createFileRoute('/console/films_/$id')({
   validateSearch: (search) => GetAdminListQuerySchema.parse(search),
@@ -20,11 +24,14 @@ export const Route = createFileRoute('/console/films_/$id')({
     };
   },
   loader: async ({ context: { queryClient }, params }) => {
-    await queryClient.ensureQueryData(getInitialDataQueryOptions());
-    await queryClient.ensureQueryData(getFilmDraftsQueryOptions(params.id));
+    await queryClient.ensureQueryData(buildGetInitialDataQueryOptions());
+    await queryClient.ensureQueryData(buildGetFilmDraftsQueryOptions(params.id));
+    await queryClient.ensureQueryData(buildGetAllCollectionOptionsQueryOptions());
 
     if (!isNewItem(params.id)) {
-      return await queryClient.ensureQueryData(getAdminFilmDetailsQueryOptions(Number(params.id)));
+      return await queryClient.ensureQueryData(
+        buildGetAdminFilmDetailsQueryOptions(Number(params.id)),
+      );
     }
   },
   component: PageContainer,
@@ -36,7 +43,7 @@ export const Route = createFileRoute('/console/films_/$id')({
   head: ({ loaderData }) => ({
     meta: [
       {
-        title: `${loaderData?.title ?? 'New film'} - Films Collection`,
+        title: buildMetaTitle(loaderData?.title ?? 'New film'),
       },
     ],
   }),
@@ -44,7 +51,7 @@ export const Route = createFileRoute('/console/films_/$id')({
 
 function PageContainer() {
   const { id } = Route.useParams();
-  const { data: film } = useSuspenseQuery(getAdminFilmDetailsQueryOptions(getMixedId(id)));
+  const { data: film } = useSuspenseQuery(buildGetAdminFilmDetailsQueryOptions(getMixedId(id)));
 
   const defaultValues = useMemo<z.infer<typeof FilmFormSchema>>(() => {
     if (film) {

@@ -4,13 +4,13 @@ import { useParams } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { Trash2Icon, TrashIcon } from 'lucide-react';
-import { getFilmDraftsQueryOptions } from '~/shared/helpers/query-options/films/get-film-drafts-query-options';
 import { toaster } from '~/shared/utils/toaster';
 import { api, queryKey } from '~/shared/services/api';
 import { Panel } from '~/shared/components/ui/panel';
 import { Button } from '~/shared/components/controls/button';
 import { Modal } from '~/shared/components/modals/modal';
 import { ConfirmModal } from '~/shared/components/modals/confirm-modal';
+import { buildGetFilmDraftsQueryOptions } from '~/shared/helpers/query-options/films.options';
 
 type Props = {
   selectedDraft: FilmDraftResponse | null;
@@ -19,7 +19,7 @@ type Props = {
 
 export const Drafts = ({ selectedDraft, onSelectDraft }: Props) => {
   const params = useParams({ from: '/console/films_/$id' });
-  const { data } = useSuspenseQuery(getFilmDraftsQueryOptions(params.id));
+  const { data } = useSuspenseQuery(buildGetFilmDraftsQueryOptions(params.id));
   const [contentToView, setContentToView] = useState<FilmDraftResponse | null>(null);
   const [draftToDelete, setDraftToDelete] = useState<FilmDraftResponse | null>(null);
   const [askDeleteAllDrafts, setAskDeleteAllDrafts] = useState<boolean | null>(null);

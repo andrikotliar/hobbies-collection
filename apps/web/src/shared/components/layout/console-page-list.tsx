@@ -9,6 +9,7 @@ import type { GetDeleteMutationOptions } from '~/shared/types/delete-mutation-op
 import { ConsolePageListSearch } from '~/shared/components/layout/console-page-list-search';
 import { ConsolePageListContent } from '~/shared/components/layout/console-page-list-content';
 import type { ConsolePageListItemRow } from '~/shared/components/layout/console-page-list-item-row';
+import { FilterButton } from '~/shared/components/filters/filter-button';
 
 type ListData<T extends DefaultListItem> = {
   list: T[];
@@ -23,26 +24,30 @@ type SortingConfig = {
 
 type ListProps<T extends DefaultListItem> = {
   data: ListData<T> | undefined;
-  getDeleteMutationOptions: GetDeleteMutationOptions;
   isFetching?: boolean;
   createItemTitle?: string;
-  onCreate?: VoidFunction;
-  onPageChange?: (pageIndex: number) => void;
-  onSearch?: (value: string) => void;
   onNavigateToForm?: keyof FileRoutesByTo;
   navigationParameter?: string;
   sorting?: SortingConfig;
+  filterCount?: number;
+  getDeleteMutationOptions: GetDeleteMutationOptions;
+  onCreate?: VoidFunction;
+  onOpenMobileFilter?: VoidFunction;
+  onPageChange?: (pageIndex: number) => void;
+  onSearch?: (value: string) => void;
 } & Omit<React.ComponentProps<typeof ConsolePageListItemRow<T>>, 'data' | 'onDelete'>;
 
 export const ConsolePageList = <T extends DefaultListItem>({
   data,
   isFetching = true,
-  onCreate,
   onNavigateToForm,
   createItemTitle = 'Create item',
+  sorting,
+  filterCount,
+  onCreate,
+  onOpenMobileFilter,
   onPageChange,
   onSearch,
-  sorting,
   ...props
 }: ListProps<T>) => {
   const location = useLocation();
@@ -51,17 +56,20 @@ export const ConsolePageList = <T extends DefaultListItem>({
 
   return (
     <div className="relative flex flex-col gap-5 grow w-full">
-      {sorting && (
-        <div className="ml-auto">
+      <div className="flex gap-2">
+        {typeof onSearch === 'function' && <ConsolePageListSearch onSearch={onSearch} />}
+        {sorting && (
           <SortingPopup
             fields={sorting.fields}
             onSorting={sorting.apply}
             defaultOrderKey={location.search.orderKey ?? sorting.fields[0].value}
             defaultOrder={location.search.order ?? 'desc'}
           />
-        </div>
-      )}
-      {typeof onSearch === 'function' && <ConsolePageListSearch onSearch={onSearch} />}
+        )}
+        {typeof onOpenMobileFilter === 'function' && (
+          <FilterButton onClick={onOpenMobileFilter} filterCount={filterCount} />
+        )}
+      </div>
       <div>
         {shouldShowHeader && (
           <div className="bg-slate-200 rounded-t-md px-2.5 pt-2.5 pb-3.5 -mb-1">

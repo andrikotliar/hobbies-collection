@@ -66,9 +66,7 @@ export class CollectionsService {
     return collection;
   }
 
-  async getOptionsByHobbyId(hobbyId: number) {
-    const collections = await this.deps.collectionsRepository.getHobbyRelatedCollections(hobbyId);
-
-    return buildListOptions(collections);
+  async getOptionsByHobbyId(_hobbyId: number) {
+    return buildListOptions([]);
   }
 }

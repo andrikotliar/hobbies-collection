@@ -1,10 +1,10 @@
 import {
+  FilmType,
   GetFilmsListQuerySchema,
-  TitleType,
   type InitialDataResponse,
   type ListOption,
 } from '@hobbies-collection/shared';
-import { z } from 'zod';
+import z from 'zod';
 import { generateYearsSelectOptions } from '~/shared/helpers/generate-years-select-options';
 import { api, queryKey } from '~/shared/services/api';
 import type { FilterItem } from '~/shared/types/filter';
@@ -19,8 +19,9 @@ const ALL_COLLECTIONS_OPTION: ListOption<number> = {
   label: 'All Collections',
 };
 
-export const FiltersSchema = GetFilmsListQuerySchema.extend({
-  type: z.enum({ ...TitleType, all: 'all' }),
+export const FiltersSchema = z.object({
+  ...GetFilmsListQuerySchema.shape,
+  type: z.enum({ ...FilmType, all: 'all' }),
 });
 
 type FilterValues = z.infer<typeof FiltersSchema>;
@@ -50,7 +51,7 @@ export const getFiltersConfig = (
       type: 'number',
       dependsOn: {
         filter: 'type',
-        value: TitleType.SERIES,
+        value: FilmType.SERIES,
       },
     },
     {
@@ -59,7 +60,7 @@ export const getFiltersConfig = (
       type: 'number',
       dependsOn: {
         filter: 'type',
-        value: TitleType.SERIES,
+        value: FilmType.SERIES,
       },
     },
     {

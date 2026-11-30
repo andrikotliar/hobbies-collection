@@ -1,12 +1,16 @@
+import type { FileRoutesByTo } from '~/routeTree.gen';
 import { DataLink } from '../links/data-link';
 import { LinksGroupWrapper } from './links-group-wrapper';
 
+type Item = { id: number; title: string };
+
 type Props = {
-  basePath: string;
-  items: { id: number; title: string }[];
+  basePath: keyof FileRoutesByTo;
+  items: Item[];
+  query: (item: Item) => Record<string, any>;
 };
 
-export const LinksGroup = ({ basePath, items }: Props) => {
+export const LinksGroup = ({ basePath, items, query }: Props) => {
   if (items.length === 0) {
     return <span>N/A</span>;
   }
@@ -14,13 +18,7 @@ export const LinksGroup = ({ basePath, items }: Props) => {
   return (
     <LinksGroupWrapper>
       {items.map((item) => (
-        <DataLink
-          basePath="/"
-          query={{
-            [basePath]: [item.id],
-          }}
-          key={item.id}
-        >
+        <DataLink to={basePath} query={query(item)} key={item.id}>
           {item.title}
         </DataLink>
       ))}

@@ -1,6 +1,16 @@
 import { useMemo } from 'react';
 import clsx from 'clsx';
 import { buildPagination } from '~/shared/helpers/build-pagination';
+import { PAGE_LIMITS } from '@hobbies-collection/shared';
+
+type Props = {
+  currentPageIndex?: number;
+  total?: number;
+  onPageChange: (pageIndex: number) => void;
+  perPageCounter?: number;
+  totalLabel?: string;
+  wrapperClassName?: string;
+};
 
 type RangeParams = {
   currentPageIndex: number;
@@ -22,22 +32,12 @@ const getCurrentRangeEnd = ({ currentPageIndex, total, perPageCounter }: RangePa
   return total;
 };
 
-type Props = {
-  currentPageIndex?: number;
-  total: number;
-  onPageChange: (pageIndex: number) => void;
-  perPageCounter: number;
-  totalLabel?: string;
-  wrapperClassName?: string;
-};
-
 export const Pagination = ({
-  total,
+  total = 1,
   onPageChange,
   currentPageIndex = 0,
-  perPageCounter,
+  perPageCounter = PAGE_LIMITS.default,
   totalLabel = 'items',
-  wrapperClassName,
 }: Props) => {
   const pagesCount = Math.ceil(total / perPageCounter);
   const currentRangeEnd = getCurrentRangeEnd({ total, currentPageIndex, perPageCounter });
@@ -51,13 +51,12 @@ export const Pagination = ({
     window.scrollTo(0, 0);
   };
 
+  if (pagesCount < 1) {
+    return null;
+  }
+
   return (
-    <div
-      className={clsx(
-        'flex justify-between items-center flex-wrap gap-7.5 w-full',
-        wrapperClassName,
-      )}
-    >
+    <div className="flex justify-between items-center flex-wrap gap-7.5 w-full">
       {pagesCount > 1 && (
         <div className="flex flex-wrap gap-2.5">
           {pages.map((page, index) => {

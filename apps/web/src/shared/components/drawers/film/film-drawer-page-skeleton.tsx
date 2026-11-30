@@ -10,7 +10,7 @@ import {
   StarIcon,
   WalletIcon,
 } from 'lucide-react';
-import { FilmDrawerSummaryBlock } from './film-drawer-summary-block';
+import { SummaryBlock } from '../../ui/summary-block';
 import { PersonRole } from '@hobbies-collection/shared';
 
 const skeletonSummaryConfig: SummaryConfig[] = [
@@ -81,14 +81,9 @@ export const FilmDrawerPageSkeleton = () => {
           </div>
           <div className="flex flex-col gap-4 grow">
             {skeletonSummaryConfig.map((item) => (
-              <FilmDrawerSummaryBlock
-                label={item.title}
-                icon={item.icon}
-                key={item.id}
-                hasPadding={false}
-              >
+              <SummaryBlock label={item.title} icon={item.icon} key={item.id} hasPadding={false}>
                 {item.content}
-              </FilmDrawerSummaryBlock>
+              </SummaryBlock>
             ))}
             <div className="flex gap-4">
               <SkeletonBlock width="80px" height="28px" />

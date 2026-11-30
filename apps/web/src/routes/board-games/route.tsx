@@ -1,23 +1,19 @@
-import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
-import { HobbyItemsGrid } from '~/shared/components/layout/hobby-items-grid';
-import { HobbyTitle } from '~/shared/components/layout/hobby-title';
-import { getHobbyByTitleQueryOptions } from '~/shared/helpers/query-options/hobbies/get-hobby-by-title-query-options';
+import { PageLayout } from '~/shared/components/layout/page-layout';
+import { PageTitle } from '~/shared/components/layout/page-title';
+import { buildGetBoardGamesListQueryOptions } from '~/shared/helpers/query-options/board-games.options';
 
 export const Route = createFileRoute('/board-games')({
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(getHobbyByTitleQueryOptions('Board Games'));
+    await context.queryClient.ensureQueryData(buildGetBoardGamesListQueryOptions());
   },
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const { data } = useSuspenseQuery(getHobbyByTitleQueryOptions('Board Games'));
-
   return (
-    <div className="w-full">
-      <HobbyTitle total={data.items.length}>{data.title} Collection</HobbyTitle>
-      <HobbyItemsGrid items={data.items} />
-    </div>
+    <PageLayout>
+      <PageTitle>Board Games</PageTitle>
+    </PageLayout>
   );
 }

@@ -7,7 +7,7 @@ import {
 } from '@hobbies-collection/shared';
 import { mutationOptions, useQuery } from '@tanstack/react-query';
 import type { z } from 'zod';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { getEmptyFormValues } from '~/shared/helpers/get-empty-form-values';
 import type { Input } from '~/shared/types/extract-params';
 import { api, queryKey } from '~/shared/services/api';
@@ -15,14 +15,13 @@ import type { FilterItem } from '~/shared/types/filter';
 import { withFormModal } from '~/shared/helpers/with-form-modal';
 import { PersonForm } from '~/routes/console/people/-components/person-form';
 import { useFormModal } from '~/shared/context/form-modal-context';
-import { useSidebarVisibility } from '~/shared/hooks/use-sidebar-visibility';
 import { countObjectKeys } from '~/shared/helpers/count-keys';
 import { filterValues } from '~/shared/helpers/filter-values';
 import { ContentWithSidebar } from '~/shared/components/layout/content-with-sidebar';
+import { buildGetPeopleAdminListQueryOptions } from '~/shared/helpers/query-options/people.options';
+import { buildMetaTitle } from '~/shared/helpers/build-meta-title';
 import { FiltersSidebar } from '~/shared/components/filters/filters-sidebar';
-import { Filters } from '~/shared/components/filters/filters';
 import { ConsolePageList } from '~/shared/components/layout/console-page-list';
-import { getPeopleAdminListQueryOptions } from '~/shared/helpers/query-options/people/get-people-admin-list-query-options';
 
 const personDefaultValues = getEmptyFormValues<Input<typeof api.people.create>>({
   name: '',
@@ -74,7 +73,7 @@ export const Route = createFileRoute('/console/people')({
     return GetPeopleListQuerySchema.parse(search);
   },
   loader: async ({ context: { queryClient }, location }) => {
-    return await queryClient.ensureQueryData(getPeopleAdminListQueryOptions(location.search));
+    return await queryClient.ensureQueryData(buildGetPeopleAdminListQueryOptions(location.search));
   },
   component: withFormModal(PersonForm, RouteComponent),
   staticData: {
@@ -84,7 +83,7 @@ export const Route = createFileRoute('/console/people')({
   head: () => ({
     meta: [
       {
-        title: 'Crew and Cast - Films Collection',
+        title: buildMetaTitle('Crew and Cast'),
       },
     ],
   }),
@@ -94,9 +93,9 @@ function RouteComponent() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const { onOpen } = useFormModal();
-  const { isFilterOpen, toggleFilter, hideFilter } = useSidebarVisibility('/console/people');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  const { data, isFetching } = useQuery(getPeopleAdminListQueryOptions(search));
+  const { data, isFetching } = useQuery(buildGetPeopleAdminListQueryOptions(search));
 
   const handleChangePage = (pageIndex: number) => {
     navigate({
@@ -117,7 +116,7 @@ function RouteComponent() {
     });
   }, []);
 
-  const appliedFilters = countObjectKeys(search, ['pageIndex', 'q', 'filmId']);
+  const appliedFilters = countObjectKeys(search, ['pageIndex', 'q']);
 
   const initialFilters = useMemo(() => {
     return {
@@ -135,34 +134,31 @@ function RouteComponent() {
         pageIndex: 0,
       }),
     });
-    hideFilter();
+    setIsSidebarOpen(false);
   };
 
   const handleReset = () => {
     navigate({
       to: '/console/people',
     });
-    hideFilter();
+    setIsSidebarOpen(false);
   };
 
   return (
     <ContentWithSidebar>
       <FiltersSidebar
-        isOpen={isFilterOpen}
-        onToggle={toggleFilter}
+        isOpen={isSidebarOpen}
+        onToggle={setIsSidebarOpen}
         heightReducer="60px"
         topPositionMargin="80px"
-      >
-        <Filters
-          defaultValues={initialFilters}
-          config={filtersConfig}
-          schema={GetPeopleListQuerySchema}
-          filtersCount={appliedFilters}
-          resetValues={defaultFilters}
-          onSubmit={filterPeople}
-          onReset={handleReset}
-        />
-      </FiltersSidebar>
+        defaultValues={initialFilters}
+        config={filtersConfig}
+        schema={GetPeopleListQuerySchema}
+        filtersCount={appliedFilters}
+        resetValues={defaultFilters}
+        onSubmit={filterPeople}
+        onReset={handleReset}
+      />
       <ConsolePageList
         data={data}
         titleKey="name"
@@ -170,6 +166,8 @@ function RouteComponent() {
         getDeleteMutationOptions={getDeleteMutationOptions}
         onEdit={onOpen}
         isFetching={isFetching}
+        filterCount={appliedFilters}
+        onOpenMobileFilter={() => setIsSidebarOpen(true)}
         onPageChange={handleChangePage}
         onCreate={() => onOpen(personDefaultValues)}
         createItemTitle="New crew or cast member"

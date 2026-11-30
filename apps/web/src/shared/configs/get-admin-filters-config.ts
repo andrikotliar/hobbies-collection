@@ -4,7 +4,7 @@ import {
   filterDefaultValues,
   FiltersSchema,
   getFiltersConfig,
-} from '~/shared/configs/root-filters-config';
+} from '~/shared/configs/films-filters-config';
 import type { api } from '~/shared/services/api';
 import type { ApiResponse } from '~/shared/types/extract-params';
 import type { FilterItem } from '~/shared/types/filter';

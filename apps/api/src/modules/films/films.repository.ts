@@ -8,7 +8,6 @@ import {
   type SortingOrder,
   type UpdateFilmInput,
 } from '@hobbies-collection/shared';
-import { mapListFilters, type PlainFilmFilters } from '~/modules/films/helpers/index.js';
 import {
   and,
   asc,
@@ -26,7 +25,6 @@ import {
   type SQL,
 } from 'drizzle-orm';
 import {
-  collections,
   countries,
   filmAwardNominations,
   films,
@@ -42,35 +40,17 @@ import {
   studios,
   type FilmCollection,
 } from '~/database/schema.js';
-import {
-  alias,
-  type PgColumn,
-  type PgInsertValue,
-  type PgTableWithColumns,
-  type PgTransaction,
-} from 'drizzle-orm/pg-core';
+import { alias } from 'drizzle-orm/pg-core';
 import type { Timestamps } from '~/modules/films/types.js';
 import type { Deps } from '~/shared/types/deps.js';
 import { getFirstValue } from '~/shared/helpers/get-first-value.js';
 import { sqlSearchQuery } from '~/shared/helpers/sql-search-query.js';
 import { getLatestEntriesFilter } from '~/shared/helpers/get-latest-entries-filter.js';
 import { thisDateReleaseSql } from '~/shared/helpers/this-date-release-sql.js';
-
-type AnyTable = {
-  name: string;
-  columns: { filmId: PgColumn; [key: string]: any };
-  schema: undefined;
-  dialect: 'pg';
-};
-
-type UpdateRelationsParams<T extends PgTableWithColumns<AnyTable>, V extends PgInsertValue<T>> = {
-  filmId: number;
-  transaction: PgTransaction<any, any, any>;
-  table: T;
-  values: V[];
-};
-
-type FilterLevel = 'public' | 'admin';
+import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
+import { updateTableRelations } from '~/shared/helpers/update-table-relations.js';
+import { mapListFilters, type PlainFilmFilters } from '~/modules/films/helpers/map-list-filters.js';
+import type { AccessLevel } from '~/shared/types/access-level.js';
 
 export class FilmsRepository {
   constructor(private readonly deps: Deps<'db'>) {}
@@ -96,12 +76,18 @@ export class FilmsRepository {
     return this.count([eq(films.draft, false), isNull(films.deletedAt)]);
   }
 
-  async findAndCount(queries: PlainFilmFilters, level: FilterLevel = 'public') {
+  async findAndCount(queries: PlainFilmFilters, level: AccessLevel = 'public') {
     const { filters, drafts } = mapListFilters(queries, this.deps.db);
     const sorting = this.mapSorting(queries.orderKey, queries.order);
 
     const list = await this.deps.db
-      .select()
+      .select({
+        id: films.id,
+        title: films.title,
+        imagePath: films.imagePath,
+        releaseDate: films.releaseDate,
+        draft: films.draft,
+      })
       .from(films)
       .where(and(...filters, drafts))
       .limit(PAGE_LIMITS.filmsList)
@@ -113,10 +99,10 @@ export class FilmsRepository {
       level === 'admin' ? drafts : eq(films.draft, false),
     ]);
 
-    return { list, total };
+    return { list, total, type: 'sorted' as const };
   }
 
-  findById(id: number, level: FilterLevel = 'public') {
+  findById(id: number, level: AccessLevel = 'public') {
     const where = [eq(films.id, id), isNull(films.deletedAt)];
 
     if (level === 'public') {
@@ -552,9 +538,9 @@ export class FilmsRepository {
         .returning({ id: films.id });
 
       if (genres) {
-        await this.updateFilmRelations({
+        await updateTableRelations({
           transaction,
-          filmId,
+          where: { filmId },
           table: filmsGenres,
           values: genres.map((genreId) => ({
             genreId,
@@ -573,9 +559,9 @@ export class FilmsRepository {
           }));
         });
 
-        await this.updateFilmRelations({
+        await updateTableRelations({
           transaction,
-          filmId,
+          where: { filmId },
           table: filmsPeople,
           values: values.flat(),
         });
@@ -590,18 +576,18 @@ export class FilmsRepository {
           }));
         });
 
-        await this.updateFilmRelations({
+        await updateTableRelations({
           transaction,
-          filmId,
+          where: { filmId },
           table: filmAwardNominations,
           values: values.flat(),
         });
       }
 
       if (collections) {
-        await this.updateFilmRelations({
+        await updateTableRelations({
           transaction,
-          filmId,
+          where: { filmId },
           table: filmsCollections,
           values: collections.map((collectionId) => ({
             collectionId,
@@ -611,9 +597,9 @@ export class FilmsRepository {
       }
 
       if (countries) {
-        await this.updateFilmRelations({
+        await updateTableRelations({
           transaction,
-          filmId,
+          where: { filmId },
           table: filmsCountries,
           values: countries.map((countryId) => ({
             countryId,
@@ -623,9 +609,9 @@ export class FilmsRepository {
       }
 
       if (studios) {
-        await this.updateFilmRelations({
+        await updateTableRelations({
           transaction,
-          filmId,
+          where: { filmId },
           table: filmsStudios,
           values: studios.map((studioId) => ({
             studioId,
@@ -635,9 +621,9 @@ export class FilmsRepository {
       }
 
       if (trailers) {
-        await this.updateFilmRelations({
+        await updateTableRelations({
           transaction,
-          filmId,
+          where: { filmId },
           table: filmTrailers,
           values: trailers.map((trailer) => ({
             ...trailer,
@@ -647,9 +633,9 @@ export class FilmsRepository {
       }
 
       if (seriesExtension) {
-        await this.updateFilmRelations({
+        await updateTableRelations({
           transaction,
-          filmId,
+          where: { filmId },
           table: seriesExtensions,
           values: [
             {
@@ -664,19 +650,6 @@ export class FilmsRepository {
         filmId: updatedFilm.id,
       };
     });
-  }
-
-  async updateFilmRelations<T extends PgTableWithColumns<AnyTable>, V extends PgInsertValue<T>>({
-    transaction,
-    filmId,
-    table,
-    values,
-  }: UpdateRelationsParams<T, V>) {
-    await transaction.delete(table).where(eq(table.filmId, filmId));
-
-    if (values.length) {
-      await transaction.insert(table).values(values);
-    }
   }
 
   getCompleteData(queries: GetCompleteDataListQuery) {
@@ -835,21 +808,6 @@ export class FilmsRepository {
       .orderBy(asc(genres.title));
   }
 
-  aggregateFilmCollections() {
-    return this.deps.db
-      .select({
-        id: collections.id,
-        title: collections.title,
-        value: count(),
-      })
-      .from(filmsCollections)
-      .innerJoin(films, eq(films.id, filmsCollections.filmId))
-      .innerJoin(collections, eq(collections.id, filmsCollections.collectionId))
-      .where(this.getPublicFilmsFilter())
-      .groupBy(collections.id, collections.title)
-      .orderBy(collections.title);
-  }
-
   aggregateFilmCountries() {
     return this.deps.db
       .select({
@@ -949,12 +907,7 @@ export class FilmsRepository {
   }
 
   private mapSorting(key: string = 'releaseDate', direction: SortingOrder = 'desc') {
-    const directions = {
-      asc,
-      desc,
-    };
-
-    const fn = directions[direction];
+    const fn = getDirectionFn(direction);
 
     switch (key) {
       case 'originFilmId':

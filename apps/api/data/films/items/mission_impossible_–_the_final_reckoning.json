@@ -8,7 +8,7 @@
   "boxOffice": 598000000,
   "chapterKey": "mission-impossible",
   "chapterOrder": 8,
-  "poster": "posters/mission_impossible_the_final_reckoning.webp",
+  "imagePath": "posters/mission_impossible_the_final_reckoning.webp",
   "genres": [
     {
       "title": "Action",

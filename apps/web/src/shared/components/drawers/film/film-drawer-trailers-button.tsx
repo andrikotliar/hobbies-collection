@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { PlayIcon } from 'lucide-react';
 import { TrailersPlaylist } from './film-drawer-trailers-playlist';
-import type { Enum, TitleType } from '@hobbies-collection/shared';
 import type { ApiResponse } from '~/shared/types/extract-params';
 import type { api } from '~/shared/services/api';
 import { Modal } from '~/shared/components/modals/modal';
+import { type Enum, FilmType } from '@hobbies-collection/shared';
 
 type Props = {
   data: ApiResponse<typeof api.films.getById>['trailers'];
-  type: Enum<typeof TitleType>;
+  type: Enum<typeof FilmType>;
 };
 
 export const TrailersButton = ({ data, type }: Props) => {
