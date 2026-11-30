@@ -8,10 +8,11 @@ import {
   type SortingOrder,
   type TBookReadStatus,
 } from '@hobbies-collection/shared';
-import { and, asc, eq, gt, ilike, inArray, or, sql, desc } from 'drizzle-orm';
+import { and, asc, eq, gt, ilike, inArray, or, sql, desc, type SQL } from 'drizzle-orm';
 import { books, booksAuthors, booksGenres, type Book } from '~/database/schema.js';
 import { mapBooksListFilters } from '~/modules/books/helpers/map-books-list-filters.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
+import { getFirstValue } from '~/shared/helpers/get-first-value.js';
 import { sqlSearchQuery } from '~/shared/helpers/sql-search-query.js';
 import { updateTableRelations } from '~/shared/helpers/update-table-relations.js';
 import type { Deps } from '~/shared/types/deps.js';
@@ -19,9 +20,13 @@ import type { Deps } from '~/shared/types/deps.js';
 export class BooksRepository {
   constructor(private readonly deps: Deps<'db'>) {}
 
-  list(queryParams?: BooksListQueryParams, status: TBookReadStatus[] = [BookReadStatus.READ]) {
+  async list(
+    queryParams?: BooksListQueryParams,
+    status: TBookReadStatus[] = [BookReadStatus.READ],
+  ) {
     const sorting = this.mapSorting(queryParams?.orderKey, queryParams?.order);
     const filters = mapBooksListFilters(this.deps.db, queryParams);
+    const whereCondition = and(inArray(books.status, status), ...filters);
     const query = this.deps.db
       .select({
         id: books.id,
@@ -31,28 +36,33 @@ export class BooksRepository {
         status: books.status,
       })
       .from(books)
-      .where(and(inArray(books.status, status), ...filters))
+      .where(whereCondition)
       .limit(PAGE_LIMITS.booksList)
       .offset(getSkipValue('booksList', queryParams?.pageIndex));
 
+    const total = await this.count(whereCondition);
+
     if (sorting) {
-      return query.orderBy(sorting);
+      const list = await query.orderBy(sorting);
+
+      return { total, list };
     }
 
-    return query.orderBy(desc(books.status), asc(books.readingOrder));
+    const list = await query.orderBy(desc(books.status), asc(books.readingOrder));
+
+    return { total, list };
   }
 
-  count() {
-    return this.deps.db.$count(books);
+  count(filters: SQL<unknown> | undefined) {
+    return this.deps.db.$count(books, filters);
   }
 
-  get(id: number) {
+  get(id: number, statuses: TBookReadStatus[] = [BookReadStatus.READ]) {
     return this.deps.db.query.books.findFirst({
-      where: and(eq(books.id, id), eq(books.status, BookReadStatus.READ)),
+      where: and(eq(books.id, id), inArray(books.status, statuses)),
       columns: {
         id: true,
         title: true,
-        description: true,
         publicationYear: true,
         pagesNumber: true,
         rating: true,
@@ -206,5 +216,18 @@ export class BooksRepository {
     }
 
     return getDirectionFn(direction)(books[key as keyof Book]);
+  }
+
+  async markBookCompleted(id: number) {
+    await this.deps.db.update(books).set({ status: 'READ' }).where(eq(books.id, id));
+  }
+
+  async getUnreadBook(id: number) {
+    return getFirstValue(
+      this.deps.db
+        .select({ id: books.id })
+        .from(books)
+        .where(and(eq(books.id, id), eq(books.status, BookReadStatus.PLANNED))),
+    );
   }
 }

@@ -6,12 +6,13 @@ type FetchOptions = {
   params?: Record<string, any>;
 };
 
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
 export type FetchWrapperOptions = {
   baseUrl: string;
   onError?: <T>(error: any, originalRequest: () => Promise<T>) => Promise<T>;
+  onBefore?: (path: string, method: HttpMethod, options?: FetchOptions) => Promise<void>;
 };
-
-type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 const parseQueryParams = (path: string, queryParams: FetchOptions['queryParams']) => {
   if (!queryParams) {
@@ -92,6 +93,10 @@ export const createFetchWrapper = (wrapperOptions: FetchWrapperOptions) => {
       const pathWithParams = parseRouteParams(path, options?.params);
 
       const parsedPath = parseQueryParams(pathWithParams, options?.queryParams);
+
+      if (wrapperOptions.onBefore) {
+        await wrapperOptions.onBefore(path, method, options);
+      }
 
       const response = await fetch(`${wrapperOptions.baseUrl}${parsedPath}`, requestOptions);
       const result = await response.json();

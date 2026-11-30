@@ -36,7 +36,13 @@ export const getFilmSummaryConfig = (
     {
       id: 'genres',
       title: 'Genres',
-      content: <LinksGroup items={film.genres} basePath="genreIds" />,
+      content: (
+        <LinksGroup
+          items={film.genres}
+          basePath="/films"
+          query={(item) => ({ genreIds: [item.id] })}
+        />
+      ),
       icon: <BookIcon />,
     },
     {
@@ -50,7 +56,7 @@ export const getFilmSummaryConfig = (
       title: 'Runtime',
       icon: <ClockIcon />,
       content: (
-        <DataLink basePath="/" query={{ duration: film.duration }}>
+        <DataLink to="/films" query={{ duration: film.duration }}>
           {film.duration} min
         </DataLink>
       ),
@@ -59,20 +65,32 @@ export const getFilmSummaryConfig = (
       id: 'countries',
       title: 'Origin countries',
       icon: <GlobeIcon />,
-      content: <LinksGroup basePath="countryIds" items={film.countries} />,
+      content: (
+        <LinksGroup
+          basePath="/films"
+          items={film.countries}
+          query={(item) => ({ countryIds: [item.id] })}
+        />
+      ),
     },
     {
       id: 'studios',
       title: 'Production studios',
       icon: <BuildingIcon />,
-      content: <LinksGroup basePath="studioIds" items={film.studios} />,
+      content: (
+        <LinksGroup
+          basePath="/films"
+          items={film.studios}
+          query={(item) => ({ studioIds: [item.id] })}
+        />
+      ),
     },
     {
       id: 'budget',
       title: 'Budget',
       icon: <WalletIcon />,
       content: (
-        <DataLink basePath="/" query={{ budget: film.budget }}>
+        <DataLink to="/films" query={{ budget: film.budget }}>
           {getFormattedMoneyValue(film.budget)}
         </DataLink>
       ),
@@ -83,7 +101,7 @@ export const getFilmSummaryConfig = (
       title: 'Box Office',
       icon: <HandCoinsIcon />,
       content: (
-        <DataLink basePath="/" query={{ budget: film.boxOffice }}>
+        <DataLink to="/films" query={{ budget: film.boxOffice }}>
           {getFormattedMoneyValue(film.boxOffice)}
         </DataLink>
       ),
@@ -96,7 +114,7 @@ export const getFilmSummaryConfig = (
       content: (
         <LinksGroupWrapper>
           <DataLink
-            basePath="/"
+            to="/films"
             query={{
               seasonsTotal: film.seriesExtension?.seasonsTotal ?? 1,
             }}
@@ -105,7 +123,7 @@ export const getFilmSummaryConfig = (
             {getPluralWord('season', film.seriesExtension?.seasonsTotal)}
           </DataLink>
           <DataLink
-            basePath="/"
+            to="/films"
             query={{
               episodesTotal: film.seriesExtension?.episodesTotal ?? 0,
             }}

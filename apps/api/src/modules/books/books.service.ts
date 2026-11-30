@@ -19,8 +19,16 @@ import type { Deps } from '~/shared/types/deps.js';
 export class BooksService {
   constructor(private readonly deps: Deps<'booksRepository' | 'storageService'>) {}
 
-  async getBook(id: number): Promise<BookResponse> {
-    const data = await throwIfNotFound(this.deps.booksRepository.get(id));
+  private getStatusesFilter(accessLevel: AccessLevel) {
+    return accessLevel === 'admin'
+      ? [BookReadStatus.PLANNED, BookReadStatus.READ]
+      : [BookReadStatus.READ];
+  }
+
+  async getBook(id: number, level: AccessLevel): Promise<BookResponse> {
+    const data = await throwIfNotFound(
+      this.deps.booksRepository.get(id, this.getStatusesFilter(level)),
+    );
 
     return {
       ...data,
@@ -31,28 +39,29 @@ export class BooksService {
   }
 
   async getList(queries: BooksListQueryParams, level: AccessLevel): Promise<BookListResponse> {
-    const statuses =
-      level === 'admin' ? [BookReadStatus.PLANNED, BookReadStatus.READ] : [BookReadStatus.READ];
+    const data = await this.deps.booksRepository.list(queries, this.getStatusesFilter(level));
 
-    const data = await this.deps.booksRepository.list(queries, statuses);
-
-    return data.map((item) => ({
+    const list = data.list.map((item) => ({
       ...item,
       imagePath: this.deps.storageService.constructFullObjectPath(item.imagePath),
     }));
+
+    return {
+      list,
+      pageLimit: PAGE_LIMITS.booksList,
+      total: data.total,
+    };
   }
 
   async getAdminList(queries: BooksAdminListQueryParams): Promise<BookAdminListResponse> {
     const { status, orderKey = 'updatedAt', order = 'desc', ...otherQueries } = queries;
 
-    const list = await this.deps.booksRepository.list(
+    const result = await this.deps.booksRepository.list(
       { ...otherQueries, order, orderKey },
       status ? [status] : [BookReadStatus.PLANNED, BookReadStatus.READ],
     );
 
-    const total = await this.deps.booksRepository.count();
-
-    return { list, pageLimit: PAGE_LIMITS.booksList, total };
+    return { list: result.list, pageLimit: PAGE_LIMITS.booksList, total: result.total };
   }
 
   async deleteBook(id: number): Promise<void> {
@@ -127,5 +136,17 @@ export class BooksService {
       ...book,
       imagePath: this.deps.storageService.constructFullObjectPath(book.imagePath),
     }));
+  }
+
+  async markCompleted(id: number) {
+    const book = await this.deps.booksRepository.getUnreadBook(id);
+
+    if (!book) {
+      return { status: 'not-found' };
+    }
+
+    await this.deps.booksRepository.markBookCompleted(id);
+
+    return { status: 'updated' };
   }
 }

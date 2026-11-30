@@ -7,7 +7,7 @@ import { Rating } from '../../ui/rating';
 import { FilmDrawerTitle } from './film-drawer-title';
 import { Poster } from './film-drawer-poster';
 import { TrailersButton } from './film-drawer-trailers-button';
-import { FilmDrawerSummaryBlock } from './film-drawer-summary-block';
+import { SummaryBlock } from '../../ui/summary-block';
 import { Collections } from './film-drawer-collections';
 
 type Props = {
@@ -50,9 +50,9 @@ export const FilmDrawerSummarySection = ({ film }: Props) => {
 
         <div className="flex flex-col justify-between gap-4 grow">
           {filmConfig.map((item) => (
-            <FilmDrawerSummaryBlock label={item.title} key={item.id} icon={item.icon}>
+            <SummaryBlock label={item.title} key={item.id} icon={item.icon}>
               {item.content}
-            </FilmDrawerSummaryBlock>
+            </SummaryBlock>
           ))}
           {(film.collections.length > 0 || film.chaptersRefId) && (
             <Collections list={film.collections} chaptersRefId={film.chaptersRefId} />

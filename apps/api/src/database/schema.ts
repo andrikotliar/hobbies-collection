@@ -556,7 +556,6 @@ export const usersSessions = pgTable(
 export const books = pgTable('books', {
   id: serial('id').primaryKey().notNull(),
   title: text('title').notNull(),
-  description: text('description'),
   publicationYear: integer('publication_year'),
   pagesNumber: integer('pages_number'),
   rating: integer('rating').default(1),

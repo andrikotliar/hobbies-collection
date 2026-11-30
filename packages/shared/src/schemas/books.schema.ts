@@ -11,7 +11,6 @@ import { buildListOptionSchema } from './list-options.schema.js';
 
 export const BookInputSchema = z.object({
   title: z.string(),
-  description: z.string().nullable(),
   imagePath: z.string().nullable(),
   publicationYear: z.coerce.number().min(1000).nullable(),
   pagesNumber: z.coerce.number().min(1).nullable(),
@@ -29,7 +28,6 @@ export const BookUpdateSchema = BookInputSchema.partial();
 export const BookSchema = z.object({
   id: z.number(),
   title: z.string(),
-  description: z.string().nullable(),
   publicationYear: z.number().nullable(),
   pagesNumber: z.number().nullable(),
   rating: z.number().nullable(),
@@ -37,14 +35,14 @@ export const BookSchema = z.object({
   status: z.enum(BookReadStatus),
 });
 
-export const BooksListResponseSchema = z.array(
-  BookSchema.pick({
-    id: true,
-    title: true,
-    imagePath: true,
-    status: true,
-  }).extend({ year: z.number().nullable() }),
-);
+const BooksListItemSchema = BookSchema.pick({
+  id: true,
+  title: true,
+  imagePath: true,
+  status: true,
+}).extend({ year: z.number().nullable() });
+
+export const BooksListResponseSchema = getListResponseSchema(z.array(BooksListItemSchema));
 
 export const BooksSeriesResponseSchema = z.array(
   z.object({
@@ -74,10 +72,10 @@ export const BooksAdminListQueryParamsSchema = buildListQueryParamsSchema(
 
 export const BookResponseSchema = BookSchema.extend({
   authors: z.array(PersonResponseSchema.pick({ id: true, name: true })),
-  genres: z.array(GenreResponseSchema.pick({ id: true, name: true })),
+  genres: z.array(GenreResponseSchema.pick({ id: true, title: true })),
 });
 
-export const BooksAdminListResponseSchema = getListResponseSchema(BooksListResponseSchema);
+export const BooksAdminListResponseSchema = getListResponseSchema(z.array(BooksListItemSchema));
 
 export const BooksSearchQueryParamsSchema = z.object({
   q: z.string().optional(),

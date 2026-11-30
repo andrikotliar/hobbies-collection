@@ -7,3 +7,4 @@ export const MIN_YEAR = 1977;
 export const BLOCKING_SCROLL_CLASS_NAME = 'no-doc-scroll';
 
 export const LOGIN_BLOCK_KEY = 'login_blocked';
+export const EXPIRATION_TIME_KEY = 'expiration_time';

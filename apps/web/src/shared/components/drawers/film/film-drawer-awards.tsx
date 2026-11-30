@@ -15,7 +15,7 @@ export const Award = ({ data }: { data: Props['data'][number] }) => {
     <div>
       <Link
         className="flex justify-between border-b border-b-orange-400"
-        to="/"
+        to="/films"
         search={{ awardId: data.award.id }}
       >
         <div className="text-lg text-orange-400">{data.award.title}</div>{' '}

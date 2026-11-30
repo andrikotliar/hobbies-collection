@@ -26,7 +26,7 @@ const RoleItem = ({ data }: { data: Props['data'][number] }) => {
           <li key={person.id}>
             <div className={clsx(!isActorRole && 'flex gap-1')}>
               <RouterLink
-                to="/"
+                to="/films"
                 search={{
                   personRole: data.role,
                   personId: person.id,

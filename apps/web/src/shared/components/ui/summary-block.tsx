@@ -7,7 +7,7 @@ type Props = {
   hasPadding?: boolean;
 };
 
-export const FilmDrawerSummaryBlock = ({ label, icon, children, hasPadding = true }: Props) => {
+export const SummaryBlock = ({ label, icon, children, hasPadding = true }: Props) => {
   return (
     <div className="text-white items-start sm:items-stretch flex flex-col gap-1">
       {label && (

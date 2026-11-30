@@ -96,4 +96,12 @@ export const booksContract = {
       response: BooksSeriesResponseSchema,
     },
   }),
+  markCompleted: createContract({
+    url: '/books/:id/completed',
+    method: 'PATCH',
+    schema: {
+      params: IdParamSchema,
+      response: IdParamSchema,
+    },
+  }),
 };

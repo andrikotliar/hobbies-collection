@@ -159,13 +159,15 @@ export const FilmsSection = ({ onToggleFilter }: FilmsSectionProps) => {
           styles: 'text-white bg-red-400',
         }}
       />
-      <Pagination
-        total={data?.total}
-        onPageChange={handlePageNavigation}
-        currentPageIndex={searchParams.pageIndex}
-        perPageCounter={data?.pageLimit}
-        totalLabel="films"
-      />
+      <div className="mt-auto">
+        <Pagination
+          total={data?.total}
+          onPageChange={handlePageNavigation}
+          currentPageIndex={searchParams.pageIndex}
+          perPageCounter={data?.pageLimit}
+          totalLabel="films"
+        />
+      </div>
       <TrailerWindow filmId={selectedFilmId} onClose={() => setSelectedFilmId(null)} />
     </div>
   );

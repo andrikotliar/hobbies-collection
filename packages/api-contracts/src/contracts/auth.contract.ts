@@ -1,6 +1,6 @@
 import {
   AuthStateResponseSchema,
-  IdParamSchema,
+  LoginResponseSchema,
   LoginSchema,
   LogoutResponseSchema,
 } from '@hobbies-collection/shared';
@@ -19,14 +19,14 @@ export const authContract = {
     url: '/auth/login',
     schema: {
       body: LoginSchema,
-      response: IdParamSchema,
+      response: LoginResponseSchema,
     },
   }),
   refresh: createContract({
     method: 'POST',
     url: '/auth/refresh',
     schema: {
-      response: IdParamSchema,
+      response: LoginResponseSchema,
     },
   }),
   logout: createContract({

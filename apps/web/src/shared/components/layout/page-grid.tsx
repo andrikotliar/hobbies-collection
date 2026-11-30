@@ -28,7 +28,7 @@ type PageGridProps<TData extends GenericItem> = {
   };
 };
 
-const gridItemClassNames = clsx('relative block w-full group');
+const gridItemClassNames = clsx('relative flex flex-col w-full group cursor-pointer');
 
 const ItemComponent = <TData extends GenericItem>({
   item,

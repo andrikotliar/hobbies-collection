@@ -25,7 +25,7 @@ export class AuthService {
       return null;
     }
 
-    const { accessToken, refreshToken } = this.createAuthTokens(user.id);
+    const { accessToken, refreshToken, accessTokenExpiresAt } = this.createAuthTokens(user.id);
 
     const deviceInfo = getDeviceInfo(userAgent);
 
@@ -44,6 +44,7 @@ export class AuthService {
       accessToken,
       refreshToken,
       sessionId,
+      expiresAt: accessTokenExpiresAt,
     };
   }
 
@@ -73,7 +74,9 @@ export class AuthService {
       return null;
     }
 
-    const { accessToken, refreshToken } = this.createAuthTokens(userSession.userId);
+    const { accessToken, refreshToken, accessTokenExpiresAt } = this.createAuthTokens(
+      userSession.userId,
+    );
 
     await this.deps.usersService.setRefreshToken(verifiedToken.id, sessionId, refreshToken);
 
@@ -81,6 +84,7 @@ export class AuthService {
       accessToken,
       refreshToken,
       id: userSession.userId,
+      expiresAt: accessTokenExpiresAt,
     };
   }
 
@@ -102,9 +106,20 @@ export class AuthService {
     const accessToken = this.createToken({ id: userId }, maxAgesConfig.access_token);
     const refreshToken = this.createToken({ id: userId }, maxAgesConfig.refresh_token);
 
+    const accessTokenExpiresAt = this.deps.jwt.decode<VerifiedTokenData>(accessToken);
+
+    if (!accessTokenExpiresAt) {
+      return {
+        accessToken,
+        refreshToken,
+        accessTokenExpiresAt: null,
+      };
+    }
+
     return {
       accessToken,
       refreshToken,
+      accessTokenExpiresAt: accessTokenExpiresAt.exp,
     };
   }
 }
