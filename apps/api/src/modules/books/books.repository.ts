@@ -48,7 +48,7 @@ export class BooksRepository {
       return { total, list };
     }
 
-    const list = await query.orderBy(desc(books.status), asc(books.readingOrder));
+    const list = await query.orderBy(desc(books.status), desc(books.readingOrder));
 
     return { total, list };
   }

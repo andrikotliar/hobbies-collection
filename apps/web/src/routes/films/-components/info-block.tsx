@@ -16,7 +16,7 @@ export const InfoBlock = ({ label, title, description }: Props) => {
   };
 
   return (
-    <div className="relative flex justify-between items-start gap-5 border border-slate-300 rounded-lg px-5 py-4">
+    <div className="relative flex justify-between items-start gap-5 border border-slate-300 bg-white rounded-lg px-5 py-4">
       <div className="flex flex-col justify-end gap-1">
         <div className="uppercase text-xs text-slate-600">{label}</div>
         <h2 className="text-lg xs:text-2xl text-sky-600 font-bold capitalize">{title}</h2>

@@ -16,9 +16,10 @@ export const Loader = ({
 }: Props) => {
   return (
     <div
-      className={clsx('flex justify-center items-center h-full w-full', {
-        ['h-screen']: isFullPage,
-      })}
+      className={clsx(
+        'flex justify-center items-center h-full w-full',
+        isFullPage ? 'fixed top-0 left-0 h-screen' : 'h-full',
+      )}
       style={{ minHeight: minLoaderHight }}
     >
       <LoaderCircle

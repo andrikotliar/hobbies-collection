@@ -575,12 +575,8 @@ export const booksAuthors = pgTable(
   'books_authors',
   {
     id: serial('id').primaryKey().notNull(),
-    bookId: integer('book_id')
-      .notNull()
-      .references(() => books.id),
-    authorId: integer('author_id')
-      .notNull()
-      .references(() => people.id),
+    bookId: integer('book_id').notNull(),
+    authorId: integer('author_id').notNull(),
     createdAt: timestamp('created_at', { precision: 3, mode: 'string' }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { precision: 3, mode: 'string' })
       .defaultNow()
@@ -606,12 +602,8 @@ export const booksGenres = pgTable(
   'books_genres',
   {
     id: serial('id').primaryKey().notNull(),
-    bookId: integer('book_id')
-      .notNull()
-      .references(() => books.id),
-    genreId: integer('genre_id')
-      .notNull()
-      .references(() => genres.id),
+    bookId: integer('book_id').notNull(),
+    genreId: integer('genre_id').notNull(),
     createdAt: timestamp('created_at', { precision: 3, mode: 'string' }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { precision: 3, mode: 'string' })
       .defaultNow()

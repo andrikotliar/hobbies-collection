@@ -124,7 +124,7 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
         name="authors"
         label="Authors"
         optionsLoader={api.people.search}
-        queryKeyParams={{ key: queryKey('people.search')[0] }}
+        queryKeyParams={{ key: queryKey('people.search')[0], values: defaultValues?.authors }}
         isOptionsLoading={isPeoplePending}
         onCreateOption={(value) => createNewPerson({ value })}
         isMulti

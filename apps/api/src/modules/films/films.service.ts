@@ -114,7 +114,9 @@ export class FilmsService {
       additionalInfo,
       events,
       pageLimit: PAGE_LIMITS.filmsList,
-      anniversaryImagePath: anniversary?.imagePath ?? null,
+      anniversaryImagePath: this.deps.storageService.constructFullObjectPath(
+        anniversary?.imagePath ?? null,
+      ),
       allFilmsCount,
     };
 

@@ -26,7 +26,7 @@ function RouteComponent() {
 
   return (
     <PageLayout>
-      <div className="flex flex-col gap-5 min-h-[calc(100vh-40px)]">
+      <div className="flex flex-col gap-5 min-h-[calc(100vh-40px)] w-full">
         <PageTitle>Books</PageTitle>
         <PageGrid
           data={data.list}

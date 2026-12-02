@@ -291,7 +291,7 @@ export const Select = <T extends ListOption<any>>({
                 }}
                 onClick={() => handleSelectValue(option, isActive)}
                 className={clsx(
-                  'w-full text-left p-2.5 first:rounded-t-lg last:rounded-b-lg hover:bg-slate-100 focus:bg-sky-100',
+                  'w-full text-left p-2.5 first:rounded-t-lg last:rounded-b-lg hover:bg-slate-100 focus:bg-sky-100 outline-none',
                   {
                     ['bg-sky-100 hover:bg-sky-50']: isActive,
                   },

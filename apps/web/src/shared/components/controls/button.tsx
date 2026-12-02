@@ -31,17 +31,19 @@ const buttonSizeClassNames = {
 
 const buttonColorClassNames = {
   primary: clsx(
-    'text-white bg-sky-600 disabled:text-gray-500 not-disabled:hover:ring not-disabled:hover:ring-black',
+    'text-white bg-sky-600 disabled:text-gray-500 disabled:bg-gray-200 not-disabled:hover:ring not-disabled:hover:ring-black',
   ),
   secondary: clsx(
-    'text-black bg-slate-100 disabled:text-gray-500 not-disabled:hover:ring not-disabled:hover:ring-black',
+    'text-black bg-slate-100 disabled:text-gray-500 disabled:bg-gray-200 not-disabled:hover:ring not-disabled:hover:ring-black',
   ),
-  ghost: clsx('text-black bg-transparent rounded-none p-0! not-disabled:hover:text-sky-600'),
+  ghost: clsx(
+    'text-black bg-transparent rounded-none p-0! disabled:opacity-30 not-disabled:hover:text-sky-600',
+  ),
   danger: clsx(
-    'text-white bg-red-400 disabled:text-gray-500 not-disabled:hover:ring not-disabled:hover:ring-black',
+    'text-white bg-red-400 disabled:text-gray-500 disabled:bg-gray-200 not-disabled:hover:ring not-disabled:hover:ring-black',
   ),
   light: clsx(
-    'text-black bg-white border border-slate-300 disabled:text-gray-500 not-disabled:hover:ring not-disabled:hover:ring-black',
+    'text-black bg-white border border-slate-300 disabled:text-gray-500 disabled:bg-gray-200 not-disabled:hover:ring not-disabled:hover:ring-black',
   ),
 };
 
@@ -64,8 +66,7 @@ export const Button = ({
       type={type}
       className={clsx(
         'flex justify-center items-center gap-1 shrink-0',
-        'rounded-lg transition-colors cursor-pointer',
-        'cursor-default ',
+        'rounded-lg transition-colors cursor-pointer disabled:cursor-default disabled:pointer-events-none',
         buttonColorClassNames[variant],
         buttonSizeClassNames[size],
         fitWidth && 'w-full',

@@ -32,7 +32,7 @@ export const Collections = ({ list, chaptersRefId }: Props) => {
     <div className="flex flex-wrap gap-4">
       {chaptersRefId && (
         <CollectionLink
-          to="/"
+          to="/films"
           search={{ originFilmId: chaptersRefId, orderKey: 'sequenceNumber' }}
           className="bg-linear-90 from-slate-100 to-white"
         >
@@ -42,7 +42,7 @@ export const Collections = ({ list, chaptersRefId }: Props) => {
       )}
       {list.map((collection) => (
         <CollectionLink
-          to="/"
+          to="/films"
           search={{ collectionId: collection.id }}
           style={{ backgroundColor: getColorBaseOnFirstLetter(collection.title) }}
           key={collection.id}

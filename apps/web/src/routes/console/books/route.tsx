@@ -1,6 +1,6 @@
 import { BooksAdminListQueryParamsSchema, type ListOption } from '@hobbies-collection/shared';
 import { mutationOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useCallback, useMemo, useState } from 'react';
 import type z from 'zod';
 import { BookForm } from '~/routes/console/books/-components/book-form';
@@ -118,6 +118,14 @@ function RouteComponent() {
     return getBooksAdminFiltersConfig(initialData, search.authorIds);
   }, [initialData, search]);
 
+  const handleViewBook = (data: { id: number }) => {
+    navigate({
+      to: '/console/books/$id',
+      params: { id: data.id.toString() },
+      search: (prev) => prev,
+    });
+  };
+
   return (
     <ContentWithSidebar>
       <FiltersSidebar
@@ -143,7 +151,9 @@ function RouteComponent() {
         onCreate={() => onOpen(getBookFormBaseDefaultValues())}
         onOpenMobileFilter={() => setIsSidebarOpen(true)}
         onPageChange={handlePagination}
+        onView={handleViewBook}
       />
+      <Outlet />
     </ContentWithSidebar>
   );
 }

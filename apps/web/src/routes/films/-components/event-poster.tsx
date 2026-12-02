@@ -14,7 +14,7 @@ type Props = {
 
 export const EventPoster = ({ posterPath, isSelected = false, title, subTitle, search }: Props) => {
   return (
-    <Link to="/" search={search} className="w-20 relative group">
+    <Link to="/films" search={search} className="w-20 relative group">
       <div
         className={clsx(
           'relative size-20 rounded-full overflow-hidden border-2 border-white ring-sky-600',
