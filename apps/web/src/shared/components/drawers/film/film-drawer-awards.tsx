@@ -31,7 +31,10 @@ export const Award = ({ data }: { data: Props['data'][number] }) => {
             {nomination.person && (
               <>
                 <span>—</span>
-                <RouterLink to="/" search={{ personId: nomination.person.id, personRole: 'ACTOR' }}>
+                <RouterLink
+                  to="/films"
+                  search={{ personId: nomination.person.id, personRole: 'ACTOR' }}
+                >
                   {nomination.person.name}
                 </RouterLink>
               </>

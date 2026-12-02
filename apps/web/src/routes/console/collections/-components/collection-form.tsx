@@ -1,4 +1,5 @@
 import type z from 'zod';
+import { useMemo } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { FilmsSelect } from '~/routes/console/collections/-components/films-select';
 import type { FormComponentProps } from '~/shared/types/form-component-props';
@@ -14,10 +15,15 @@ type Props = FormComponentProps<z.infer<typeof CollectionFormSchema>>;
 
 export const CollectionForm = ({ values }: Props) => {
   const { onClose } = useFormModal();
-  const { data: films = [] } = useQuery(buildGetFilmsByCollectionQueryOptions(values.id));
+  const { data: films } = useQuery(buildGetFilmsByCollectionQueryOptions(values.id));
+  const defaultValues = useMemo(
+    () => ({ ...values, films: films?.map(({ id, title }) => ({ filmId: id, title })) ?? [] }),
+    [values, films],
+  );
 
   const { mutateAsync, isPending } = useMutation({
     mutationFn: mutateEntity(api.collections.create, api.collections.update),
+    onSuccess: onClose,
     meta: {
       invalidateQueries: [
         { queryKey: queryKey('collections.getList') },
@@ -27,20 +33,10 @@ export const CollectionForm = ({ values }: Props) => {
     },
   });
 
-  const submit = async (data: z.infer<typeof CollectionFormSchema>) => {
-    const orderedFilms = data.films.map((film, index) => ({
-      ...film,
-      order: index + 1,
-    }));
-
-    await mutateAsync({ ...data, films: orderedFilms });
-    onClose();
-  };
-
   return (
     <AppForm
-      onSubmit={submit}
-      defaultValues={{ ...values, films: films.map((film) => ({ ...film, filmId: film.id })) }}
+      onSubmit={mutateAsync}
+      defaultValues={defaultValues}
       title={getFormTitle(values, 'Collection')}
       schema={CollectionFormSchema}
       isLoading={isPending}

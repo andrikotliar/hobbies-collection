@@ -37,9 +37,16 @@ export const FilmsSelect = () => {
       <AppForm.Section label="Films">
         <div className={wrapperClassNames}>
           {fields.map((film, index) => (
-            <div className="flex items-center bg-white p-2.5 border border-slate-400" key={film.id}>
+            <div
+              className="flex items-center bg-white p-2.5 border border-slate-400 rounded-md transition-colors hover:bg-slate-50"
+              key={film.id}
+            >
               <div>{film.title}</div>
-              <button className="ml-auto" onClick={() => remove(index)} type="button">
+              <button
+                className="ml-auto cursor-pointer"
+                onClick={() => remove(index)}
+                type="button"
+              >
                 <TrashIcon size={18} />
               </button>
             </div>

@@ -50,9 +50,9 @@
 
 @custom-variant rating-selected {
   &:hover,
-  &:has(.input:checked),
-  &:has(.input:checked) ~ &,
-  &:not(:has(.input:checked)):hover ~ & {
+  &:has(input:checked),
+  &:has(input:checked) ~ &,
+  &:not(:has(input:checked)):hover ~ & {
     @slot;
   }
 }

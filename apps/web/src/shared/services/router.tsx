@@ -24,6 +24,7 @@ const routesToPreload = [
   router.routesByPath['/films/$id'],
   router.routesByPath['/console/films/view/$id'],
   router.routesByPath['/books/$id'],
+  router.routesByPath['/console/books/$id'],
 ];
 
 void Promise.all(routesToPreload.map((route) => router.loadRouteChunk(route)));

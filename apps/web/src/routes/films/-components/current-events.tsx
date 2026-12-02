@@ -11,7 +11,7 @@ type Props = {
 export const CurrentEvents = ({ data }: Props) => {
   const search = useSearch({ from: '/films' });
 
-  if (!data || !data.events.length) {
+  if (!data?.events.length && !data?.anniversaryImagePath) {
     return null;
   }
 
@@ -20,10 +20,10 @@ export const CurrentEvents = ({ data }: Props) => {
   return (
     <div className="flex items-start gap-5 p-1 overflow-x-auto">
       {shouldShowReset && (
-        <Link className="relative w-20 mr-5" to="/">
+        <Link className="relative w-20 mr-5" to="/films">
           <div className="absolute top-0 -right-5 w-0.5 h-20 bg-slate-100" />
           <div className="flex items-center justify-center text-white size-20 bg-linear-45 from-sky-900 to-sky-600 rounded-full border-2 border-white ring-2 ring-sky-600">
-            {data.total}
+            {data.allFilmsCount}
           </div>
           <div className="text-sm text-center mt-1">All films</div>
         </Link>

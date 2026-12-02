@@ -12,7 +12,7 @@ type Props = {
 
 const labelClassNames = clsx(
   '[--icon-fill:transparent] text-amber-400 cursor-pointer',
-  'rating-hover:[--icon-fill:theme(--color-amber-400)]! rating-selected:[--icon-fill::theme(--color-amber-400)]',
+  'rating-hover:[--icon-fill:theme(--color-amber-400)]! rating-selected:[--icon-fill:theme(--color-amber-400)]',
 );
 
 export const RatingInput = ({ size, name, onChange, defaultValue, label }: Props) => {
