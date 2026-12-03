@@ -45,19 +45,19 @@ export default defineConfig({
         display: 'standalone',
         icons: [
           {
-            src: '/icons/icon-180x180_v2.png',
+            src: '/icons/icon-180x180_v3.png',
             sizes: '180x180',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/icons/icon-192x192_v2.png',
+            src: '/icons/icon-192x192_v3.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable',
           },
           {
-            src: '/icons/icon-512x512_v2.png',
+            src: '/icons/icon-512x512_v3.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable',
