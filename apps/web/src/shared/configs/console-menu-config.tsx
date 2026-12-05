@@ -1,10 +1,8 @@
 import {
   BookIcon,
   BuildingIcon,
-  CalendarClockIcon,
   CalendarIcon,
   ClapperboardIcon,
-  ClockIcon,
   Dice3Icon,
   KeyRoundIcon,
   LibraryIcon,
@@ -14,7 +12,6 @@ import {
   UserIcon,
   VideotapeIcon,
 } from 'lucide-react';
-import { DraftLevel } from '@hobbies-collection/shared';
 import type { MenuConfigItem } from '~/shared/types/menu-config-item';
 import clsx from 'clsx';
 
@@ -27,32 +24,6 @@ export const consoleMenuConfig: Record<string, MenuConfigItem> = {
     bg: clsx('from-sky-600 to-sky-400'),
     color: clsx('text-sky-600 hover:border-sky-600 hover:bg-sky-100'),
   },
-  pendingFilms: {
-    id: 'pendingFilms',
-    route: '/console/films',
-    search: {
-      draftLevels: [DraftLevel.PENDING],
-      order: 'asc' as const,
-      orderKey: 'createdAt',
-    },
-    title: 'Pending Films',
-    shortTitle: 'Pending',
-    icon: <CalendarClockIcon />,
-    bg: clsx('from-orange-400 to-orange-300'),
-    color: clsx('text-orange-600 hover:border-orange-600 hover:bg-orange-100'),
-  },
-  upcomingFilms: {
-    id: 'upcomingFilms',
-    route: '/console/films',
-    title: 'Upcoming Films',
-    shortTitle: 'Upcoming',
-    search: {
-      draftLevels: [DraftLevel.UPCOMING],
-    },
-    icon: <ClockIcon />,
-    bg: clsx('from-cyan-800 to-cyan-600'),
-    color: clsx('text-cyan-800 hover:border-cyan-800 hover:bg-cyan-50'),
-  },
   books: {
     id: 'books',
     route: '/console/books',
@@ -60,14 +31,6 @@ export const consoleMenuConfig: Record<string, MenuConfigItem> = {
     icon: <BookIcon />,
     bg: clsx('from-emerald-600 to-emerald-400'),
     color: clsx('text-emerald-600 hover:border-emerald-600 hover:bg-emerald-50'),
-  },
-  plannedBooks: {
-    id: 'planned-books',
-    route: '/console/books',
-    title: 'Planned Books',
-    icon: <CalendarClockIcon />,
-    bg: clsx('from-green-600 to-green-400'),
-    color: clsx('text-green-600 hover:border-green-600 hover:bg-green-50'),
   },
   boardGames: {
     id: 'board-games',
@@ -160,12 +123,8 @@ type ConsoleMenuGroup = {
 
 export const consoleMenuGroups: ConsoleMenuGroup[] = [
   {
-    title: 'Films',
-    itemIds: ['films', 'pendingFilms', 'upcomingFilms'],
-  },
-  {
-    title: 'Other hobbies',
-    itemIds: ['books', 'plannedBooks', 'boardGames'],
+    title: 'Hobbies',
+    itemIds: ['films', 'books', 'boardGames'],
   },
   {
     title: 'Base info',
