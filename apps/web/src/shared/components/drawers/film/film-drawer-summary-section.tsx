@@ -29,7 +29,7 @@ export const FilmDrawerSummarySection = ({ film }: Props) => {
       />
 
       <div className="flex flex-col gap-2.5">
-        <Rating value={film.rating} />
+        <Rating value={film.rating} linkTo="/films" />
         <FilmDrawerTitle>{film.title}</FilmDrawerTitle>
       </div>
 

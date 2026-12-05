@@ -6,6 +6,7 @@ import { BookDrawerSkeleton } from '~/shared/components/drawers/book/book-drawer
 import { LinksGroup } from '~/shared/components/layout/links-group';
 import { AppImage } from '~/shared/components/ui/app-image';
 import { Drawer } from '~/shared/components/ui/drawer';
+import { Rating } from '~/shared/components/ui/rating';
 import { SummaryBlock } from '~/shared/components/ui/summary-block';
 
 type Props = {
@@ -64,8 +65,13 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
       {data && !isLoading && (
         <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col relative">
           {data.status === 'PLANNED' && (
-            <div className="absolute bg-cyan-600 text-white py-2 w-30 pl-5 rounded-br-full shadow-xl text-sm top-0 left-0 uppercase">
+            <div className="absolute bg-cyan-600 text-white py-2 px-4 rounded-br-xl shadow-xl top-0 left-0 uppercase">
               Planned
+            </div>
+          )}
+          {data.rating && data.status !== 'PLANNED' && (
+            <div className="absolute top-0 left-0 bg-slate-800 py-2 px-4 rounded-br-xl shadow-xl">
+              <Rating value={data.rating} linkTo="/books" />
             </div>
           )}
           <div className="w-full">
