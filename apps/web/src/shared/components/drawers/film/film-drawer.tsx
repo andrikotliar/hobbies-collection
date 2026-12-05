@@ -2,7 +2,7 @@ import { Drawer } from '~/shared/components/ui/drawer';
 import { FilmDrawerSummarySection } from './film-drawer-summary-section';
 import { FilmDrawerCastAndCrew } from './film-drawer-cast-and-crew';
 import { FilmDrawerAwards } from './film-drawer-awards';
-import { FilmDrawerPageSkeleton } from '~/shared/components/drawers/film/film-drawer-page-skeleton';
+import { FilmDrawerSkeleton } from '~/shared/components/drawers/film/film-drawer-skeleton';
 import { VisibleSection } from '~/shared/components/layout/visible-section';
 import type { FilmResponse } from '@hobbies-collection/shared';
 
@@ -15,7 +15,7 @@ type Props = {
 export const FilmDrawer = ({ data, isLoading = false, onCloseNavigation }: Props) => {
   return (
     <Drawer isOpen onClose={onCloseNavigation} maxWidth={940}>
-      {isLoading && <FilmDrawerPageSkeleton />}
+      {isLoading && <FilmDrawerSkeleton />}
 
       {data && (
         <div className="flex flex-col text-black">

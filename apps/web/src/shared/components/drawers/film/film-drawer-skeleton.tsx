@@ -58,7 +58,7 @@ const skeletonSummaryConfig: SummaryConfig[] = [
   },
 ];
 
-export const FilmDrawerPageSkeleton = () => {
+export const FilmDrawerSkeleton = () => {
   return (
     <div className="flex flex-col">
       <div className="relative py-7.5 px-4 sm:p-7.5 bg-black/50">

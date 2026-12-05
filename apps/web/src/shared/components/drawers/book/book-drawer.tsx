@@ -1,9 +1,21 @@
 import type { BookResponse } from '@hobbies-collection/shared';
-import { BookIcon, BookOpenIcon, Calendar1Icon, UserRoundPenIcon } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import {
+  BookIcon,
+  BookOpenIcon,
+  Calendar1Icon,
+  LanguagesIcon,
+  PlayingCardsFanIcon,
+  UserRoundPenIcon,
+} from 'lucide-react';
+import { BookDrawerContentWrapper } from '~/shared/components/drawers/book/book-drawer-content-wrapper';
 import { BookDrawerMarkCompletedButton } from '~/shared/components/drawers/book/book-drawer-mark-completed-button';
+import { BookDrawerSkeleton } from '~/shared/components/drawers/book/book-drawer-skeleton';
 import { LinksGroup } from '~/shared/components/layout/links-group';
+import { DataLink } from '~/shared/components/links/data-link';
 import { AppImage } from '~/shared/components/ui/app-image';
 import { Drawer } from '~/shared/components/ui/drawer';
+import { Rating } from '~/shared/components/ui/rating';
 import { SummaryBlock } from '~/shared/components/ui/summary-block';
 
 type Props = {
@@ -13,16 +25,26 @@ type Props = {
 };
 
 const getDataConfig = (book: BookResponse) => {
-  return [
+  const config = [
     {
       label: 'Publication year',
       icon: <Calendar1Icon />,
-      value: book.publicationYear,
+      value: (
+        <DataLink to="/books" query={{ publicationYear: book.publicationYear }}>
+          {book.publicationYear}
+        </DataLink>
+      ),
+      hidden: book.status === 'PLANNED' && book.publicationYear === new Date().getFullYear(),
     },
     {
       label: 'Pages',
       icon: <BookOpenIcon />,
-      value: book.pagesNumber,
+      value: (
+        <DataLink to="/books" query={{ pagesNumber: book.pagesNumber }}>
+          {book.pagesNumber}
+        </DataLink>
+      ),
+      hidden: !book.pagesNumber || book.pagesNumber <= 1,
     },
     {
       label: 'Genres',
@@ -34,6 +56,7 @@ const getDataConfig = (book: BookResponse) => {
           basePath="/books"
         />
       ),
+      hidden: book.genres.length === 0,
     },
     {
       label: 'Authors',
@@ -45,26 +68,42 @@ const getDataConfig = (book: BookResponse) => {
           basePath="/books"
         />
       ),
+      hidden: book.authors.length === 0,
+    },
+    {
+      label: 'Original language',
+      icon: <LanguagesIcon />,
+      value: (
+        <DataLink to="/books" query={{ originalLanguage: book.originalLanguage }}>
+          {book.originalLanguage}
+        </DataLink>
+      ),
     },
   ];
+
+  return config.filter((item) => !item.hidden);
 };
 
 export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
   return (
     <Drawer onClose={onCloseNavigation} isOpen maxWidth={420}>
-      {isLoading && <div>Loading...</div>}
-      {data && (
+      {isLoading && <BookDrawerSkeleton />}
+      {data && !isLoading && (
         <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col relative">
           {data.status === 'PLANNED' && (
-            <div className="absolute bg-cyan-600 text-white py-2 w-30 pl-5 rounded-br-full shadow-xl text-sm top-0 left-0 uppercase">
+            <div className="absolute bg-cyan-600 text-white py-2 px-4 rounded-br-xl shadow-xl top-0 left-0 uppercase">
               Planned
+            </div>
+          )}
+          {data.rating && data.status !== 'PLANNED' && (
+            <div className="absolute top-0 left-0 bg-slate-800/60 py-2 px-4 rounded-br-2xl shadow-xl">
+              <Rating value={data.rating} linkTo="/books" />
             </div>
           )}
           <div className="w-full">
             <AppImage src={data.imagePath} />
           </div>
-          <div className="p-5 pt-0 grow relative flex flex-col gap-5 bg-slate-800">
-            <div className="absolute w-full h-25 -top-25 left-0 bg-linear-to-t from-slate-800 to-transparent" />
+          <BookDrawerContentWrapper>
             <h3 className="text-4xl font-stretch-ultra-condensed font-bold relative -mt-5 text-white">
               {data.title}
             </h3>
@@ -73,10 +112,22 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
                 {item.value}
               </SummaryBlock>
             ))}
-            {data.status === 'PLANNED' && (
-              <BookDrawerMarkCompletedButton id={data.id} title={data.title} />
-            )}
-          </div>
+            <div className="mt-auto flex flex-col gap-2">
+              {data.status === 'PLANNED' && (
+                <BookDrawerMarkCompletedButton id={data.id} title={data.title} />
+              )}
+              {data.isSeries && (
+                <Link
+                  className="bg-cyan-100 text-center rounded-lg py-2.5 px-5 leading-4 flex items-center justify-center gap-2"
+                  to="/books"
+                  search={{ firstBookId: data.firstBookId ?? data.id }}
+                >
+                  <PlayingCardsFanIcon className="size-5" />
+                  <span>View series</span>
+                </Link>
+              )}
+            </div>
+          </BookDrawerContentWrapper>
         </div>
       )}
     </Drawer>

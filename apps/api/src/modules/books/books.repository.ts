@@ -9,6 +9,7 @@ import {
   type TBookReadStatus,
 } from '@hobbies-collection/shared';
 import { and, asc, eq, gt, ilike, inArray, or, sql, desc, type SQL } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/pg-core';
 import { books, booksAuthors, booksGenres, type Book } from '~/database/schema.js';
 import { mapBooksListFilters } from '~/modules/books/helpers/map-books-list-filters.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
@@ -24,9 +25,13 @@ export class BooksRepository {
     queryParams?: BooksListQueryParams,
     status: TBookReadStatus[] = [BookReadStatus.READ],
   ) {
-    const sorting = this.mapSorting(queryParams?.orderKey, queryParams?.order);
+    const sortingKey = queryParams?.firstBookId ? 'seriesOrder' : queryParams?.orderKey;
+    const sortingOrder = queryParams?.firstBookId ? 'asc' : queryParams?.order;
+
+    const sorting = this.mapSorting(sortingKey, sortingOrder);
     const filters = mapBooksListFilters(this.deps.db, queryParams);
     const whereCondition = and(inArray(books.status, status), ...filters);
+
     const query = this.deps.db
       .select({
         id: books.id,
@@ -34,6 +39,7 @@ export class BooksRepository {
         imagePath: books.imagePath,
         year: books.publicationYear,
         status: books.status,
+        ...(queryParams?.firstBookId && { sequenceNumber: books.seriesOrder }),
       })
       .from(books)
       .where(whereCondition)
@@ -48,7 +54,7 @@ export class BooksRepository {
       return { total, list };
     }
 
-    const list = await query.orderBy(desc(books.status), desc(books.readingOrder));
+    const list = await query.orderBy(desc(books.status), asc(books.readingOrder));
 
     return { total, list };
   }
@@ -68,6 +74,22 @@ export class BooksRepository {
         rating: true,
         imagePath: true,
         status: true,
+        firstBookId: true,
+        originalLanguage: true,
+      },
+      extras: (table, { sql }) => {
+        const chapter = alias(books, 'chapter');
+        const matchingChapters = this.deps.db
+          .select({ one: sql`1` })
+          .from(chapter)
+          .where(eq(chapter.firstBookId, table.id));
+
+        return {
+          isSeries: sql<boolean>`
+            ${table.firstBookId} IS NOT NULL
+            OR EXISTS ${matchingChapters}
+          `.as('isSeries'),
+        };
       },
       with: {
         authors: {
@@ -162,6 +184,7 @@ export class BooksRepository {
       where: ilike(books.title, sqlSearchQuery(title)),
       columns: {
         readingOrder: true,
+        title: true,
       },
     });
 
@@ -172,6 +195,7 @@ export class BooksRepository {
     const nextBook = await this.deps.db.query.books.findFirst({
       columns: {
         readingOrder: true,
+        title: true,
       },
       where: gt(books.readingOrder, targetBook.readingOrder),
       orderBy: asc(books.readingOrder),

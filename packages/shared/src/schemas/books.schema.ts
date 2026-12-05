@@ -10,7 +10,7 @@ import { BookReadStatus } from '../enums/book-read-status.enum.js';
 import { buildListOptionSchema } from './list-options.schema.js';
 
 export const BookInputSchema = z.object({
-  title: z.string(),
+  title: z.string().trim().min(1),
   imagePath: z.string().nullable(),
   publicationYear: z.coerce.number().min(1000).nullable(),
   pagesNumber: z.coerce.number().min(1).nullable(),
@@ -21,6 +21,7 @@ export const BookInputSchema = z.object({
   seriesOrder: z.coerce.number(),
   readingOrder: z.number(),
   status: z.enum(BookReadStatus),
+  originalLanguage: z.string().nullable(),
 });
 
 export const BookUpdateSchema = BookInputSchema.partial();
@@ -33,6 +34,7 @@ export const BookSchema = z.object({
   rating: z.number().nullable(),
   imagePath: z.string().nullable(),
   status: z.enum(BookReadStatus),
+  originalLanguage: z.string().nullable(),
 });
 
 const BooksListItemSchema = BookSchema.pick({
@@ -40,7 +42,7 @@ const BooksListItemSchema = BookSchema.pick({
   title: true,
   imagePath: true,
   status: true,
-}).extend({ year: z.number().nullable() });
+}).extend({ year: z.number().nullable(), sequenceNumber: z.number().optional() });
 
 export const BooksListResponseSchema = getListResponseSchema(z.array(BooksListItemSchema));
 
@@ -57,6 +59,10 @@ const BooksListFilters = z.object({
   genreIds: getArrayFromQuery(z.coerce.number()),
   authorIds: getArrayFromQuery(z.coerce.number()),
   rating: z.coerce.number(),
+  firstBookId: z.coerce.number(),
+  publicationYear: z.coerce.number(),
+  pagesNumber: z.coerce.number(),
+  originalLanguage: z.string(),
 });
 
 export const BooksListQueryParamsSchema = buildListQueryParamsSchema(BooksListFilters.partial());
@@ -73,6 +79,8 @@ export const BooksAdminListQueryParamsSchema = buildListQueryParamsSchema(
 export const BookResponseSchema = BookSchema.extend({
   authors: z.array(PersonResponseSchema.pick({ id: true, name: true })),
   genres: z.array(GenreResponseSchema.pick({ id: true, title: true })),
+  isSeries: z.boolean(),
+  firstBookId: z.number().nullable(),
 });
 
 export const BooksAdminListResponseSchema = getListResponseSchema(z.array(BooksListItemSchema));

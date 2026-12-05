@@ -69,7 +69,7 @@ export const AppForm = <
 
   return (
     <FormProvider {...form}>
-      <form className="flex flex-col gap-5 w-full" onSubmit={form.handleSubmit(onSubmit)}>
+      <form className="flex flex-col gap-5 w-full p-0.5" onSubmit={form.handleSubmit(onSubmit)}>
         {title && <FormTitle>{title}</FormTitle>}
         {children}
         <div

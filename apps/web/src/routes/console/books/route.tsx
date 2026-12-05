@@ -87,7 +87,7 @@ function RouteComponent() {
     });
   };
 
-  const filtersCount = countObjectKeys(search, ['order', 'orderKey', 'pageIndex', 'q']);
+  const filtersCount = countObjectKeys(search, { notIn: ['order', 'orderKey', 'pageIndex', 'q'] });
 
   const submitFilter = (data: z.infer<typeof BooksAdminFiltersSchema>) => {
     const filledOptions = filterValues(data);

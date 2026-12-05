@@ -288,6 +288,13 @@
       "when": 1796125480885,
       "tag": "0041_remove-duplicated-foreign-keys",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796494210491,
+      "tag": "0042_add-language-column",
+      "breakpoints": true
     }
   ]
 }

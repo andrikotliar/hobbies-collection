@@ -94,18 +94,18 @@ export class BooksService {
     const data = await this.deps.booksRepository.findOrder(title);
 
     if (!data.targetBook) {
-      return [{ value: 1, label: '1' }];
+      return [{ value: 1, label: 'Target order not found' }];
     }
 
     if (!data.nextBook) {
       const nextOrderNumber = data.targetBook.readingOrder + 1;
 
-      return [{ value: nextOrderNumber, label: nextOrderNumber.toString() }];
+      return [{ value: nextOrderNumber, label: `After: ${data.targetBook.title}` }];
     }
 
     const nextOrderNumber = (data.nextBook.readingOrder + data.targetBook.readingOrder) / 2;
 
-    return [{ value: nextOrderNumber, label: nextOrderNumber.toString() }];
+    return [{ value: nextOrderNumber, label: `After: ${data.nextBook.title}` }];
   }
 
   async search(title?: string, selected?: number[]): Promise<BooksSearchResponse> {

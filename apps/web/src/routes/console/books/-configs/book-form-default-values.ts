@@ -21,5 +21,6 @@ export const getBookFormFullDefaultValues = (): z.infer<typeof BookFormSchema> =
     authors: [],
     seriesOrder: 1,
     pagesNumber: 1,
+    originalLanguage: 'English',
   };
 };

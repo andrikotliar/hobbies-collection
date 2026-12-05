@@ -1,14 +1,16 @@
 import { Link } from '@tanstack/react-router';
 import { StarIcon } from 'lucide-react';
 import clsx from 'clsx';
+import type { FileRoutesByTo } from '~/routeTree.gen';
 
 type Props = {
   value: number;
+  linkTo: keyof FileRoutesByTo;
 };
 
-export const Rating = ({ value }: Props) => {
+export const Rating = ({ value, linkTo }: Props) => {
   return (
-    <Link className="flex gap-1" to="/films" search={{ rating: value }}>
+    <Link className="flex gap-1" to={linkTo} search={{ rating: value }}>
       {Array.from({ length: 3 }, (_, index) => (
         <StarIcon
           key={index}

@@ -98,7 +98,7 @@ export class FilmsService {
       imagePath: this.deps.storageService.constructFullObjectPath(film.imagePath),
       upcoming: film.draft,
       inDays: film.draft && film.releaseDate ? this.getDaysDiffFromToday(film.releaseDate) : null,
-      sequenceNumber: index + 1,
+      sequenceNumber: queries.originFilmId ? index + 1 : null,
       releasedYears:
         film.releaseDate && todayCode === this.getDateCode(new Date(film.releaseDate))
           ? this.countReleasedYear(film.releaseDate)

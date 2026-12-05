@@ -5,7 +5,7 @@ import { RouterProvider } from '@tanstack/react-router';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import type { FileRoutesByTo } from '~/routeTree.gen';
-import { router } from '~/shared/services/router';
+import { router } from '~/shared/services/app-router';
 import type { InvalidateQueryOption } from '~/shared/types/invalidate-query-option';
 import { queryClient } from '~/shared/services/query-client';
 import { Toaster } from '~/shared/components/modals/toaster';

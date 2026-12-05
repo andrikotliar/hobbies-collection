@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { CheckCircle2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '~/shared/components/controls/button';
 import { ConfirmModal } from '~/shared/components/modals/confirm-modal';
@@ -28,7 +29,12 @@ export const BookDrawerMarkCompletedButton = ({ id, title }: Props) => {
 
   return (
     <>
-      <Button variant="secondary" onClick={() => setConfirmationData(id)}>
+      <Button
+        variant="secondary"
+        onClick={() => setConfirmationData(id)}
+        fitWidth
+        icon={<CheckCircle2Icon />}
+      >
         Mark completed
       </Button>
       <ConfirmModal

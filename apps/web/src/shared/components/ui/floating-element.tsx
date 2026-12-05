@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useCloseOnEscape } from '~/shared/hooks/use-close-on-escape';
 import { useFocusTrap } from '~/shared/hooks/use-focus-trap';
@@ -7,9 +7,8 @@ import { useClickOutside } from '~/shared/hooks/use-click-outside';
 import { useResizeObserver } from '~/shared/hooks/use-resize-observer';
 
 type Styles = {
-  left: number;
-  top?: number;
-  bottom?: number;
+  x: number;
+  y?: number;
   width?: number;
 };
 
@@ -18,7 +17,6 @@ type MenuPositionOptions = {
   triggerElement: HTMLElement | null;
   menuMargin: number;
   shouldAdjustToTriggerWidth: boolean;
-  isFixed: boolean;
 };
 
 type Props = {
@@ -32,13 +30,6 @@ type Props = {
    * Top offset from the trigger
    */
   menuMargin?: number;
-  /**
-   * Define the element position on the page
-   * * scroll - the element follow the page scroll
-   * * fixed - the element keeps its position on the page
-   * @default scroll
-   */
-  positionState?: 'scroll' | 'fixed';
   shouldAdjustToTriggerWidth?: boolean;
   shouldFocusTriggerOnClose?: boolean;
   onClose: VoidFunction;
@@ -52,12 +43,11 @@ const updateMenuPosition = ({
   triggerElement,
   menuMargin,
   shouldAdjustToTriggerWidth,
-  isFixed,
 }: MenuPositionOptions): Styles => {
   if (!menuElement || !triggerElement) {
     return {
-      left: 0,
-      top: 0,
+      x: 0,
+      y: 0,
     };
   }
 
@@ -68,6 +58,7 @@ const updateMenuPosition = ({
     bottom,
     top,
     width: buttonWidth,
+    height: buttonHeight,
     right: buttonRight,
   } = triggerElement.getBoundingClientRect();
 
@@ -75,20 +66,18 @@ const updateMenuPosition = ({
   const isOverflowRight = left + menuWidth >= window.innerWidth;
   const isOverflowTop = top - menuHeight <= 0;
 
-  const scrollHight = isFixed ? 0 : window.scrollY;
-
   const params: Styles = {
-    left: isOverflowRight ? buttonRight - menuWidth : left,
+    x: isOverflowRight ? buttonRight - menuWidth : left,
   };
 
   if (shouldAdjustToTriggerWidth) {
     params.width = buttonWidth;
   }
 
-  if (isOverflowBottom && !isOverflowTop && !isFixed) {
-    params.bottom = document.body.scrollHeight - top + menuMargin - scrollHight;
+  if (isOverflowBottom && !isOverflowTop) {
+    params.y = top + menuMargin - menuHeight - buttonHeight;
   } else {
-    params.top = bottom + menuMargin + scrollHight;
+    params.y = bottom + menuMargin;
   }
 
   return params;
@@ -103,17 +92,35 @@ const setPosition = (menuElem: HTMLDivElement | null, styles: Styles) => {
     menuElem.style.width = styles.width + 'px';
   }
 
-  if (styles.top) {
-    menuElem.style.top = styles.top + 'px';
-    menuElem.style.bottom = '';
+  menuElem.style.transform = `translate(${styles.x}px, ${styles.y}px)`;
+};
+
+const getScrollableAncestors = (element: HTMLElement | null) => {
+  if (!element) {
+    return [];
   }
 
-  if (styles.bottom) {
-    menuElem.style.bottom = styles.bottom + 'px';
-    menuElem.style.top = '';
+  const ancestors = [];
+
+  let parent = element.parentElement;
+
+  while (parent && parent !== document.body) {
+    const styles = window.getComputedStyle(parent);
+
+    const isScrollable =
+      /(auto|scroll|overlay)/.test(styles.overflowY) ||
+      /(auto|scroll|overlay)/.test(styles.overflowX);
+
+    if (isScrollable) {
+      ancestors.push(parent);
+    }
+
+    parent = parent.parentElement;
   }
 
-  menuElem.style.left = styles.left + 'px';
+  ancestors.push(window);
+
+  return ancestors;
 };
 
 export const FloatingElement = ({
@@ -125,7 +132,6 @@ export const FloatingElement = ({
   shouldAdjustToTriggerWidth = false,
   shouldFocusTriggerOnClose = false,
   onClose,
-  positionState = 'scroll',
   ...divProps
 }: Props) => {
   const menuRef = useRef<HTMLDivElement>(null);
@@ -138,7 +144,6 @@ export const FloatingElement = ({
         triggerElement: triggerRef.current,
         menuMargin,
         shouldAdjustToTriggerWidth,
-        isFixed: positionState === 'fixed',
       }),
     );
   }, []);
@@ -167,19 +172,40 @@ export const FloatingElement = ({
         triggerElement: triggerRef.current,
         menuMargin,
         shouldAdjustToTriggerWidth,
-        isFixed: positionState === 'fixed',
       }),
     );
   };
 
   useResizeObserver(resizeObserver, document.body);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setPosition(
+        menuRef.current,
+        updateMenuPosition({
+          menuElement: menuRef.current,
+          triggerElement: triggerRef.current,
+          menuMargin,
+          shouldAdjustToTriggerWidth,
+        }),
+      );
+    };
+
+    const ancestors = getScrollableAncestors(triggerRef.current);
+    if (isOpen && ancestors.length) {
+      ancestors.forEach((ancestor) => ancestor.addEventListener('scroll', handleScroll));
+    }
+
+    return () => {
+      ancestors.forEach((ancestor) => ancestor.removeEventListener('scroll', handleScroll));
+    };
+  }, [isOpen, triggerRef]);
+
   return createPortal(
     <div
       ref={menuRef}
       className={clsx(
-        positionState === 'fixed' ? 'fixed' : 'absolute',
-        'bg-white rounded-lg shadow-sm border border-slate-300 min-w-37 z-1100',
+        'fixed bg-white rounded-lg top-0 left-0 shadow-sm border border-slate-300 min-w-37 z-9999',
         className,
       )}
       {...divProps}

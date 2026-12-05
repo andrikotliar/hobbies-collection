@@ -21,12 +21,12 @@ export const router = createRouter({
 });
 
 const routesToPreload = [
-  router.routesByPath['/films/$id'],
-  router.routesByPath['/console/films/view/$id'],
-  router.routesByPath['/books/$id'],
-  router.routesByPath['/console/books/$id'],
-  router.routesByPath['/console'],
-  router.routesByPath['/console/'],
+  router.routesById['/films/$id'],
+  router.routesById['/console/films/view/$id'],
+  router.routesById['/books/$id'],
+  router.routesById['/console/books/$id'],
+  router.routesById['/console'],
+  router.routesById['/console/'],
 ];
 
 void Promise.all(routesToPreload.map((route) => router.loadRouteChunk(route)));
