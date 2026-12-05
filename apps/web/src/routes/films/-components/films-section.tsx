@@ -127,7 +127,7 @@ export const FilmsSection = ({ onToggleFilter }: FilmsSectionProps) => {
 
   const sortingValues = getSortingValues();
 
-  const filterCount = countObjectKeys(searchParams, ['pageIndex', 'order', 'orderKey']);
+  const filterCount = countObjectKeys(searchParams, { notIn: ['pageIndex', 'order', 'orderKey'] });
 
   return (
     <div className="relative w-full flex flex-col gap-5">

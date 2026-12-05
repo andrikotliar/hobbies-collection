@@ -9,6 +9,7 @@ import {
   type TBookReadStatus,
 } from '@hobbies-collection/shared';
 import { and, asc, eq, gt, ilike, inArray, or, sql, desc, type SQL } from 'drizzle-orm';
+import { alias, type PgColumn } from 'drizzle-orm/pg-core';
 import { books, booksAuthors, booksGenres, type Book } from '~/database/schema.js';
 import { mapBooksListFilters } from '~/modules/books/helpers/map-books-list-filters.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
@@ -24,17 +25,27 @@ export class BooksRepository {
     queryParams?: BooksListQueryParams,
     status: TBookReadStatus[] = [BookReadStatus.READ],
   ) {
-    const sorting = this.mapSorting(queryParams?.orderKey, queryParams?.order);
+    const sortingKey = queryParams?.firstBookId ? 'seriesOrder' : queryParams?.orderKey;
+    const sortingOrder = queryParams?.firstBookId ? 'asc' : queryParams?.order;
+
+    const sorting = this.mapSorting(sortingKey, sortingOrder);
     const filters = mapBooksListFilters(this.deps.db, queryParams);
     const whereCondition = and(inArray(books.status, status), ...filters);
+
+    const selectParams: Record<string, PgColumn> = {
+      id: books.id,
+      title: books.title,
+      imagePath: books.imagePath,
+      year: books.publicationYear,
+      status: books.status,
+    };
+
+    if (queryParams?.firstBookId) {
+      selectParams.sequenceNumber = books.seriesOrder;
+    }
+
     const query = this.deps.db
-      .select({
-        id: books.id,
-        title: books.title,
-        imagePath: books.imagePath,
-        year: books.publicationYear,
-        status: books.status,
-      })
+      .select(selectParams)
       .from(books)
       .where(whereCondition)
       .limit(PAGE_LIMITS.booksList)
@@ -68,6 +79,21 @@ export class BooksRepository {
         rating: true,
         imagePath: true,
         status: true,
+        firstBookId: true,
+      },
+      extras: (table, { sql }) => {
+        const chapter = alias(books, 'chapter');
+        const matchingChapters = this.deps.db
+          .select({ one: sql`1` })
+          .from(chapter)
+          .where(eq(chapter.firstBookId, table.id));
+
+        return {
+          isSeries: sql<boolean>`
+            ${table.firstBookId} IS NOT NULL
+            OR EXISTS ${matchingChapters}
+          `.as('isSeries'),
+        };
       },
       with: {
         authors: {

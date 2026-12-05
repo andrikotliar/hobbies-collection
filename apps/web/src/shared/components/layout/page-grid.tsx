@@ -9,7 +9,7 @@ type GenericItem = {
   id: number;
   title: string;
   imagePath?: string | null;
-  sequenceNumber?: number;
+  sequenceNumber?: number | null;
   year?: string | number | null;
 };
 

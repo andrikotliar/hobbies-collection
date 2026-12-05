@@ -1,9 +1,17 @@
 import type { BookResponse } from '@hobbies-collection/shared';
-import { BookIcon, BookOpenIcon, Calendar1Icon, UserRoundPenIcon } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import {
+  BookIcon,
+  BookOpenIcon,
+  Calendar1Icon,
+  PlayingCardsFanIcon,
+  UserRoundPenIcon,
+} from 'lucide-react';
 import { BookDrawerContentWrapper } from '~/shared/components/drawers/book/book-drawer-content-wrapper';
 import { BookDrawerMarkCompletedButton } from '~/shared/components/drawers/book/book-drawer-mark-completed-button';
 import { BookDrawerSkeleton } from '~/shared/components/drawers/book/book-drawer-skeleton';
 import { LinksGroup } from '~/shared/components/layout/links-group';
+import { DataLink } from '~/shared/components/links/data-link';
 import { AppImage } from '~/shared/components/ui/app-image';
 import { Drawer } from '~/shared/components/ui/drawer';
 import { Rating } from '~/shared/components/ui/rating';
@@ -20,13 +28,21 @@ const getDataConfig = (book: BookResponse) => {
     {
       label: 'Publication year',
       icon: <Calendar1Icon />,
-      value: book.publicationYear,
+      value: (
+        <DataLink to="/books" query={{ publicationYear: book.publicationYear }}>
+          {book.publicationYear}
+        </DataLink>
+      ),
       hidden: book.status === 'PLANNED' && book.publicationYear === new Date().getFullYear(),
     },
     {
       label: 'Pages',
       icon: <BookOpenIcon />,
-      value: book.pagesNumber,
+      value: (
+        <DataLink to="/books" query={{ pagesNumber: book.pagesNumber }}>
+          {book.pagesNumber}
+        </DataLink>
+      ),
       hidden: !book.pagesNumber || book.pagesNumber <= 1,
     },
     {
@@ -70,7 +86,7 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
             </div>
           )}
           {data.rating && data.status !== 'PLANNED' && (
-            <div className="absolute top-0 left-0 bg-slate-800 py-2 px-4 rounded-br-xl shadow-xl">
+            <div className="absolute top-0 left-0 bg-slate-800/60 py-2 px-4 rounded-br-2xl shadow-xl">
               <Rating value={data.rating} linkTo="/books" />
             </div>
           )}
@@ -88,6 +104,16 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
             ))}
             {data.status === 'PLANNED' && (
               <BookDrawerMarkCompletedButton id={data.id} title={data.title} />
+            )}
+            {data.isSeries && (
+              <Link
+                className="bg-cyan-100 text-center rounded-lg py-2.5 px-5 leading-4 flex items-center justify-center gap-2"
+                to="/books"
+                search={{ firstBookId: data.firstBookId ?? data.id }}
+              >
+                <PlayingCardsFanIcon />
+                <span>View series</span>
+              </Link>
             )}
           </BookDrawerContentWrapper>
         </div>

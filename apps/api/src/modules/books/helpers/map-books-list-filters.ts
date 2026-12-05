@@ -1,5 +1,5 @@
 import type { BooksListQueryParams } from '@hobbies-collection/shared';
-import { and, eq, exists, ilike, inArray, type SQL } from 'drizzle-orm';
+import { and, eq, exists, ilike, inArray, or, type SQL } from 'drizzle-orm';
 import { books, booksAuthors, booksGenres } from '~/database/schema.js';
 import type { Database } from '~/plugins/index.js';
 import { sqlSearchQuery } from '~/shared/helpers/sql-search-query.js';
@@ -12,7 +12,7 @@ export const mapBooksListFilters = (
     return [];
   }
 
-  const { rating, authorIds, genreIds, q } = queryParams;
+  const { rating, authorIds, genreIds, q, firstBookId, publicationYear, pagesNumber } = queryParams;
 
   const filters: SQL[] = [];
 
@@ -44,6 +44,22 @@ export const mapBooksListFilters = (
           .where(and(eq(books.id, booksGenres.bookId), inArray(booksGenres.genreId, genreIds))),
       ),
     );
+  }
+
+  if (firstBookId) {
+    const filter = or(eq(books.firstBookId, firstBookId), eq(books.id, firstBookId));
+
+    if (filter) {
+      filters.push(filter);
+    }
+  }
+
+  if (publicationYear) {
+    filters.push(eq(books.publicationYear, publicationYear));
+  }
+
+  if (pagesNumber) {
+    filters.push(eq(books.pagesNumber, pagesNumber));
   }
 
   return filters;

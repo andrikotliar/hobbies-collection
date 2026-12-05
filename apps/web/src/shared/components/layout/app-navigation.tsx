@@ -37,6 +37,7 @@ const getNavigationConfig = (location: ParsedLocation): NavLink[] => [
     icon: <BookIcon className={iconClassName} />,
     title: 'Books',
     path: '/books',
+    isActive: location.pathname.includes('books') && !location.pathname.includes('console'),
   },
   {
     id: 'board-games',

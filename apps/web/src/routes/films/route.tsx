@@ -81,7 +81,7 @@ function RootPageContainer() {
     };
   }, [routeSearch]);
 
-  const filtersCount = countObjectKeys(routeSearch, ['pageIndex']);
+  const filtersCount = countObjectKeys(routeSearch, { notIn: ['pageIndex'] });
 
   return (
     <PageLayout>

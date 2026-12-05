@@ -1,11 +1,17 @@
+type Params<T extends Record<string, any>> = {
+  notIn: (keyof T)[];
+};
+
 export const countObjectKeys = <T extends Record<string, any>>(
   params: T,
-  filterKeys?: (keyof T)[],
+  options: Partial<Params<T>> = {},
 ) => {
+  const { notIn } = options;
+
   const keys = Object.keys(params);
 
-  if (filterKeys) {
-    const filteredKeys = keys.filter((key) => !filterKeys.includes(key));
+  if (notIn) {
+    const filteredKeys = keys.filter((key) => !notIn.includes(key));
     return filteredKeys.length;
   }
 
