@@ -72,7 +72,7 @@ export const ConsolePageList = <T extends DefaultListItem>({
       </div>
       <div>
         {shouldShowHeader && (
-          <div className="bg-slate-200 rounded-t-md px-2.5 pt-2.5 pb-3.5 -mb-1">
+          <div className="bg-slate-200 rounded-t-lg px-2.5 pt-2.5 pb-3.5 -mb-1">
             {onNavigateToForm && (
               <Link
                 className="flex items-center gap-1 leading-px uppercase text-sm font-bold hover:text-sky-600"
@@ -86,7 +86,7 @@ export const ConsolePageList = <T extends DefaultListItem>({
             {typeof onCreate === 'function' && (
               <button
                 onClick={onCreate}
-                className="flex items-center gap-1 leading-px uppercase text-sm font-bold hover:text-sky-600"
+                className="cursor-pointer flex items-center gap-1 leading-px uppercase text-sm font-bold hover:text-sky-600"
               >
                 <PlusIcon size={18} />
                 <span>{createItemTitle}</span>
