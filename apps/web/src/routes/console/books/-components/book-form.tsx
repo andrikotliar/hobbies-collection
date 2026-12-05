@@ -125,18 +125,6 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
       <AppForm.TextInput name="title" label="Title" />
       <AppForm.FileInput name="imagePath" label="Cover" />
       <AppForm.RatingInput name="rating" label="Rating" size={3} />
-      <AppForm.Select name="genres" label="Genres" isMulti options={initialData.options.genres} />
-      <AppForm.TextInput name="publicationYear" label="Publication year" type="number" />
-      <AppForm.TextInput name="pagesNumber" label="Pages number" type="number" />
-      <AppForm.AsyncSelect
-        name="authors"
-        label="Authors"
-        optionsLoader={api.people.search}
-        queryKeyParams={{ key: queryKey('people.search')[0], values: defaultValues?.authors }}
-        isOptionsLoading={isPeoplePending}
-        onCreateOption={(value) => createNewPerson({ value })}
-        isMulti
-      />
       {isOrderSelectHidden ? (
         <div className="flex flex-col gap-1">
           <FieldLabel>Reading order</FieldLabel>
@@ -156,11 +144,26 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
             optionsLoader={api.books.getReadingOrder}
             queryKeyParams={{ key: 'searchReadingOrder' }}
           />
-          <div className="mt-auto">
-            <Button icon={<XIcon />} onClick={() => setIsOrderEditing(false)} />
-          </div>
+          {isOrderEditing && (
+            <div className="mt-auto">
+              <Button icon={<XIcon />} onClick={() => setIsOrderEditing(false)} />
+            </div>
+          )}
         </div>
       )}
+      <AppForm.Select name="genres" label="Genres" isMulti options={initialData.options.genres} />
+      <AppForm.TextInput name="publicationYear" label="Publication year" type="number" />
+      <AppForm.TextInput name="pagesNumber" label="Pages number" type="number" />
+      <AppForm.AsyncSelect
+        name="authors"
+        label="Authors"
+        optionsLoader={api.people.search}
+        queryKeyParams={{ key: queryKey('people.search')[0], values: defaultValues?.authors }}
+        isOptionsLoading={isPeoplePending}
+        onCreateOption={(value) => createNewPerson({ value })}
+        isMulti
+      />
+
       <AppForm.Select name="status" label="Status" options={bookReadStatusOptions} />
       <BookOrderSelect currentId={values.id} value={defaultValues?.firstBookId} />
     </AppForm>
