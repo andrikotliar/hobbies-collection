@@ -48,7 +48,7 @@ export class BooksRepository {
       return { total, list };
     }
 
-    const list = await query.orderBy(desc(books.status), desc(books.readingOrder));
+    const list = await query.orderBy(desc(books.status), asc(books.readingOrder));
 
     return { total, list };
   }
@@ -162,6 +162,7 @@ export class BooksRepository {
       where: ilike(books.title, sqlSearchQuery(title)),
       columns: {
         readingOrder: true,
+        title: true,
       },
     });
 
@@ -172,6 +173,7 @@ export class BooksRepository {
     const nextBook = await this.deps.db.query.books.findFirst({
       columns: {
         readingOrder: true,
+        title: true,
       },
       where: gt(books.readingOrder, targetBook.readingOrder),
       orderBy: asc(books.readingOrder),
