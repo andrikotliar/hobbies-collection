@@ -4,6 +4,7 @@ import {
   BookIcon,
   BookOpenIcon,
   Calendar1Icon,
+  LanguagesIcon,
   PlayingCardsFanIcon,
   UserRoundPenIcon,
 } from 'lucide-react';
@@ -68,6 +69,15 @@ const getDataConfig = (book: BookResponse) => {
         />
       ),
       hidden: book.authors.length === 0,
+    },
+    {
+      label: 'Original language',
+      icon: <LanguagesIcon />,
+      value: (
+        <DataLink to="/books" query={{ originalLanguage: book.originalLanguage }}>
+          {book.originalLanguage}
+        </DataLink>
+      ),
     },
   ];
 

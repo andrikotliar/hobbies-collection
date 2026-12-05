@@ -13,6 +13,7 @@ import { Button } from '~/shared/components/controls/button';
 import { AppForm } from '~/shared/components/form/app-form';
 import { FieldLabel } from '~/shared/components/ui/field-label';
 import { Loader } from '~/shared/components/ui/loader';
+import { languageOptions } from '~/shared/configs/language-options-config';
 import { useFormModal } from '~/shared/context/form-modal-context';
 import { getFormTitle } from '~/shared/helpers/get-form-title';
 import { getObjectsDiff } from '~/shared/helpers/get-objects-diff';
@@ -163,7 +164,7 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
         onCreateOption={(value) => createNewPerson({ value })}
         isMulti
       />
-
+      <AppForm.Select name="originalLanguage" label="Original language" options={languageOptions} />
       <AppForm.Select name="status" label="Status" options={bookReadStatusOptions} />
       <BookOrderSelect currentId={values.id} value={defaultValues?.firstBookId} />
     </AppForm>

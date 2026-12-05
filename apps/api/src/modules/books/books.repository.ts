@@ -80,6 +80,7 @@ export class BooksRepository {
         imagePath: true,
         status: true,
         firstBookId: true,
+        originalLanguage: true,
       },
       extras: (table, { sql }) => {
         const chapter = alias(books, 'chapter');

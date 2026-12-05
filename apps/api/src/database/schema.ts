@@ -564,6 +564,7 @@ export const books = pgTable('books', {
   readingOrder: numeric('reading_order', { mode: 'number' }).notNull(),
   firstBookId: integer('first_book_id'),
   seriesOrder: integer('series_order').notNull().default(1),
+  originalLanguage: text('original_language'),
   createdAt: timestamp('created_at', { precision: 3, mode: 'string' }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { precision: 3, mode: 'string' })
     .defaultNow()

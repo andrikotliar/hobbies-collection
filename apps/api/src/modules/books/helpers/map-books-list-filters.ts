@@ -12,7 +12,16 @@ export const mapBooksListFilters = (
     return [];
   }
 
-  const { rating, authorIds, genreIds, q, firstBookId, publicationYear, pagesNumber } = queryParams;
+  const {
+    rating,
+    authorIds,
+    genreIds,
+    q,
+    firstBookId,
+    publicationYear,
+    pagesNumber,
+    originalLanguage,
+  } = queryParams;
 
   const filters: SQL[] = [];
 
@@ -60,6 +69,10 @@ export const mapBooksListFilters = (
 
   if (pagesNumber) {
     filters.push(eq(books.pagesNumber, pagesNumber));
+  }
+
+  if (originalLanguage) {
+    filters.push(eq(books.originalLanguage, originalLanguage));
   }
 
   return filters;

@@ -21,6 +21,7 @@ export const BookInputSchema = z.object({
   seriesOrder: z.coerce.number(),
   readingOrder: z.number(),
   status: z.enum(BookReadStatus),
+  originalLanguage: z.string().nullable(),
 });
 
 export const BookUpdateSchema = BookInputSchema.partial();
@@ -33,6 +34,7 @@ export const BookSchema = z.object({
   rating: z.number().nullable(),
   imagePath: z.string().nullable(),
   status: z.enum(BookReadStatus),
+  originalLanguage: z.string().nullable(),
 });
 
 const BooksListItemSchema = BookSchema.pick({
@@ -60,6 +62,7 @@ const BooksListFilters = z.object({
   firstBookId: z.coerce.number(),
   publicationYear: z.coerce.number(),
   pagesNumber: z.coerce.number(),
+  originalLanguage: z.string(),
 });
 
 export const BooksListQueryParamsSchema = buildListQueryParamsSchema(BooksListFilters.partial());
