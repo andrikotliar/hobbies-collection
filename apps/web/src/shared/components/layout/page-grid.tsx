@@ -9,7 +9,7 @@ type GenericItem = {
   id: number;
   title: string;
   imagePath?: string | null;
-  sequenceNum?: number;
+  sequenceNumber?: number;
   year?: string | number | null;
 };
 
@@ -88,9 +88,9 @@ export const PageGrid = <TData extends GenericItem>({
           clickableParams={clickableParams}
         >
           <div className="relative w-full aspect-10/16 rounded-lg overflow-hidden bg-slate-100">
-            {item.sequenceNum && (
-              <div className="text-sm absolute top-1.75 left-1.75 flex items-center justify-center bg-white w-7 h-7 rounded-full shadow-sm">
-                {item.sequenceNum}
+            {item.sequenceNumber && (
+              <div className="text-sm absolute top-1.75 left-1.75 flex items-center justify-center bg-white size-7 rounded-full shadow-md z-9">
+                {item.sequenceNumber}
               </div>
             )}
             {itemBanner?.isVisible(item) && (

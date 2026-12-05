@@ -87,6 +87,7 @@ export class FilmsRepository {
         imagePath: films.imagePath,
         releaseDate: films.releaseDate,
         draft: films.draft,
+        sequenceNumber: films.sequenceNumber,
       })
       .from(films)
       .where(and(...filters, drafts))
