@@ -1,6 +1,8 @@
 import type { BookResponse } from '@hobbies-collection/shared';
 import { BookIcon, BookOpenIcon, Calendar1Icon, UserRoundPenIcon } from 'lucide-react';
+import { BookDrawerContentWrapper } from '~/shared/components/drawers/book/book-drawer-content-wrapper';
 import { BookDrawerMarkCompletedButton } from '~/shared/components/drawers/book/book-drawer-mark-completed-button';
+import { BookDrawerSkeleton } from '~/shared/components/drawers/book/book-drawer-skeleton';
 import { LinksGroup } from '~/shared/components/layout/links-group';
 import { AppImage } from '~/shared/components/ui/app-image';
 import { Drawer } from '~/shared/components/ui/drawer';
@@ -13,16 +15,18 @@ type Props = {
 };
 
 const getDataConfig = (book: BookResponse) => {
-  return [
+  const config = [
     {
       label: 'Publication year',
       icon: <Calendar1Icon />,
       value: book.publicationYear,
+      hidden: book.status === 'PLANNED' && book.publicationYear === new Date().getFullYear(),
     },
     {
       label: 'Pages',
       icon: <BookOpenIcon />,
       value: book.pagesNumber,
+      hidden: !book.pagesNumber || book.pagesNumber <= 1,
     },
     {
       label: 'Genres',
@@ -34,6 +38,7 @@ const getDataConfig = (book: BookResponse) => {
           basePath="/books"
         />
       ),
+      hidden: book.genres.length === 0,
     },
     {
       label: 'Authors',
@@ -45,15 +50,18 @@ const getDataConfig = (book: BookResponse) => {
           basePath="/books"
         />
       ),
+      hidden: book.authors.length === 0,
     },
   ];
+
+  return config.filter((item) => !item.hidden);
 };
 
 export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
   return (
     <Drawer onClose={onCloseNavigation} isOpen maxWidth={420}>
-      {isLoading && <div>Loading...</div>}
-      {data && (
+      {isLoading && <BookDrawerSkeleton />}
+      {data && !isLoading && (
         <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col relative">
           {data.status === 'PLANNED' && (
             <div className="absolute bg-cyan-600 text-white py-2 w-30 pl-5 rounded-br-full shadow-xl text-sm top-0 left-0 uppercase">
@@ -63,8 +71,7 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
           <div className="w-full">
             <AppImage src={data.imagePath} />
           </div>
-          <div className="p-5 pt-0 grow relative flex flex-col gap-5 bg-slate-800">
-            <div className="absolute w-full h-25 -top-25 left-0 bg-linear-to-t from-slate-800 to-transparent" />
+          <BookDrawerContentWrapper>
             <h3 className="text-4xl font-stretch-ultra-condensed font-bold relative -mt-5 text-white">
               {data.title}
             </h3>
@@ -76,7 +83,7 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
             {data.status === 'PLANNED' && (
               <BookDrawerMarkCompletedButton id={data.id} title={data.title} />
             )}
-          </div>
+          </BookDrawerContentWrapper>
         </div>
       )}
     </Drawer>
