@@ -9,7 +9,7 @@ import {
   type TBookReadStatus,
 } from '@hobbies-collection/shared';
 import { and, asc, eq, gt, ilike, inArray, or, sql, desc, type SQL } from 'drizzle-orm';
-import { alias, type PgColumn } from 'drizzle-orm/pg-core';
+import { alias } from 'drizzle-orm/pg-core';
 import { books, booksAuthors, booksGenres, type Book } from '~/database/schema.js';
 import { mapBooksListFilters } from '~/modules/books/helpers/map-books-list-filters.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
@@ -32,20 +32,15 @@ export class BooksRepository {
     const filters = mapBooksListFilters(this.deps.db, queryParams);
     const whereCondition = and(inArray(books.status, status), ...filters);
 
-    const selectParams: Record<string, PgColumn> = {
-      id: books.id,
-      title: books.title,
-      imagePath: books.imagePath,
-      year: books.publicationYear,
-      status: books.status,
-    };
-
-    if (queryParams?.firstBookId) {
-      selectParams.sequenceNumber = books.seriesOrder;
-    }
-
     const query = this.deps.db
-      .select(selectParams)
+      .select({
+        id: books.id,
+        title: books.title,
+        imagePath: books.imagePath,
+        year: books.publicationYear,
+        status: books.status,
+        ...(queryParams?.firstBookId && { sequenceNumber: books.seriesOrder }),
+      })
       .from(books)
       .where(whereCondition)
       .limit(PAGE_LIMITS.booksList)
