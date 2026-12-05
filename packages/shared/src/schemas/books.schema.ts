@@ -10,7 +10,7 @@ import { BookReadStatus } from '../enums/book-read-status.enum.js';
 import { buildListOptionSchema } from './list-options.schema.js';
 
 export const BookInputSchema = z.object({
-  title: z.string(),
+  title: z.string().trim(),
   imagePath: z.string().nullable(),
   publicationYear: z.coerce.number().min(1000).nullable(),
   pagesNumber: z.coerce.number().min(1).nullable(),
