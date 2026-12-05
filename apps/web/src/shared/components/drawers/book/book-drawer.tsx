@@ -102,19 +102,21 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
                 {item.value}
               </SummaryBlock>
             ))}
-            {data.status === 'PLANNED' && (
-              <BookDrawerMarkCompletedButton id={data.id} title={data.title} />
-            )}
-            {data.isSeries && (
-              <Link
-                className="bg-cyan-100 text-center rounded-lg py-2.5 px-5 leading-4 flex items-center justify-center gap-2"
-                to="/books"
-                search={{ firstBookId: data.firstBookId ?? data.id }}
-              >
-                <PlayingCardsFanIcon />
-                <span>View series</span>
-              </Link>
-            )}
+            <div className="mt-auto flex flex-col gap-2">
+              {data.status === 'PLANNED' && (
+                <BookDrawerMarkCompletedButton id={data.id} title={data.title} />
+              )}
+              {data.isSeries && (
+                <Link
+                  className="bg-cyan-100 text-center rounded-lg py-2.5 px-5 leading-4 flex items-center justify-center gap-2"
+                  to="/books"
+                  search={{ firstBookId: data.firstBookId ?? data.id }}
+                >
+                  <PlayingCardsFanIcon className="size-5" />
+                  <span>View series</span>
+                </Link>
+              )}
+            </div>
           </BookDrawerContentWrapper>
         </div>
       )}

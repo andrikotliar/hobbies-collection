@@ -28,7 +28,7 @@ export const BookDrawerMarkCompletedButton = ({ id, title }: Props) => {
   });
 
   return (
-    <div className="mt-auto">
+    <>
       <Button
         variant="secondary"
         onClick={() => setConfirmationData(id)}
@@ -44,6 +44,6 @@ export const BookDrawerMarkCompletedButton = ({ id, title }: Props) => {
         isPending={mutation.isPending}
         title={`Mark "${title}" as completed?`}
       />
-    </div>
+    </>
   );
 };
