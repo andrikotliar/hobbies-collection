@@ -47,8 +47,7 @@ export const ConsoleHeader = () => {
         isOpen={isMenuOpen}
         onClose={() => setIsMenuOpen(false)}
         triggerRef={buttonRef}
-        menuMargin={20}
-        positionState="fixed"
+        menuMargin={5}
       >
         <div className="flex flex-col p-2.5 max-h-100 md:max-h-1/2 gap-2.5 overflow-y-auto">
           {menuItems.map((item) => (
