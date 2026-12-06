@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 
-export const CHART_COLORS = [
+export const chartColorsConfig = [
   {
     fill: clsx('fill-sky-600'),
     bg: clsx('bg-sky-600'),
@@ -43,17 +43,7 @@ export const CHART_COLORS = [
   },
 ] as const;
 
-export const generateChartColors = (count: number) => {
-  return Array.from({ length: count }, (_, index) => {
-    if (CHART_COLORS[index]) {
-      const color = CHART_COLORS[index];
-
-      return color;
-    }
-
-    return {
-      fill: clsx('fill-slate-300'),
-      bg: clsx('fill-slate-300'),
-    };
-  });
+export const defaultChartColorConfig = {
+  fill: clsx('fill-slate-400'),
+  bg: clsx('bg-slate-400'),
 };

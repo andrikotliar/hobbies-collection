@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import clsx from 'clsx';
-import { generateChartColors } from '~/shared/helpers/generate-chart-colors';
 import { createDonutChartSlicePath } from '~/shared/helpers/create-donut-chart-slice-path';
+import { chartColorsConfig, defaultChartColorConfig } from '~/shared/configs/chart-colors-config';
 
 type Item = {
   title: string;
@@ -49,10 +49,6 @@ export const DonutChart = ({
 }: Props) => {
   const [info, setInfo] = useState(getDefaultInfoParams(total));
 
-  const colors = useMemo(() => {
-    return generateChartColors(data.length);
-  }, [data.length]);
-
   const totalByValues = useMemo(() => data.reduce((sum, item) => sum + item.value, 0), [data]);
 
   const slices = useMemo(() => {
@@ -63,7 +59,7 @@ export const DonutChart = ({
 
       const slice: Slice = {
         ...item,
-        color: colors[index],
+        color: chartColorsConfig[index] ?? defaultChartColorConfig,
         startAngle: currentAngle,
         endAngle: currentAngle + angle,
         percentage: (item.value / total) * 100,
@@ -73,7 +69,7 @@ export const DonutChart = ({
 
       return slice;
     });
-  }, [data, colors, totalByValues, total]);
+  }, [data, totalByValues, total]);
 
   const handleMouseEnter = (slice: Slice, index: number) => {
     setInfo({
