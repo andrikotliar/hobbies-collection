@@ -1,0 +1,130 @@
+{
+  "id": 431,
+  "title": "Shanghai Noon",
+  "releaseDate": "2000-05-26",
+  "type": "FILM",
+  "duration": 110,
+  "budget": 55000000,
+  "boxOffice": 99000000,
+  "imagePath": "posters/shanghai_noon.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Comedy",
+      "id": 6
+    },
+    {
+      "title": "Adventures",
+      "id": 3
+    },
+    {
+      "title": "Western",
+      "id": 24
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Canada",
+      "id": 3
+    },
+    {
+      "title": "Hong Kong",
+      "id": 16
+    },
+    {
+      "title": "Switzerland",
+      "id": 35
+    }
+  ],
+  "studios": [
+    {
+      "title": "Touchstone Pictures",
+      "id": 92
+    },
+    {
+      "title": "Spyglass Entertainment",
+      "id": 118
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=C6tduzl-EY8&pp=ygUVc2hhbmdoYWkgbm9vbiB0cmFpbGVy",
+      "order": 1,
+      "id": 433
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3085,
+      "name": "Tom Dey",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 2248,
+      "name": "Miles Millar",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 2247,
+      "name": "Alfred Gough",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3086,
+      "name": "Gary Barber",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3087,
+      "name": "Roger Birnbaum",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 2249,
+      "name": "Randy Edelman",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1730,
+      "name": "Dan Mindel",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 485,
+      "name": "Jackie Chan",
+      "role": "ACTOR",
+      "details": "Chon Wang"
+    },
+    {
+      "id": 897,
+      "name": "Owen Wilson",
+      "role": "ACTOR",
+      "details": "Roy O'Bannon"
+    },
+    {
+      "id": 745,
+      "name": "Lucy Liu",
+      "role": "ACTOR",
+      "details": "Princess Pei Pei"
+    },
+    {
+      "id": 3088,
+      "name": " Roger Yuan",
+      "role": "ACTOR",
+      "details": "Lo Fong"
+    }
+  ]
+}

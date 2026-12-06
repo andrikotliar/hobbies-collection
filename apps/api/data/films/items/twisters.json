@@ -1,0 +1,110 @@
+{
+  "id": 430,
+  "title": "Twisters",
+  "releaseDate": "2024-07-19",
+  "type": "FILM",
+  "duration": 122,
+  "budget": 155000000,
+  "boxOffice": 372000000,
+  "imagePath": "posters/twisters.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Disaster",
+      "id": 11
+    },
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "Universal Pictures",
+      "id": 13
+    },
+    {
+      "title": "Warner Bros. Pictures",
+      "id": 8
+    },
+    {
+      "title": "Amblin Entertainment",
+      "id": 39
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=wdok0rZdmx4&pp=ygUQdHdpc3RlcnMgdHJhaWxlcg%3D%3D",
+      "order": 1,
+      "id": 432
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 2221,
+      "name": "Lee Isaac Chung",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3081,
+      "name": "Mark L. Smith",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1704,
+      "name": "Frank Marshall",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1746,
+      "name": "Patrick Crowley",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1931,
+      "name": "Benjamin Wallfisch",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1730,
+      "name": "Dan Mindel",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 3082,
+      "name": " Daisy Edgar-Jones",
+      "role": "ACTOR",
+      "details": "Kate"
+    },
+    {
+      "id": 3083,
+      "name": "Glen Powell",
+      "role": "ACTOR",
+      "details": "Tyler"
+    },
+    {
+      "id": 3084,
+      "name": "Anthony Ramos",
+      "role": "ACTOR",
+      "details": "Javi"
+    }
+  ]
+}
