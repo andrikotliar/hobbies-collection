@@ -1,0 +1,118 @@
+{
+  "id": 429,
+  "title": "Dark Matter",
+  "releaseDate": "2024-05-08",
+  "type": "SERIES",
+  "duration": 46,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/dark_matter.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    }
+  ],
+  "studios": [
+    {
+      "title": "Matt Tolmach Productions",
+      "id": 116
+    },
+    {
+      "title": "Apple TV+",
+      "id": 73
+    },
+    {
+      "title": "Sony Pictures Television",
+      "id": 117
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=j6ucGt_Xp14&pp=ygUcZGFyayBtYXR0ZXIgc2Vhc29uIDEgdHJhaWxlcg%3D%3D",
+      "order": 1,
+      "id": 430
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=zhB6_1UbR7s&pp=ygUcZGFyayBtYXR0ZXIgc2Vhc29uIDIgdHJhaWxlcg%3D%3D",
+      "order": 2,
+      "id": 431
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3073,
+      "name": "Blake Crouch",
+      "role": "CREATOR",
+      "details": null
+    },
+    {
+      "id": 3074,
+      "name": "Mac Quayle",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3075,
+      "name": "John Lindley",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 3076,
+      "name": "Jeffrey Greeley",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 3077,
+      "name": "Joel Edgerton",
+      "role": "ACTOR",
+      "details": "Jason Dessen"
+    },
+    {
+      "id": 546,
+      "name": "Jennifer Connelly",
+      "role": "ACTOR",
+      "details": "Daniela Vargas Dessen"
+    },
+    {
+      "id": 38,
+      "name": "Alice Braga",
+      "role": "ACTOR",
+      "details": "Amanda Lucas"
+    },
+    {
+      "id": 3078,
+      "name": "Jimmi Simpson",
+      "role": "ACTOR",
+      "details": "Ryan Holder"
+    },
+    {
+      "id": 3079,
+      "name": " Dayo Okeniyi",
+      "role": "ACTOR",
+      "details": "Leighton Vance"
+    },
+    {
+      "id": 3080,
+      "name": "Oakes Fegley",
+      "role": "ACTOR",
+      "details": "Charlie Dessen"
+    }
+  ],
+  "seriesExtension": {
+    "id": 91,
+    "episodesTotal": 19,
+    "seasonsTotal": 2
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": 433,
+  "title": "The Space Between Us",
+  "releaseDate": "2017-02-03",
+  "type": "FILM",
+  "duration": 120,
+  "budget": 30000000,
+  "boxOffice": 16000000,
+  "imagePath": "posters/the_space_between_us.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    },
+    {
+      "title": "Romance",
+      "id": 8
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "China",
+      "id": 14
+    }
+  ],
+  "studios": [
+    {
+      "title": "Los Angeles Media Fund",
+      "id": 119
+    },
+    {
+      "title": "Huayi Brothers Media",
+      "id": 120
+    },
+    {
+      "title": "STX Entertainment",
+      "id": 99
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=x73-573aWfs&pp=ygUcVGhlIFNwYWNlIEJldHdlZW4gVXMgdHJhaWxlcg%3D%3D",
+      "order": 1,
+      "id": 435
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3095,
+      "name": "Peter Chelsom",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3096,
+      "name": "Allan Loeb",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3097,
+      "name": "Richard Barton Lewis",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3098,
+      "name": "Andrew Lockington",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3099,
+      "name": "Barry Peterson",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 90,
+      "name": "Asa Butterfield",
+      "role": "ACTOR",
+      "details": "Gardner Elliot"
+    },
+    {
+      "id": 3100,
+      "name": "Britt Robertson",
+      "role": "ACTOR",
+      "details": "Tulsa"
+    },
+    {
+      "id": 3101,
+      "name": "Carla Gugino",
+      "role": "ACTOR",
+      "details": "Kendra Wyndham"
+    },
+    {
+      "id": 395,
+      "name": "Gary Oldman",
+      "role": "ACTOR",
+      "details": "Nathaniel Shepherd"
+    }
+  ]
+}
