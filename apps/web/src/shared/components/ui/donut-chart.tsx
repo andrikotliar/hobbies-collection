@@ -18,7 +18,10 @@ type Props = {
 };
 
 type Slice = Item & {
-  color: string;
+  color: {
+    bg: string;
+    fill: string;
+  };
   startAngle: number;
   endAngle: number;
   percentage: number;
@@ -86,10 +89,12 @@ export const DonutChart = ({
   };
 
   return (
-    <div className="bg-white rounded-lg p-5 shadow-sm [&:has(.highlighted_slice)_.slice:not(.highlighted_slice)]:opacity-20">
-      {title && <div className="font-stretch-condensed uppercase text-xl">{title}</div>}
-      <div className="flex flex-col items-center md:flex-row justify-center gap-6">
-        <div className="relative">
+    <div className="bg-white rounded-lg p-5 shadow-sm [&:has(.highlighted-slice)_.slice:not(.highlighted-slice)]:opacity-20">
+      {title && (
+        <div className="font-stretch-condensed font-semibold uppercase text-xl">{title}</div>
+      )}
+      <div className="flex flex-col md:flex-row justify-center gap-6">
+        <div className="relative size-60">
           <svg width={size} height={size} viewBox="0 0 240 240">
             {slices.map((slice, index) => (
               <path
@@ -104,35 +109,34 @@ export const DonutChart = ({
                   slice.startAngle,
                   slice.endAngle,
                 )}
-                fill={slice.color}
-                className={clsx('slice transition-opacity', {
+                className={clsx('slice transition-opacity', slice.color.fill, {
                   'highlighted-slice': index === info.index,
                 })}
               />
             ))}
           </svg>
-          <div className="center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+          <div className="text-center absolute top-1/2 left-1/2 -translate-1/2">
             <div className="text-sm whitespace-nowrap">{info.title}</div>
             <div className="font-bold text-2xl">{info.value}</div>
             <div className="text-sm text-gray-600">{info.percentage}</div>
           </div>
         </div>
-        <div className="flex flex-col gap-2 w-full h-full max-h-60 md:max-h-none md:h-60 overflow-auto grow">
+        <div className="flex flex-col gap-2 w-full grow">
           {slices.map((slice, index) => (
             <div
               key={slice.title}
-              className="flex items-center gap-5 justify-between pr-2.5"
+              className="flex items-center gap-5 justify-between relative z-1 cursor-default group"
               onMouseEnter={() => handleMouseEnter(slice, index)}
               onMouseLeave={handleMouseLeave}
             >
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 bg-white pr-1">
                 <span
-                  className="size-6 shrink-0 rounded-sm"
-                  style={{ backgroundColor: slice.color }}
+                  className={clsx('size-6 shrink-0 rounded-sm group-hover:ring-2', slice.color.bg)}
                 />
                 <span>{slice.title}</span>
               </div>
-              <div>{formatPercentage(slice.percentage)}</div>
+              <div className="bg-white pl-1">{formatPercentage(slice.percentage)}</div>
+              <div className="absolute w-full h-1 border-b border-dashed border-slate-400 left-0 bottom-1 -z-1" />
             </div>
           ))}
         </div>

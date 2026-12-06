@@ -1,54 +1,46 @@
+import clsx from 'clsx';
+
 export const CHART_COLORS = [
-  'hsl(221 83% 53%)',
-  'hsl(142 71% 45%)',
-  'hsl(38 92% 50%)',
-  'hsl(280 65% 60%)',
-  'hsl(0 72% 55%)',
-  'hsl(190 80% 45%)',
-  'hsl(330 70% 55%)',
-  'hsl(84 55% 45%)',
-  'hsl(15 80% 55%)',
-  'hsl(260 70% 55%)',
-  'hsl(170 60% 40%)',
-  'hsl(45 85% 55%)',
-  'hsl(200 65% 50%)',
-  'hsl(110 50% 45%)',
-  'hsl(350 65% 50%)',
-  'hsl(300 55% 50%)',
-  'hsl(25 70% 45%)',
-  'hsl(150 55% 50%)',
-  'hsl(230 55% 65%)',
-  'hsl(65 55% 45%)',
-  'hsl(210 75% 40%)',
-  'hsl(125 60% 40%)',
-  'hsl(50 90% 45%)',
-  'hsl(270 55% 45%)',
-  'hsl(10 70% 45%)',
-  'hsl(185 65% 40%)',
-  'hsl(315 60% 45%)',
-  'hsl(95 50% 40%)',
-  'hsl(25 85% 60%)',
-  'hsl(245 60% 60%)',
-  'hsl(160 65% 45%)',
-  'hsl(55 75% 50%)',
-  'hsl(195 70% 55%)',
-  'hsl(100 45% 50%)',
-  'hsl(340 65% 60%)',
-  'hsl(290 60% 60%)',
-  'hsl(30 65% 55%)',
-  'hsl(135 50% 55%)',
-  'hsl(215 60% 60%)',
-  'hsl(70 50% 50%)',
-  'hsl(225 70% 65%)',
-  'hsl(145 55% 60%)',
-  'hsl(40 80% 60%)',
-  'hsl(275 55% 70%)',
-  'hsl(5 65% 65%)',
-  'hsl(180 55% 55%)',
-  'hsl(325 55% 65%)',
-  'hsl(90 45% 60%)',
-  'hsl(20 75% 65%)',
-  'hsl(250 55% 70%)',
+  {
+    fill: clsx('fill-sky-600'),
+    bg: clsx('bg-sky-600'),
+  },
+  {
+    fill: clsx('fill-emerald-300'),
+    bg: clsx('bg-emerald-300'),
+  },
+  {
+    fill: clsx('fill-red-300'),
+    bg: clsx('bg-red-300'),
+  },
+  {
+    fill: clsx('fill-purple-400'),
+    bg: clsx('bg-purple-400'),
+  },
+  {
+    fill: clsx('fill-amber-400'),
+    bg: clsx('bg-amber-400'),
+  },
+  {
+    fill: clsx('fill-pink-400'),
+    bg: clsx('bg-pink-400'),
+  },
+  {
+    fill: clsx('fill-fuchsia-200'),
+    bg: clsx('bg-fuchsia-200'),
+  },
+  {
+    fill: clsx('fill-cyan-200'),
+    bg: clsx('bg-cyan-200'),
+  },
+  {
+    fill: clsx('fill-lime-300'),
+    bg: clsx('bg-lime-300'),
+  },
+  {
+    fill: clsx('fill-orange-200'),
+    bg: clsx('bg-orange-200'),
+  },
 ] as const;
 
 export const generateChartColors = (count: number) => {
@@ -59,8 +51,9 @@ export const generateChartColors = (count: number) => {
       return color;
     }
 
-    const hue = (index * 137.508) % 360;
-
-    return `hsl(${hue} 65% 55%)`;
+    return {
+      fill: clsx('fill-slate-300'),
+      bg: clsx('fill-slate-300'),
+    };
   });
 };
