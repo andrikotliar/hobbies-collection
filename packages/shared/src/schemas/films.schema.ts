@@ -326,7 +326,12 @@ export const FilmTrailersResponseSchema = z.object({
 const StatsEnum = z.enum(['genres', 'countries', 'studios', 'types']);
 
 export const FilmStatsResponseSchema = z.object({
-  stats: z.record(StatsEnum, z.array(z.object({ title: z.string(), value: z.number() }))),
+  stats: z.array(
+    z.object({
+      stat: StatsEnum,
+      values: z.array(z.object({ title: z.string(), value: z.number() })),
+    }),
+  ),
   filmsTotal: z.number(),
 });
 
