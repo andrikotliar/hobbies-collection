@@ -1,9 +1,10 @@
-import type {
-  BoardGameInput,
-  BoardGameResponse,
-  BoardGamesListQueryParams,
-  BoardGamesListResponse,
-  BoardGameUpdateInput,
+import {
+  PAGE_LIMITS,
+  type BoardGameInput,
+  type BoardGameResponse,
+  type BoardGamesListQueryParams,
+  type BoardGamesListResponse,
+  type BoardGameUpdateInput,
 } from '@hobbies-collection/shared';
 import { throwIfNotFound } from '~/shared/helpers/throw-if-not-found.js';
 import type { Deps } from '~/shared/types/deps.js';
@@ -11,8 +12,15 @@ import type { Deps } from '~/shared/types/deps.js';
 export class BoardGamesService {
   constructor(private readonly deps: Deps<'boardGamesRepository'>) {}
 
-  getList(queries?: BoardGamesListQueryParams): Promise<BoardGamesListResponse> {
-    return this.deps.boardGamesRepository.list(queries);
+  async getList(queries?: BoardGamesListQueryParams): Promise<BoardGamesListResponse> {
+    const list = await this.deps.boardGamesRepository.list(queries);
+    const total = await this.deps.boardGamesRepository.count();
+
+    return {
+      list,
+      total,
+      pageLimit: PAGE_LIMITS.boardGames,
+    };
   }
 
   async getBoardGame(id: number): Promise<BoardGameResponse> {

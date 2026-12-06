@@ -295,6 +295,13 @@
       "when": 1796494210491,
       "tag": "0042_add-language-column",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796571649509,
+      "tag": "0043_update-board-game-columns",
+      "breakpoints": true
     }
   ]
 }

@@ -629,10 +629,8 @@ export const booksGenres = pgTable(
 export const boardGames = pgTable('board_games', {
   id: serial('id').primaryKey().notNull(),
   title: text('title').notNull(),
-  description: text('description').notNull(),
-  mainGameId: integer('main_game_id'),
-  gamesPlayed: integer('games_played').default(0),
-  releasedYear: integer('released_year').notNull(),
+  baseGameId: integer('main_game_id'),
+  releaseYear: integer('release_year').notNull(),
   rating: integer('rating').notNull().default(1),
   imagePath: text('image_path'),
   createdAt: timestamp('created_at', { precision: 3, mode: 'string' }).defaultNow().notNull(),

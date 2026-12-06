@@ -6,7 +6,7 @@ import {
   type BoardGameUpdateInput,
   type SortingOrder,
 } from '@hobbies-collection/shared';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, eq, isNull, type SQL } from 'drizzle-orm';
 import { boardGames, boardGamesCreators, type BoardGame } from '~/database/schema.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
 import { updateTableRelations } from '~/shared/helpers/update-table-relations.js';
@@ -21,25 +21,27 @@ export class BoardGamesRepository {
       .select({
         id: boardGames.id,
         title: boardGames.title,
-        releasedYear: boardGames.releasedYear,
+        releaseYear: boardGames.releaseYear,
         imagePath: boardGames.imagePath,
       })
       .from(boardGames)
-      .where(isNull(boardGames.mainGameId))
+      .where(isNull(boardGames.baseGameId))
       .limit(PAGE_LIMITS.boardGames)
       .offset(getSkipValue('boardGames', queries?.pageIndex))
       .orderBy(sorting);
   }
 
+  count(filters?: SQL) {
+    return this.deps.db.$count(boardGames, filters);
+  }
+
   get(id: number) {
     return this.deps.db.query.boardGames.findFirst({
-      where: and(eq(boardGames.id, id), isNull(boardGames.mainGameId)),
+      where: and(eq(boardGames.id, id), isNull(boardGames.baseGameId)),
       columns: {
         id: true,
         title: true,
-        description: true,
-        gamesPlayed: true,
-        releasedYear: true,
+        releaseYear: true,
         rating: true,
         imagePath: true,
       },
@@ -63,11 +65,11 @@ export class BoardGamesRepository {
       .select({
         id: boardGames.id,
         title: boardGames.title,
-        releasedYear: boardGames.releasedYear,
+        releaseYear: boardGames.releaseYear,
         imagePath: boardGames.imagePath,
       })
       .from(boardGames)
-      .where(eq(boardGames.mainGameId, mainGameId));
+      .where(eq(boardGames.baseGameId, mainGameId));
   }
 
   delete(id: number) {

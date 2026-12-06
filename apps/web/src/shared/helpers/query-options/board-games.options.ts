@@ -1,10 +1,13 @@
 import { queryOptions } from '@tanstack/react-query';
 import { api, queryKey } from '~/shared/services/api';
+import type { QueryParams } from '~/shared/types/extract-params';
 
-export const buildGetBoardGamesListQueryOptions = () => {
+export const buildGetBoardGamesListQueryOptions = (
+  queryParams: QueryParams<typeof api.boardGames.getGamesList>,
+) => {
   return queryOptions({
-    queryKey: queryKey('boardGames.getGamesList'),
-    queryFn: () => api.boardGames.getGamesList({ queryParams: {} }),
+    queryKey: queryKey('boardGames.getGamesList', queryParams),
+    queryFn: () => api.boardGames.getGamesList({ queryParams }),
   });
 };
 

@@ -1,8 +1,4 @@
-import {
-  BookReadStatus,
-  convertEnumValuesToOption,
-  type ListOption,
-} from '@hobbies-collection/shared';
+import { BookReadStatus, convertEnumValuesToOption } from '@hobbies-collection/shared';
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { PencilIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -20,6 +16,7 @@ import { getObjectsDiff } from '~/shared/helpers/get-objects-diff';
 import { isNewItem } from '~/shared/helpers/is-new-item';
 import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
 import { uploadImage } from '~/shared/helpers/upload-image';
+import { useCreatePerson } from '~/shared/hooks/use-create-person';
 import { BookFormSchema } from '~/shared/schemas/book-form.schema';
 import { api, queryKey } from '~/shared/services/api';
 import type { ApiResponse } from '~/shared/types/extract-params';
@@ -90,23 +87,7 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
     },
   });
 
-  const { mutateAsync: createNewPerson, isPending: isPeoplePending } = useMutation({
-    mutationFn: async ({ value }: { value: string }): Promise<ListOption<number>> => {
-      if (!value.length) {
-        throw new Error('Name cannot be empty');
-      }
-      const result = await api.people.create({
-        input: {
-          name: value,
-        },
-      });
-
-      return {
-        value: result.id,
-        label: result.name,
-      };
-    },
-  });
+  const { mutateAsync: createNewPerson, isPending: isPeoplePending } = useCreatePerson();
 
   if (isLoading) {
     return <Loader size={20} minLoaderHight={500} />;
@@ -161,7 +142,7 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
         optionsLoader={api.people.search}
         queryKeyParams={{ key: queryKey('people.search')[0], values: defaultValues?.authors }}
         isOptionsLoading={isPeoplePending}
-        onCreateOption={(value) => createNewPerson({ value })}
+        onCreateOption={createNewPerson}
         isMulti
       />
       <AppForm.Select name="originalLanguage" label="Original language" options={languageOptions} />
