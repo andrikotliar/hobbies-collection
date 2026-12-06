@@ -360,17 +360,12 @@ export class FilmsService {
       return { stats: cachedValue, filmsTotal };
     }
 
-    const result: FilmStatsResponse['stats'] = {
-      types: [],
-      countries: [],
-      studios: [],
-      genres: [],
-    };
+    const result: FilmStatsResponse['stats'] = [];
 
-    for await (const block of statBlocks) {
-      const stats = await this.aggregate(block);
+    for await (const stat of statBlocks) {
+      const values = await this.aggregate(stat);
 
-      result[block] = stats;
+      result.push({ stat, values });
     }
 
     this.deps.inMemoryCacheService.set('statistic', result);
