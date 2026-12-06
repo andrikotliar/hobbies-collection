@@ -52,15 +52,17 @@ export class CollectionEventsService {
 
     const events = await this.deps.collectionEventsRepository.getEvents(dateCode);
 
-    this.deps.inMemoryCacheService.set('todayEvents', {
-      dateCode,
-      events,
-    });
-
-    return events.map((event) => ({
+    const values = events.map((event) => ({
       ...event,
       imagePath: this.deps.storageService.constructFullObjectPath(event.imagePath),
     }));
+
+    this.deps.inMemoryCacheService.set('todayEvents', {
+      dateCode,
+      events: values,
+    });
+
+    return values;
   }
 
   async createEvent(input: CreateCollectionEventInput) {
