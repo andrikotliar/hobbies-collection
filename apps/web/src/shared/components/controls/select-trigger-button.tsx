@@ -33,7 +33,7 @@ export const TriggerButton = ({
   ref,
 }: Props) => {
   return (
-    <div className="relative bg-white rounded-lg group">
+    <div className="relative bg-white rounded-lg group overflow-hidden">
       <input
         ref={ref}
         onClick={onClick}
@@ -53,9 +53,9 @@ export const TriggerButton = ({
       />
       <div
         className={clsx(
-          'absolute top-1/2 left-2.5 -translate-y-1/2 opacity-0',
+          'absolute top-0 left-0 w-full h-full flex items-center opacity-0',
           'peer-disabled:text-slate-600 peer-disabled:z-2 peer-disabled:select-none',
-          'peer-placeholder-shown:opacity-100',
+          'peer-placeholder-shown:opacity-100 whitespace-nowrap p-2.5',
         )}
       >
         {displayedValue}

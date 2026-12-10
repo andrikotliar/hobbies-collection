@@ -503,7 +503,7 @@ export const filmsPeople = pgTable(
 
 export const people = pgTable('people', {
   id: serial().primaryKey().notNull(),
-  name: text().notNull(),
+  name: text().notNull().unique(),
   createdAt: timestamp('created_at', { precision: 3, mode: 'string' }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { precision: 3, mode: 'string' })
     .notNull()

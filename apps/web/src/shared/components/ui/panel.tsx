@@ -15,7 +15,7 @@ export const Panel = ({
 }: Props) => {
   return (
     <div
-      className={clsx('bg-white rounded-lg shadow-md w-full', {
+      className={clsx('border border-slate-300 bg-white rounded-lg w-full', {
         ['p-5']: hasPaddings,
         ['flex flex-col gap-5']: isFlexContainer,
         ['overflow-y-auto h-full']: isScrollable,

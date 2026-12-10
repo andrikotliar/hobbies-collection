@@ -385,8 +385,13 @@ export class FilmsService {
     return this.deps.filmsRepository.unlinkCollection(collectionId);
   }
 
-  getFilmChapters(filmId: number) {
-    return this.deps.filmsRepository.getFilmsByOriginId(filmId);
+  async getFilmChapters(filmId: number) {
+    const films = await this.deps.filmsRepository.getFilmsByOriginId(filmId);
+
+    return films.map((film) => ({
+      ...film,
+      imagePath: this.deps.storageService.constructFullObjectPath(film.imagePath),
+    }));
   }
 
   private getValidatedOptions<T extends { updatedAt: string }>(

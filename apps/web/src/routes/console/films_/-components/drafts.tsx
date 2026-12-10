@@ -71,7 +71,7 @@ export const Drafts = ({ selectedDraft, onSelectDraft }: Props) => {
       <div className="border border-slate-300 rounded-sm bg-slate-50">
         {data.map((draft) => (
           <div
-            className="flex items-center justify-between gap-5 p-2.5 border-b border-b-slate-300 last:border-b-0"
+            className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-5 p-2.5 border-b border-b-slate-300 last:border-b-0"
             key={draft.id}
           >
             <div>

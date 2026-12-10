@@ -77,7 +77,8 @@ export const AppForm = <
             'flex flex-wrap gap-5',
             'w-full sticky bottom-0 z-10',
             '[&>button]:grow',
-            islandActions && 'bottom-15 md:bottom-0 p-5 bg-white rounded-lg',
+            islandActions &&
+              'bottom-15 md:bottom-0 p-5 bg-white rounded-lg border border-slate-300',
           )}
         >
           {onReset && (
