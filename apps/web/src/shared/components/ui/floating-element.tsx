@@ -164,7 +164,7 @@ export const FloatingElement = ({
     containerRef: menuRef,
   });
 
-  const resizeObserver = () => {
+  const observeSizeChange = () => {
     setPosition(
       menuRef.current,
       updateMenuPosition({
@@ -176,7 +176,21 @@ export const FloatingElement = ({
     );
   };
 
-  useResizeObserver(resizeObserver, document.body);
+  useResizeObserver(observeSizeChange, document.body);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      observeSizeChange();
+    });
+
+    if (menuRef.current) {
+      observer.observe(menuRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [menuRef.current]);
 
   useEffect(() => {
     const handleScroll = () => {

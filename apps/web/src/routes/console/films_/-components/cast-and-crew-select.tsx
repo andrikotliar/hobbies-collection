@@ -10,17 +10,17 @@ type Props = {
 };
 
 const rolesNextSelect: Record<Enum<typeof PersonRole>, Enum<typeof PersonRole>> = {
-  CREATOR: 'ACTOR',
+  ACTOR: 'DIRECTOR',
   DIRECTOR: 'WRITER',
   WRITER: 'PRODUCER',
   PRODUCER: 'COMPOSER',
   COMPOSER: 'CAMERAMAN',
   CAMERAMAN: 'ACTOR',
-  ACTOR: 'DIRECTOR',
+  CREATOR: 'ACTOR',
 };
 
 export const CastAndCrewSelect = ({ positionOptions }: Props) => {
-  const { control } = useFormContext<z.infer<typeof FilmFormSchema>>();
+  const { control, getValues } = useFormContext<z.infer<typeof FilmFormSchema>>();
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -28,8 +28,9 @@ export const CastAndCrewSelect = ({ positionOptions }: Props) => {
   });
 
   const handleAddNewPerson = () => {
-    const prevField = fields.at(-1);
-    const nextRole = prevField ? rolesNextSelect[prevField.role] : 'DIRECTOR';
+    const crew = getValues('castAndCrew');
+    const prevField = crew.at(-1);
+    const nextRole = prevField ? rolesNextSelect[prevField.role] : 'ACTOR';
     append(
       {
         role: nextRole,

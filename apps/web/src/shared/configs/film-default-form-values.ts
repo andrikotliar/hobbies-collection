@@ -21,7 +21,7 @@ export const filmDefaultFormValues: z.infer<typeof FilmFormSchema> = {
   awards: [],
   trailers: [],
   seriesExtension: null,
-  draft: false,
+  draft: true,
   originFilmId: null,
   sequenceNumber: 1,
 };

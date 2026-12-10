@@ -7,9 +7,18 @@ export const errorHandler = (error: FastifyError, _: FastifyRequest, reply: Fast
   console.error(error);
 
   if (error instanceof DrizzleQueryError) {
-    return reply.code(ResponseCode.BAD_REQUEST).send({
-      statusCode: ResponseCode.BAD_REQUEST,
-      message: error.cause?.message ?? 'Query error',
+    const cause = error.cause as { code: string; detail: string } | undefined;
+
+    if (cause?.code === '23505' && cause.detail) {
+      return reply.code(ResponseCode.BAD_REQUEST).send({
+        statusCode: ResponseCode.BAD_REQUEST,
+        message: cause.detail,
+      });
+    }
+
+    return reply.code(ResponseCode.SERVER_ERROR).send({
+      statusCode: ResponseCode.SERVER_ERROR,
+      message: 'Failed persist data',
     });
   }
 

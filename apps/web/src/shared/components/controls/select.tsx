@@ -289,7 +289,12 @@ export const Select = <T extends ListOption<any>>({
                 ref={(button) => {
                   optionsRef.current[index] = button!;
                 }}
-                onClick={() => handleSelectValue(option, isActive)}
+                onClick={() => {
+                  handleSelectValue(option, isActive);
+                  if (inputRef.current && isMulti) {
+                    inputRef.current.focus();
+                  }
+                }}
                 className={clsx(
                   'w-full text-left p-2.5 first:rounded-t-lg last:rounded-b-lg hover:bg-slate-100 focus:bg-sky-100 outline-none',
                   {

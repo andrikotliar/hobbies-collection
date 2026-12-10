@@ -27,11 +27,11 @@ export const PageHeaderFilters = <TSortingField extends ListOption<any>>({
   isSortingDisabled = false,
 }: PageHeaderFiltersProps<TSortingField>) => {
   return (
-    <div className="w-full flex justify-start xl:w-auto items-center relative xl:justify-end gap-2.5 grow p-1 overflow-hidden">
+    <div className="_header-filters w-full flex justify-start xl:w-auto items-center relative xl:justify-end gap-2.5 grow p-1 overflow-hidden">
       <TextInput
         icon={<SearchIcon />}
         placeholder="Search films"
-        className="xl:max-w-md w-full max-md:has-[input:focus]:w-screen max-md:has-[input:focus]:shrink-0"
+        className="xl:max-w-md w-full max-md:has-[input:focus]:calc(100wv-40px) max-md:has-[input:focus]:shrink-0"
         onChange={onSearch}
         isClearable
       />

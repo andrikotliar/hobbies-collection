@@ -12,7 +12,7 @@ export const FormArrayWrapper = ({ children, onCreate, createButtonLabel = 'Add 
     <div className="flex flex-col gap-5">
       {children}
       <div>
-        <Button onClick={onCreate} icon={<PlusIcon />} variant="secondary">
+        <Button onClick={onCreate} icon={<PlusIcon />} variant="light">
           {createButtonLabel}
         </Button>
       </div>

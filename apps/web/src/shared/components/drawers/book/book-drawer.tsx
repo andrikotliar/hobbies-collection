@@ -78,6 +78,7 @@ const getDataConfig = (book: BookResponse) => {
           {book.originalLanguage}
         </DataLink>
       ),
+      hidden: book.originalLanguage === null,
     },
   ];
 

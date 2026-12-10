@@ -40,9 +40,7 @@ export const FilmChapterSelect = () => {
           label="Origin film"
           isOptionsLoading={isLoading}
         />
-        {data.length > 1 && (
-          <AppForm.OrderSelect name="sequenceNumber" list={data} currentId={filmId} />
-        )}
+        <AppForm.OrderSelect name="sequenceNumber" list={data} currentId={filmId} />
       </div>
     </AppForm.Section>
   );
