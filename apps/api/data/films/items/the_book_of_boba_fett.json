@@ -1,0 +1,114 @@
+{
+  "id": 443,
+  "title": "The Book of Boba Fett",
+  "releaseDate": "2021-12-29",
+  "type": "SERIES",
+  "duration": 50,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/the_book_of_boba_fett.webp",
+  "originFilmId": 146,
+  "sequenceNumber": 11.25,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    }
+  ],
+  "studios": [
+    {
+      "title": "Lucasfilm",
+      "id": 37
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=rOJ1cw6mohw&pp=ygUeVGhlIEJvb2sgb2YgQm9iYSBGZXR0ICB0cmFpbGVy",
+      "order": 1,
+      "id": 447
+    }
+  ],
+  "awards": [
+    {
+      "id": 2,
+      "title": "Saturn Awards",
+      "nominations": [
+        {
+          "title": "Best Actress in a Streaming Series",
+          "id": 342
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Emmy Awards",
+      "nominations": [
+        {
+          "title": "Outstanding Special Visual Effects in a Season or a Movie",
+          "id": 251
+        }
+      ]
+    }
+  ],
+  "castAndCrew": [
+    {
+      "id": 1107,
+      "name": "Temuera Morrison",
+      "role": "ACTOR",
+      "details": "Boba Fett"
+    },
+    {
+      "id": 847,
+      "name": "Ming-Na Wen",
+      "role": "ACTOR",
+      "details": "Fennec Shand"
+    },
+    {
+      "id": 913,
+      "name": "Pedro Pascal",
+      "role": "ACTOR",
+      "details": "The Mandalorian"
+    },
+    {
+      "id": 601,
+      "name": "Jon Favreau",
+      "role": "CREATOR",
+      "details": null
+    },
+    {
+      "id": 2035,
+      "name": "Ludwig Göransson",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 2225,
+      "name": "David Klein",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 1377,
+      "name": "Dean Cundey",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 3151,
+      "name": "Paul Hughen",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 92,
+    "episodesTotal": 7,
+    "seasonsTotal": 1
+  }
+}

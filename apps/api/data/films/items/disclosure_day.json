@@ -1,0 +1,128 @@
+{
+  "id": 530,
+  "title": "Disclosure Day",
+  "releaseDate": "2026-06-12",
+  "type": "FILM",
+  "duration": 145,
+  "budget": 115000000,
+  "boxOffice": 247000000,
+  "imagePath": "posters/disclosure_day",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Canada",
+      "id": 3
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    },
+    {
+      "title": "New Zealand",
+      "id": 15
+    }
+  ],
+  "studios": [
+    {
+      "title": "Universal Pictures",
+      "id": 13
+    },
+    {
+      "title": "Amblin Entertainment",
+      "id": 39
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://youtu.be/lsi-eDgCt-E?si=gMhfKZ0ojDSf7N9R",
+      "order": 1,
+      "id": 337
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 341,
+      "name": "Emily Blunt",
+      "role": "ACTOR",
+      "details": "Margaret Fairchild"
+    },
+    {
+      "id": 3195,
+      "name": "Josh O'Connor",
+      "role": "ACTOR",
+      "details": "Dr. Daniel Kellner"
+    },
+    {
+      "id": 3196,
+      "name": "Eve Hewson",
+      "role": "ACTOR",
+      "details": "Jane Blankenship"
+    },
+    {
+      "id": 3197,
+      "name": "Colin Firth",
+      "role": "ACTOR",
+      "details": "Noah Scanlon"
+    },
+    {
+      "id": 3185,
+      "name": "Colman Domingo",
+      "role": "ACTOR",
+      "details": "Hugo Wakefield"
+    },
+    {
+      "id": 1192,
+      "name": "Wyatt Russell",
+      "role": "ACTOR",
+      "details": "Jackson"
+    },
+    {
+      "id": 1375,
+      "name": "Steven Spielberg",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 1702,
+      "name": "David Koepp",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3198,
+      "name": "Kristie Macosko Krieger",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1375,
+      "name": "Steven Spielberg",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1563,
+      "name": "John Williams",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1705,
+      "name": "Janusz Kaminski",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

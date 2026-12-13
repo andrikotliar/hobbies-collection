@@ -1,0 +1,137 @@
+{
+  "id": 446,
+  "title": "Steins;Gate 0",
+  "releaseDate": "2018-04-11",
+  "type": "ANIMATED_SERIES",
+  "duration": 30,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/steinsgate_0.webp",
+  "originFilmId": 445,
+  "sequenceNumber": 2,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "Ciname Sunshine",
+      "id": 128
+    },
+    {
+      "title": "Frontier Works",
+      "id": 126
+    },
+    {
+      "title": "Jinnan Studio",
+      "id": 129
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=1xJbdY9B3A8",
+      "order": 1,
+      "id": 453
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3168,
+      "name": "Mamoru Miyano",
+      "role": "ACTOR",
+      "details": "Rintaro Okabe"
+    },
+    {
+      "id": 3180,
+      "name": "Sayuri Yahagi",
+      "role": "ACTOR",
+      "details": "Maho Hiyaio"
+    },
+    {
+      "id": 3169,
+      "name": "Asami Imai",
+      "role": "ACTOR",
+      "details": "Kurisu Makise"
+    },
+    {
+      "id": 3170,
+      "name": "Kana Hanazawa",
+      "role": "ACTOR",
+      "details": "Mayuri Shiina"
+    },
+    {
+      "id": 3171,
+      "name": "Tomokazu Seki",
+      "role": "ACTOR",
+      "details": "Itaru Hashida"
+    },
+    {
+      "id": 3173,
+      "name": "Yukari Tamura",
+      "role": "ACTOR",
+      "details": "Suzuha Amane"
+    },
+    {
+      "id": 3174,
+      "name": "Haruko Momoi",
+      "role": "ACTOR",
+      "details": "Akiha Rumiho"
+    },
+    {
+      "id": 3175,
+      "name": "Yu Kobayashi",
+      "role": "ACTOR",
+      "details": "Luka Urushibara"
+    },
+    {
+      "id": 3181,
+      "name": "Megumi Han",
+      "role": "ACTOR",
+      "details": "Kagari Shiina"
+    },
+    {
+      "id": 3182,
+      "name": "Yoji Ueda",
+      "role": "ACTOR",
+      "details": "Alexis Leskinen"
+    },
+    {
+      "id": 3177,
+      "name": "Chiyomaru Shikura",
+      "role": "CREATOR",
+      "details": null
+    },
+    {
+      "id": 3178,
+      "name": "Takeshi Abo",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3183,
+      "name": "Moe Hyûga",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3184,
+      "name": "Nobuaki Nobusawa",
+      "role": "COMPOSER",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 96,
+    "episodesTotal": 24,
+    "seasonsTotal": 1
+  }
+}

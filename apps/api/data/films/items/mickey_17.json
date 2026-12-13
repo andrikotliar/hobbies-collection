@@ -1,0 +1,124 @@
+{
+  "id": 434,
+  "title": "Mickey 17",
+  "releaseDate": "2025-03-07",
+  "type": "FILM",
+  "duration": 137,
+  "budget": 118000000,
+  "boxOffice": 133000000,
+  "imagePath": "posters/mickey_17.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    },
+    {
+      "title": "Comedy",
+      "id": 6
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    },
+    {
+      "title": "South Korea",
+      "id": 33
+    }
+  ],
+  "studios": [
+    {
+      "title": "Warner Bros. Pictures",
+      "id": 8
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=osYpGSz_0i4&pp=ygURbWlja2V5IDE3IHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 441
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3111,
+      "name": "Bong Joon Ho",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3113,
+      "name": "Dooho Choi",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 2368,
+      "name": "Dede Gardner",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3111,
+      "name": "Bong Joon Ho",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 2369,
+      "name": "Jeremy Kleiner",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3114,
+      "name": "Jung Jae-il",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3115,
+      "name": "Darius Khondji",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 990,
+      "name": "Robert Pattinson",
+      "role": "ACTOR",
+      "details": "Mickey Barnes"
+    },
+    {
+      "id": 3118,
+      "name": "Naomi Ackie",
+      "role": "ACTOR",
+      "details": "Nasha"
+    },
+    {
+      "id": 2926,
+      "name": "Steven Yeun",
+      "role": "ACTOR",
+      "details": "Timo"
+    },
+    {
+      "id": 786,
+      "name": "Mark Ruffalo",
+      "role": "ACTOR",
+      "details": "Kenneth Marshall"
+    },
+    {
+      "id": 3119,
+      "name": "Toni Collette",
+      "role": "ACTOR",
+      "details": "Ylfa"
+    }
+  ]
+}

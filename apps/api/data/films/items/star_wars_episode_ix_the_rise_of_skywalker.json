@@ -1,0 +1,111 @@
+{
+  "id": 536,
+  "title": "Star Wars Episode IX: The Rise of Skywalker",
+  "releaseDate": "2019-12-20",
+  "type": "FILM",
+  "duration": 141,
+  "budget": 275000000,
+  "boxOffice": 1000000000,
+  "imagePath": "posters/star_wars_episode_ix_the_rise_of_skywalker.webp",
+  "originFilmId": 146,
+  "sequenceNumber": 15,
+  "genres": [
+    {
+      "title": "Space Opera",
+      "id": 16
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    }
+  ],
+  "studios": [
+    {
+      "title": "Lucasfilm",
+      "id": 37
+    },
+    {
+      "title": "Bad Robot Productions",
+      "id": 46
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=8Qn_spdM5Zg&pp=ygUyc3RhciB3YXJzIGVwaXNvZGUgaXggdGhlIHJpc2Ugb2Ygc2t5d2Fsa2VyIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 454
+    }
+  ],
+  "awards": [
+    {
+      "id": 2,
+      "title": "Saturn Awards",
+      "nominations": [
+        {
+          "title": "Best Science Fiction Film",
+          "id": 35
+        },
+        {
+          "title": "Best Director",
+          "id": 37
+        },
+        {
+          "title": "Best Music",
+          "id": 45
+        },
+        {
+          "title": "Best Make-up",
+          "id": 47
+        },
+        {
+          "title": "Best Special Effects",
+          "id": 41
+        }
+      ]
+    }
+  ],
+  "castAndCrew": [
+    {
+      "id": 238,
+      "name": "Daisy Ridley",
+      "role": "ACTOR",
+      "details": "Rey"
+    },
+    {
+      "id": 574,
+      "name": "John Boyega",
+      "role": "ACTOR",
+      "details": "Finn"
+    },
+    {
+      "id": 896,
+      "name": "Oscar Isaac",
+      "role": "ACTOR",
+      "details": "Poe Dameron"
+    },
+    {
+      "id": 171,
+      "name": "Carrie Fisher",
+      "role": "ACTOR",
+      "details": "Leia Organa (archive footage)"
+    },
+    {
+      "id": 7,
+      "name": "Adam Driver",
+      "role": "ACTOR",
+      "details": "Kylo Ren"
+    },
+    {
+      "id": 459,
+      "name": "Ian McDiarmid",
+      "role": "ACTOR",
+      "details": "Emperor Palpatine"
+    }
+  ]
+}

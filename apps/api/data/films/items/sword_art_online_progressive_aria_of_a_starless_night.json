@@ -1,0 +1,88 @@
+{
+  "id": 581,
+  "title": "Sword Art Online: Progressive - Aria of a Starless Night",
+  "releaseDate": "2021-10-30",
+  "type": "ANIMATION",
+  "duration": 97,
+  "budget": 0,
+  "boxOffice": 14000000,
+  "imagePath": "posters/sword_art_online_progressive_aria_of_a_starless_night.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    },
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "A-1 Pictures",
+      "id": 121
+    },
+    {
+      "title": "Aniplex",
+      "id": 122
+    },
+    {
+      "title": "Bandai Namco Entertainment",
+      "id": 123
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=j8M5DaTWZ5k",
+      "order": 1,
+      "id": 444
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3126,
+      "name": "Tomatsu Haruka",
+      "role": "ACTOR",
+      "details": "Asuna"
+    },
+    {
+      "id": 3127,
+      "name": "Matsuoka Yoshitsugu",
+      "role": "ACTOR",
+      "details": "Kirito"
+    },
+    {
+      "id": 3128,
+      "name": "Inori Minase",
+      "role": "ACTOR",
+      "details": "Mito"
+    },
+    {
+      "id": 3129,
+      "name": "Ayako Kouno",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3130,
+      "name": "Yukito Kizawa",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3131,
+      "name": "Yuki Kajiura",
+      "role": "COMPOSER",
+      "details": null
+    }
+  ]
+}

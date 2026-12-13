@@ -1,0 +1,121 @@
+{
+  "id": 559,
+  "title": "Our Sticky Love",
+  "releaseDate": "2026-08-07",
+  "type": "SERIES",
+  "duration": 60,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/our_sticky_love.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Comedy",
+      "id": 6
+    },
+    {
+      "title": "Crime",
+      "id": 7
+    }
+  ],
+  "countries": [
+    {
+      "title": "South Korea",
+      "id": 33
+    }
+  ],
+  "studios": [
+    {
+      "title": "Netflix",
+      "id": 17
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=Wndx_3B0lgc&pp=ygUXT3VyIFN0aWNreSBMb3ZlIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 458
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3210,
+      "name": "Jung Hae-in",
+      "role": "ACTOR",
+      "details": "Jang Tae-ha"
+    },
+    {
+      "id": 3211,
+      "name": "Ha Young",
+      "role": "ACTOR",
+      "details": "Go Eun-sae"
+    },
+    {
+      "id": 3212,
+      "name": "Kim Young-ok",
+      "role": "ACTOR",
+      "details": "Go Yeon-hong"
+    },
+    {
+      "id": 3213,
+      "name": "Seo Jung-yeon",
+      "role": "ACTOR",
+      "details": "Do Jeong-hwa"
+    },
+    {
+      "id": 3214,
+      "name": "Jang Hye-jin",
+      "role": "ACTOR",
+      "details": "Paeng Hee-ja"
+    },
+    {
+      "id": 3215,
+      "name": "Lee Jae-won",
+      "role": "ACTOR",
+      "details": "Ahn Ki Joon"
+    },
+    {
+      "id": 3216,
+      "name": " Cha Cheong-hwa",
+      "role": "ACTOR",
+      "details": "Jo Maeng Suk"
+    },
+    {
+      "id": 3217,
+      "name": "Heo Sung-tae",
+      "role": "ACTOR",
+      "details": "Baek Sang Gil"
+    },
+    {
+      "id": 3218,
+      "name": "Jeon Bae-soo",
+      "role": "ACTOR",
+      "details": "Hong Do Yeop"
+    },
+    {
+      "id": 3219,
+      "name": "Kim Mi-hwa",
+      "role": "ACTOR",
+      "details": "Na Geum Hyang"
+    },
+    {
+      "id": 3220,
+      "name": "Kim Jang-Han",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3221,
+      "name": "Mo Ji-Hye",
+      "role": "WRITER",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 84,
+    "episodesTotal": 12,
+    "seasonsTotal": 1
+  }
+}

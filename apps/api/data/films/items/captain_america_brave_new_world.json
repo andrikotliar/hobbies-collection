@@ -1,0 +1,92 @@
+{
+  "id": 436,
+  "title": "Captain America: Brave New World",
+  "releaseDate": "2025-02-14",
+  "type": "FILM",
+  "duration": 118,
+  "budget": 180000000,
+  "boxOffice": 415000000,
+  "imagePath": "posters/captain_america_brave_new_world.webp",
+  "originFilmId": 28,
+  "sequenceNumber": 34.75,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Canada",
+      "id": 3
+    }
+  ],
+  "studios": [
+    {
+      "title": "Marvel Studios",
+      "id": 4
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=1pHDWnXmK7Y&pp=ygUoQ2FwdGFpbiBBbWVyaWNhOiBCcmF2ZSBOZXcgV29ybGQgdHJhaWxlcg%3D%3D",
+      "order": 1,
+      "id": 443
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 74,
+      "name": "Anthony Mackie",
+      "role": "ACTOR",
+      "details": "Sam Wilson / Captain America"
+    },
+    {
+      "id": 431,
+      "name": "Harrison Ford",
+      "role": "ACTOR",
+      "details": "President Thaddeus Ross / Red Hulk"
+    },
+    {
+      "id": 3122,
+      "name": "Danny Ramirez",
+      "role": "ACTOR",
+      "details": "Joaquin Torres"
+    },
+    {
+      "id": 3123,
+      "name": "Carl Lumbly",
+      "role": "ACTOR",
+      "details": "Isaiah Bradley"
+    },
+    {
+      "id": 1119,
+      "name": "Tim Blake Nelson",
+      "role": "ACTOR",
+      "details": "Samuel Sterns"
+    },
+    {
+      "id": 405,
+      "name": "Giancarlo Esposito",
+      "role": "ACTOR",
+      "details": "Sidewinder"
+    },
+    {
+      "id": 734,
+      "name": "Liv Tyler",
+      "role": "ACTOR",
+      "details": "Betty Ross"
+    },
+    {
+      "id": 3124,
+      "name": "Shira Haas",
+      "role": "ACTOR",
+      "details": "Ruth Bat-Seraph"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": 437,
+  "title": "The Edge of Seventeen",
+  "releaseDate": "2026-04-12",
+  "type": "FILM",
+  "duration": 104,
+  "budget": 9000000,
+  "boxOffice": 19000000,
+  "imagePath": "posters/the_edge_of_seventeen.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Comedy",
+      "id": 6
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "China",
+      "id": 14
+    }
+  ],
+  "studios": [
+    {
+      "title": " Gracie Films",
+      "id": 124
+    },
+    {
+      "title": "Huayi Brothers Media",
+      "id": 120
+    },
+    {
+      "title": "Robert Simonds Productions",
+      "id": 125
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=vswj96INhmo&pp=ygUeVGhlIEVkZ2Ugb2YgU2V2ZW50ZWVuICB0cmFpbGVy",
+      "order": 1,
+      "id": 445
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 424,
+      "name": "Hailee Steinfeld",
+      "role": "ACTOR",
+      "details": "Nadine"
+    },
+    {
+      "id": 1190,
+      "name": "Woody Harrelson",
+      "role": "ACTOR",
+      "details": "Mr. Bruner"
+    },
+    {
+      "id": 3132,
+      "name": " Haley Lu Richardson",
+      "role": "ACTOR",
+      "details": "Krista"
+    },
+    {
+      "id": 3133,
+      "name": "Blake Jenner",
+      "role": "ACTOR",
+      "details": "Darian"
+    },
+    {
+      "id": 3134,
+      "name": "Kyra Sedgwick",
+      "role": "ACTOR",
+      "details": "Mona"
+    },
+    {
+      "id": 3135,
+      "name": "Kelly Fremon Craig",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3135,
+      "name": "Kelly Fremon Craig",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3136,
+      "name": "Julie Ansell",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3137,
+      "name": "James L. Brooks",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3138,
+      "name": "Richard Sakai",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3139,
+      "name": "Atli Örvarsson",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3140,
+      "name": "Doug Emmett",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}
