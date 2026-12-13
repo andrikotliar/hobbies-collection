@@ -1,0 +1,64 @@
+{
+  "id": 558,
+  "title": "Lost in Starlight",
+  "releaseDate": "2025-05-30",
+  "type": "ANIMATION",
+  "duration": 96,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/lost_in_starlight.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    },
+    {
+      "title": "Romance",
+      "id": 8
+    }
+  ],
+  "countries": [
+    {
+      "title": "South Korea",
+      "id": 33
+    }
+  ],
+  "studios": [
+    {
+      "title": "Netflix Animation",
+      "id": 130
+    },
+    {
+      "title": "Netflix",
+      "id": 17
+    },
+    {
+      "title": "Climax Studio",
+      "id": 131
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=VvMbyw_vIcA&pp=ygUZTG9zdCBpbiBTdGFybGlnaHQgdHJhaWxlcg%3D%3D",
+      "order": 1,
+      "id": 457
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3208,
+      "name": "Kim Tae-ri",
+      "role": "ACTOR",
+      "details": "Nan-young"
+    },
+    {
+      "id": 3209,
+      "name": "Hong Kyung",
+      "role": "ACTOR",
+      "details": "Jay"
+    }
+  ]
+}

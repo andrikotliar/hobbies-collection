@@ -2,11 +2,13 @@
   "id": 272,
   "title": "TMNT",
   "releaseDate": "2007-03-23",
-  "type": "FILM",
+  "type": "ANIMATION",
   "duration": 87,
   "budget": 34000000,
   "boxOffice": 95000000,
   "imagePath": "posters/tmnt",
+  "originFilmId": null,
+  "sequenceNumber": 1,
   "genres": [
     {
       "title": "Action",
@@ -21,7 +23,6 @@
       "id": 3
     }
   ],
-  "style": "ANIMATION",
   "countries": [
     {
       "title": "USA",
@@ -44,9 +45,9 @@
   ],
   "trailers": [
     {
-      "url": "https://www.youtube.com/watch?v=Hhrw0JAvIvI&pp=ygURdG1udCAyMDA3IHRyYWlsZXLSBwkJ2QoBhyohjO8%3D",
+      "url": "https://www.youtube.com/watch?v=R_kDIXtnLIg",
       "order": 1,
-      "id": 316
+      "id": 436
     }
   ],
   "awards": [],

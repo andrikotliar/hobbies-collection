@@ -1,0 +1,73 @@
+{
+  "id": 551,
+  "title": "Avatar: Seven Havens",
+  "releaseDate": "2026-10-09",
+  "type": "ANIMATED_SERIES",
+  "duration": 23,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/avatar_seven_havens.webp",
+  "originFilmId": 17,
+  "sequenceNumber": 4,
+  "genres": [
+    {
+      "title": "Adventures",
+      "id": 3
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    }
+  ],
+  "studios": [
+    {
+      "title": "Avatar Studio",
+      "id": 98
+    },
+    {
+      "title": "Nickelodeon Animation Studios",
+      "id": 22
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=RvksPficuOU",
+      "order": 1,
+      "id": 394
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3199,
+      "name": " Major Curda",
+      "role": "ACTOR",
+      "details": "Jae"
+    },
+    {
+      "id": 3200,
+      "name": "Saheli Khan",
+      "role": "ACTOR",
+      "details": "Pavi"
+    },
+    {
+      "id": 3201,
+      "name": "Akshay Khanna",
+      "role": "ACTOR",
+      "details": "Karthik"
+    },
+    {
+      "id": 3202,
+      "name": "Aishu Devan",
+      "role": "ACTOR",
+      "details": "Nisha"
+    }
+  ],
+  "seriesExtension": {
+    "id": 97,
+    "episodesTotal": 13,
+    "seasonsTotal": 1
+  }
+}

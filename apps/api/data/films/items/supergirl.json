@@ -1,0 +1,105 @@
+{
+  "id": 546,
+  "title": "Supergirl",
+  "releaseDate": "2026-06-26",
+  "type": "FILM",
+  "duration": 108,
+  "budget": 170000000,
+  "boxOffice": 126000000,
+  "imagePath": "posters/supergirl",
+  "originFilmId": 266,
+  "sequenceNumber": 2,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    },
+    {
+      "title": "Fantasy",
+      "id": 2
+    }
+  ],
+  "countries": [],
+  "studios": [
+    {
+      "title": "DC Studios",
+      "id": 82
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://youtu.be/s1-pfiVMKAs?si=RKDjDBYY1kHw1rzM",
+      "order": 1,
+      "id": 379
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3203,
+      "name": " Milly Alcock",
+      "role": "ACTOR",
+      "details": "Supergirl / Kara"
+    },
+    {
+      "id": 2609,
+      "name": "David Corenswet",
+      "role": "ACTOR",
+      "details": "Superman"
+    },
+    {
+      "id": 3204,
+      "name": "Eve Ridley",
+      "role": "ACTOR",
+      "details": "Ruthye"
+    },
+    {
+      "id": 3205,
+      "name": "Matthias Schoenaerts",
+      "role": "ACTOR",
+      "details": "Krem"
+    },
+    {
+      "id": 528,
+      "name": "Jason Momoa",
+      "role": "ACTOR",
+      "details": "Lobo"
+    },
+    {
+      "id": 3206,
+      "name": "Craig Gillespie",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3207,
+      "name": "Ana Nogueira",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1541,
+      "name": "James Gunn",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1318,
+      "name": "Peter Safran",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 2821,
+      "name": "Claudia Sarne",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1845,
+      "name": "Rob Hardy",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

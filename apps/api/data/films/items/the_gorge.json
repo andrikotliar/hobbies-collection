@@ -1,0 +1,100 @@
+{
+  "id": 435,
+  "title": "The Gorge",
+  "releaseDate": "2025-02-14",
+  "type": "FILM",
+  "duration": 128,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/the_gorge.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Romance",
+      "id": 8
+    },
+    {
+      "title": "Horror",
+      "id": 10
+    },
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    }
+  ],
+  "studios": [
+    {
+      "title": "Apple TV+",
+      "id": 73
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=rUSdnuOLebE&pp=ygURVGhlIEdvcmdlIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 442
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 1439,
+      "name": "Scott Derrickson",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3120,
+      "name": "Zach Dean",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 2732,
+      "name": "Trent Reznor",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 2733,
+      "name": "Atticus Ross",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 2196,
+      "name": "Dan Laustsen",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 3121,
+      "name": "Miles Teller",
+      "role": "ACTOR",
+      "details": "Levi"
+    },
+    {
+      "id": 79,
+      "name": "Anya Taylor-Joy",
+      "role": "ACTOR",
+      "details": "Drasa"
+    },
+    {
+      "id": 1068,
+      "name": "Sigourney Weaver",
+      "role": "ACTOR",
+      "details": "Bartholomew"
+    }
+  ]
+}
