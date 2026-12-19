@@ -1,0 +1,227 @@
+{
+  "id": 554,
+  "title": "Spider-Man: Across the Spider-Verse",
+  "releaseDate": "2023-06-02",
+  "type": "ANIMATION",
+  "duration": 140,
+  "budget": 150000000,
+  "boxOffice": 690000000,
+  "imagePath": "posters/spiderman_across_the_spiderverse.webp",
+  "originFilmId": 138,
+  "sequenceNumber": 2,
+  "genres": [
+    {
+      "title": "Adventures",
+      "id": 3
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "Columbia Pictures",
+      "id": 12
+    },
+    {
+      "title": "Marvel Entertainment",
+      "id": 5
+    },
+    {
+      "title": "Sony Pictures Animation",
+      "id": 11
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=shW9i6k8cB0&pp=ygUrU3BpZGVyLU1hbjogQWNyb3NzIHRoZSBTcGlkZXItVmVyc2UgdHJhaWxlcg%3D%3D",
+      "order": 1,
+      "id": 490
+    }
+  ],
+  "awards": [
+    {
+      "id": 2,
+      "title": "Saturn Awards",
+      "nominations": [
+        {
+          "title": "Best Animated Film",
+          "id": 50
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Critics Choice Movie Awards",
+      "nominations": [
+        {
+          "title": "Best Animated Feature",
+          "id": 81
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Annie Awards",
+      "nominations": [
+        {
+          "title": "Best Animated Feature",
+          "id": 171
+        },
+        {
+          "title": "Outstanding Achievement for Character Design in an Animated Feature",
+          "id": 220
+        },
+        {
+          "title": "Outstanding Achievement for Directing in an Animated Feature",
+          "id": 221
+        },
+        {
+          "title": "Outstanding Achievement for Music in an Animated Feature",
+          "id": 222
+        },
+        {
+          "title": "Outstanding Achievement for Production Design on an Animated Feature",
+          "id": 223
+        },
+        {
+          "title": "Outstanding Achievement for Editing in an Animated Feature",
+          "id": 225
+        },
+        {
+          "title": "Outstanding Achievement for Animated Effects in an Animated Feature",
+          "id": 218
+        }
+      ]
+    }
+  ],
+  "castAndCrew": [
+    {
+      "id": 1057,
+      "name": "Shameik Moore",
+      "role": "ACTOR",
+      "details": "Miles Morales"
+    },
+    {
+      "id": 424,
+      "name": "Hailee Steinfeld",
+      "role": "ACTOR",
+      "details": "Gwen Stacy"
+    },
+    {
+      "id": 149,
+      "name": "Brian Tyree Henry",
+      "role": "ACTOR",
+      "details": "Jeff Morales"
+    },
+    {
+      "id": 752,
+      "name": "Luna Lauren Velez",
+      "role": "ACTOR",
+      "details": "Rio Morales"
+    },
+    {
+      "id": 499,
+      "name": "Jake Johnson",
+      "role": "ACTOR",
+      "details": "Peter B. Parker"
+    },
+    {
+      "id": 896,
+      "name": "Oscar Isaac",
+      "role": "ACTOR",
+      "details": "Miguel O'Hara"
+    },
+    {
+      "id": 529,
+      "name": "Jason Schwartzman",
+      "role": "ACTOR",
+      "details": "Spot"
+    },
+    {
+      "id": 767,
+      "name": "Mahershala Ali",
+      "role": "ACTOR",
+      "details": "Uncle Aaron"
+    },
+    {
+      "id": 1346,
+      "name": "Joaquim Dos Santos",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3000,
+      "name": "Kemp Powers",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3301,
+      "name": "Justin K. Thompson",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 1986,
+      "name": "Phil Lord",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1987,
+      "name": "Christopher Miller",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1925,
+      "name": "Dave Callaham",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1530,
+      "name": "Avi Arad",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1986,
+      "name": "Phil Lord",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1987,
+      "name": "Christopher Miller",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1977,
+      "name": "Amy Pascal",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1988,
+      "name": "Christina Steinberg",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1989,
+      "name": "Daniel Pemberton",
+      "role": "COMPOSER",
+      "details": null
+    }
+  ]
+}

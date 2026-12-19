@@ -20,6 +20,10 @@
     "id": 7
   },
   {
+    "title": "4 Kids Entertainment",
+    "id": 134
+  },
+  {
     "title": "87North",
     "id": 111
   },
@@ -40,6 +44,10 @@
     "id": 96
   },
   {
+    "title": "Amazon MGM Studios",
+    "id": 137
+  },
+  {
     "title": "Amblin Entertainment",
     "id": 39
   },
@@ -54,6 +62,10 @@
   {
     "title": "Apple TV+",
     "id": 73
+  },
+  {
+    "title": "Atlas Entertainment",
+    "id": 135
   },
   {
     "title": "Atresmedia",
@@ -106,17 +118,5 @@
   {
     "title": "Blue Tulip Productions",
     "id": 87
-  },
-  {
-    "title": "CBS Television Studios",
-    "id": 53
-  },
-  {
-    "title": "Carolco Pictures",
-    "id": 50
-  },
-  {
-    "title": "Ciname Sunshine",
-    "id": 128
   }
 ]

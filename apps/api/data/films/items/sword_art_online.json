@@ -1,0 +1,139 @@
+{
+  "id": 560,
+  "title": "Sword Art Online",
+  "releaseDate": "2012-07-08",
+  "type": "ANIMATED_SERIES",
+  "duration": 24,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/sword_art_online.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    },
+    {
+      "title": "Adventures",
+      "id": 3
+    }
+  ],
+  "countries": [
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "A-1 Pictures",
+      "id": 121
+    },
+    {
+      "title": "Aniplex",
+      "id": 122
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=O8T2u83GIiI",
+      "order": 2,
+      "id": 460
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UHu-pgc-0pM",
+      "order": 1,
+      "id": 459
+    }
+  ],
+  "awards": [
+    {
+      "id": 10,
+      "title": "Tokyo Anime Award",
+      "nominations": [
+        {
+          "title": "Best Original Story",
+          "id": 343
+        },
+        {
+          "title": "Notable Entry",
+          "id": 344
+        }
+      ]
+    }
+  ],
+  "castAndCrew": [
+    {
+      "id": 3126,
+      "name": "Tomatsu Haruka",
+      "role": "ACTOR",
+      "details": "Asuna / Asuna Yuuki"
+    },
+    {
+      "id": 3127,
+      "name": "Matsuoka Yoshitsugu",
+      "role": "ACTOR",
+      "details": "Kirito / Kirigaya Kazuto"
+    },
+    {
+      "id": 3229,
+      "name": "Yasumoto Hiroki",
+      "role": "ACTOR",
+      "details": "Agil / Andrew Gilbert Mills"
+    },
+    {
+      "id": 3230,
+      "name": "Yamadera Kouichi",
+      "role": "ACTOR",
+      "details": "Kayaba Akihiko"
+    },
+    {
+      "id": 3226,
+      "name": "Taketatsu Ayana",
+      "role": "ACTOR",
+      "details": "Leafa / Kirigaya Suguha"
+    },
+    {
+      "id": 3227,
+      "name": "Hirata Hiroaki",
+      "role": "ACTOR",
+      "details": "Klein / Ryōtarō Tsuboi"
+    },
+    {
+      "id": 3224,
+      "name": "Takagaki Ayahi",
+      "role": "ACTOR",
+      "details": "Lisbeth / Rika Shinozaki"
+    },
+    {
+      "id": 3225,
+      "name": "Hidaka Rina",
+      "role": "ACTOR",
+      "details": "Silica / Keiko Ayano"
+    },
+    {
+      "id": 3232,
+      "name": "Koyasu Takehito",
+      "role": "ACTOR",
+      "details": "Sugou Nobuyuki"
+    },
+    {
+      "id": 3228,
+      "name": "Itou Kanae",
+      "role": "ACTOR",
+      "details": "Yui"
+    },
+    {
+      "id": 3231,
+      "name": "Tomohiko Itō",
+      "role": "DIRECTOR",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 98,
+    "episodesTotal": 25,
+    "seasonsTotal": 2
+  }
+}

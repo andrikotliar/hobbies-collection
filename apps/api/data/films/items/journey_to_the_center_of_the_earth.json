@@ -1,0 +1,62 @@
+{
+  "id": 567,
+  "title": "Journey to the Center of the Earth",
+  "releaseDate": "2008-07-11",
+  "type": "FILM",
+  "duration": 93,
+  "budget": 60000000,
+  "boxOffice": 244000000,
+  "imagePath": "posters/journey_to_the_center_of_the_earth.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Adventures",
+      "id": 3
+    },
+    {
+      "title": "Comedy",
+      "id": 6
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    }
+  ],
+  "studios": [
+    {
+      "title": "New Line Cinema",
+      "id": 56
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=GKq7QlNz3CA&pp=ygUqam91cm5leSB0byB0aGUgY2VudGVyIG9mIHRoZSBlYXJ0aCB0cmFpbGVy",
+      "order": 1,
+      "id": 483
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 144,
+      "name": "Brendan Fraser",
+      "role": "ACTOR",
+      "details": "Trevor Anderson"
+    },
+    {
+      "id": 620,
+      "name": "Josh Hutcherson",
+      "role": "ACTOR",
+      "details": "Sean Anderson"
+    },
+    {
+      "id": 3277,
+      "name": "Anita Briem",
+      "role": "ACTOR",
+      "details": "Hannah Ásgeirsson"
+    }
+  ]
+}

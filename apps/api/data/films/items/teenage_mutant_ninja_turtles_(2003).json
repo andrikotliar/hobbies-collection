@@ -1,0 +1,140 @@
+{
+  "id": 582,
+  "title": "Teenage Mutant Ninja Turtles (2003)",
+  "releaseDate": "2003-02-08",
+  "type": "ANIMATED_SERIES",
+  "duration": 30,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/tmnt_2003.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    },
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "South Korea",
+      "id": 33
+    }
+  ],
+  "studios": [
+    {
+      "title": "Mirage Studios",
+      "id": 133
+    },
+    {
+      "title": "4 Kids Entertainment",
+      "id": 134
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=epVbg8aXwq0",
+      "order": 1,
+      "id": 480
+    },
+    {
+      "url": "https://youtu.be/wtAdD8GWgOw?list=PLr_UAhQSlwSXIk_4rHGafU7_KgGx2BRBD",
+      "order": 2,
+      "id": 481
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3263,
+      "name": "Michael Sinterniklaas",
+      "role": "ACTOR",
+      "details": "Leonardo"
+    },
+    {
+      "id": 3264,
+      "name": "Sam Riegel",
+      "role": "ACTOR",
+      "details": "Donatello"
+    },
+    {
+      "id": 3265,
+      "name": "Gregory Abbey",
+      "role": "ACTOR",
+      "details": "Raphael"
+    },
+    {
+      "id": 3266,
+      "name": "Wayne Grayson",
+      "role": "ACTOR",
+      "details": "Michelangelo"
+    },
+    {
+      "id": 3267,
+      "name": "Darren Dunstan",
+      "role": "ACTOR",
+      "details": "Master Splinter"
+    },
+    {
+      "id": 3268,
+      "name": "Marc Thompson",
+      "role": "ACTOR",
+      "details": "Casey Jones"
+    },
+    {
+      "id": 3269,
+      "name": "Veronica Taylor",
+      "role": "ACTOR",
+      "details": "April O'Neil"
+    },
+    {
+      "id": 3270,
+      "name": "Scott Rayow",
+      "role": "ACTOR",
+      "details": "Shredder"
+    },
+    {
+      "id": 3271,
+      "name": "Greg Carey",
+      "role": "ACTOR",
+      "details": "Hun"
+    },
+    {
+      "id": 3272,
+      "name": "Karen Neil",
+      "role": "ACTOR",
+      "details": "Karai"
+    },
+    {
+      "id": 3273,
+      "name": "Scott Williams",
+      "role": "ACTOR",
+      "details": "Baxter Stockman"
+    },
+    {
+      "id": 3261,
+      "name": "Kevin Eastman",
+      "role": "CREATOR",
+      "details": null
+    },
+    {
+      "id": 3262,
+      "name": "Peter Laird",
+      "role": "CREATOR",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 102,
+    "episodesTotal": 104,
+    "seasonsTotal": 4
+  }
+}

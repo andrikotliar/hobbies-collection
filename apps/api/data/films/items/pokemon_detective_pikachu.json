@@ -1,0 +1,160 @@
+{
+  "id": 585,
+  "title": "Pokemon: Detective Pikachu",
+  "releaseDate": "2019-05-10",
+  "type": "FILM",
+  "duration": 104,
+  "budget": 150000000,
+  "boxOffice": 451000000,
+  "imagePath": "posters/pokmon_detective_pikachu.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Fantasy",
+      "id": 2
+    },
+    {
+      "title": "Comedy",
+      "id": 6
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    },
+    {
+      "title": "Canada",
+      "id": 3
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "Warner Bros. Pictures",
+      "id": 8
+    },
+    {
+      "title": "Legendary",
+      "id": 25
+    },
+    {
+      "title": "The Pokemon Company",
+      "id": 140
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=1roy4o4tqQM&pp=ygUicG9rw6ltb24gZGV0ZWN0aXZlIHBpa2FjaHUgdHJhaWxlctIHCQniCAGHKiGM7w%3D%3D",
+      "order": 1,
+      "id": 494
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 1020,
+      "name": "Ryan Reynolds",
+      "role": "ACTOR",
+      "details": "Pikachu"
+    },
+    {
+      "id": 3327,
+      "name": "Justice Smith",
+      "role": "ACTOR",
+      "details": "Tim Goodman"
+    },
+    {
+      "id": 2760,
+      "name": "Kathryn Newton",
+      "role": "ACTOR",
+      "details": "Lucy Stevens"
+    },
+    {
+      "id": 124,
+      "name": "Bill Nighy",
+      "role": "ACTOR",
+      "details": "Howard Clifford"
+    },
+    {
+      "id": 665,
+      "name": "Ken Watanabe",
+      "role": "ACTOR",
+      "details": "Lieutenant Hide Yoshida"
+    },
+    {
+      "id": 3328,
+      "name": "Rob Letterman",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3329,
+      "name": "Dan Hernandez",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3330,
+      "name": "Benji Samit",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3328,
+      "name": "Rob Letterman",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1745,
+      "name": "Derek Connolly",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1445,
+      "name": "Cale Boyter",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1447,
+      "name": "Mary Parent",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3331,
+      "name": "Hidenaga Katakami",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3332,
+      "name": "Don McGowan",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1399,
+      "name": "Henry Jackman",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1798,
+      "name": "John Mathieson",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

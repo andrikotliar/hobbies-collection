@@ -1,0 +1,116 @@
+{
+  "id": 568,
+  "title": "Forgotten Island",
+  "releaseDate": "2026-09-26",
+  "type": "ANIMATION",
+  "duration": 109,
+  "budget": 80000000,
+  "boxOffice": 80000000,
+  "imagePath": "posters/forgotten_island.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Adventures",
+      "id": 3
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "DreamWorks Animation",
+      "id": 16
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=a8RHqN93qfo&pp=ygUYRm9yZ290dGVuIElzbGFuZCB0cmFpbGVy",
+      "order": 1,
+      "id": 484
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3278,
+      "name": "H.E.R.",
+      "role": "ACTOR",
+      "details": "Jo"
+    },
+    {
+      "id": 3279,
+      "name": "Liza Soberano",
+      "role": "ACTOR",
+      "details": "Raissa"
+    },
+    {
+      "id": 264,
+      "name": "Dave Franco",
+      "role": "ACTOR",
+      "details": "Raww"
+    },
+    {
+      "id": 550,
+      "name": "Jenny Slate",
+      "role": "ACTOR",
+      "details": "Batiba"
+    },
+    {
+      "id": 3280,
+      "name": " Manny Jacinto",
+      "role": "ACTOR",
+      "details": "Bungi Tiyanak"
+    },
+    {
+      "id": 3281,
+      "name": "Lea Salonga",
+      "role": "ACTOR",
+      "details": "Manang"
+    },
+    {
+      "id": 2703,
+      "name": "Joel Crawford",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3282,
+      "name": "Januel P. Mercado",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 2703,
+      "name": "Joel Crawford",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3282,
+      "name": "Januel P. Mercado",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1823,
+      "name": "Mark Swift",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3284,
+      "name": "Nathan Matthew David",
+      "role": "COMPOSER",
+      "details": null
+    }
+  ]
+}

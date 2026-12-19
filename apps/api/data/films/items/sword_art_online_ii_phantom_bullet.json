@@ -1,0 +1,103 @@
+{
+  "id": 561,
+  "title": "Sword Art Online II: Phantom Bullet",
+  "releaseDate": "2014-07-05",
+  "type": "ANIMATED_SERIES",
+  "duration": 24,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/sword_art_online_ii_phantom_bullet.webp",
+  "originFilmId": 560,
+  "sequenceNumber": 2,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "A-1 Pictures",
+      "id": 121
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=NJ6JKunL-Wg",
+      "order": 3,
+      "id": 463
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XLvaHFVwFkg",
+      "order": 2,
+      "id": 462
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=vfYJz6P8Eoo",
+      "order": 1,
+      "id": 461
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3233,
+      "name": "Sawashiro Miyuki",
+      "role": "ACTOR",
+      "details": "Sinon / Asada Shino"
+    },
+    {
+      "id": 3127,
+      "name": "Matsuoka Yoshitsugu",
+      "role": "ACTOR",
+      "details": "Kirito"
+    },
+    {
+      "id": 3234,
+      "name": "Hoshi Souichirou",
+      "role": "ACTOR",
+      "details": "Death Gun"
+    },
+    {
+      "id": 3235,
+      "name": "Hanae Natsuki",
+      "role": "ACTOR",
+      "details": "Shinkawa Kyouji"
+    },
+    {
+      "id": 3236,
+      "name": "Yuuki Aoi",
+      "role": "ACTOR",
+      "details": "Yuuki / Yuuki Konno"
+    },
+    {
+      "id": 3126,
+      "name": "Tomatsu Haruka",
+      "role": "ACTOR",
+      "details": "Asuna / Yuuki Asuna"
+    },
+    {
+      "id": 3237,
+      "name": "Hayashibara Megumi",
+      "role": "ACTOR",
+      "details": "Yuuki Kyouko"
+    },
+    {
+      "id": 3231,
+      "name": "Tomohiko Itō",
+      "role": "DIRECTOR",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 99,
+    "episodesTotal": 24,
+    "seasonsTotal": 3
+  }
+}

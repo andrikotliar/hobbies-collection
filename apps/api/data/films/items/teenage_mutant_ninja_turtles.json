@@ -1,0 +1,150 @@
+{
+  "id": 583,
+  "title": "Teenage Mutant Ninja Turtles",
+  "releaseDate": "2014-08-08",
+  "type": "FILM",
+  "duration": 101,
+  "budget": 125000000,
+  "boxOffice": 485000000,
+  "imagePath": "posters/teenage_mutant_ninja_turtles.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "Paramount Pictures",
+      "id": 14
+    },
+    {
+      "title": "Nickelodeon Movies",
+      "id": 136
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=OdgNSJiWJTo&pp=ygUpVGVlbmFnZSBNdXRhbnQgTmluamEgVHVydGxlcyAyMDE0IHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 491
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3302,
+      "name": "Pete Ploszek",
+      "role": "ACTOR",
+      "details": "Leonardo"
+    },
+    {
+      "id": 3303,
+      "name": "Jeremy Howard",
+      "role": "ACTOR",
+      "details": "Donatello"
+    },
+    {
+      "id": 3304,
+      "name": "Noel Fisher",
+      "role": "ACTOR",
+      "details": "Michelangelo"
+    },
+    {
+      "id": 3305,
+      "name": "Alan Ritchson",
+      "role": "ACTOR",
+      "details": "Raphael"
+    },
+    {
+      "id": 3306,
+      "name": "William Fichtner",
+      "role": "ACTOR",
+      "details": "Eric Sacks"
+    },
+    {
+      "id": 812,
+      "name": "Megan Fox",
+      "role": "ACTOR",
+      "details": "April O'Neil"
+    },
+    {
+      "id": 3307,
+      "name": " Will Arnett",
+      "role": "ACTOR",
+      "details": "Vern Fenwick"
+    },
+    {
+      "id": 3308,
+      "name": "Danny Woodburn",
+      "role": "ACTOR",
+      "details": "Splinter"
+    },
+    {
+      "id": 3309,
+      "name": "Tohoru Masamune",
+      "role": "ACTOR",
+      "details": "Shredder"
+    },
+    {
+      "id": 3310,
+      "name": "Minae Noji",
+      "role": "ACTOR",
+      "details": "Karai"
+    },
+    {
+      "id": 3311,
+      "name": "Jonathan Liebesman",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 1847,
+      "name": "Josh Appelbaum",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3312,
+      "name": "André Nemec",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3313,
+      "name": "Evan Daugherty",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1275,
+      "name": "Michael Bay",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1464,
+      "name": "Brian Tyler",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3314,
+      "name": "Lula Carvalho",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}
