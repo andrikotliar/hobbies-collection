@@ -1,0 +1,134 @@
+{
+  "id": 575,
+  "title": "Godzilla x Kong: The New Empire",
+  "releaseDate": "2024-03-29",
+  "type": "FILM",
+  "duration": 115,
+  "budget": 135000000,
+  "boxOffice": 572000000,
+  "imagePath": "posters/godzilla_x_kong_the_new_empire.webp",
+  "originFilmId": 572,
+  "sequenceNumber": 4.5,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    },
+    {
+      "title": "Australia",
+      "id": 12
+    }
+  ],
+  "studios": [
+    {
+      "title": "Warner Bros. Pictures",
+      "id": 8
+    },
+    {
+      "title": "Legendary",
+      "id": 25
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=7-H5jiGZeTM&pp=ygUnR29kemlsbGEgeCBLb25nOiBUaGUgTmV3IEVtcGlyZSB0cmFpbGVy",
+      "order": 1,
+      "id": 487
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3110,
+      "name": "Adam Wingard",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 955,
+      "name": "Rebecca Hall",
+      "role": "ACTOR",
+      "details": "Ilene Andrews"
+    },
+    {
+      "id": 149,
+      "name": "Brian Tyree Henry",
+      "role": "ACTOR",
+      "details": "Bernie Hayes"
+    },
+    {
+      "id": 241,
+      "name": "Dan Stevens",
+      "role": "ACTOR",
+      "details": "Trapper"
+    },
+    {
+      "id": 3296,
+      "name": "Kaylee Hottle",
+      "role": "ACTOR",
+      "details": "Jia"
+    },
+    {
+      "id": 3297,
+      "name": "Alex Ferns",
+      "role": "ACTOR",
+      "details": "Mikael"
+    },
+    {
+      "id": 3298,
+      "name": "Fala Chen",
+      "role": "ACTOR",
+      "details": "Iwi Queen"
+    },
+    {
+      "id": 1892,
+      "name": "Terry Rossio",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3299,
+      "name": "Simon Barrett",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 2265,
+      "name": "Jeremy Slater",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3300,
+      "name": "Antonio Di Iorio",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1295,
+      "name": "Tom Holkenborg",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 2334,
+      "name": "Ben Seresin",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

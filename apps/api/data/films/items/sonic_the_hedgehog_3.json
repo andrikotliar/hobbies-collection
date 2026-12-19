@@ -1,0 +1,148 @@
+{
+  "id": 579,
+  "title": "Sonic the Hedgehog 3",
+  "releaseDate": "2024-12-20",
+  "type": "FILM",
+  "duration": 110,
+  "budget": 122000000,
+  "boxOffice": 492000000,
+  "imagePath": "posters/sonic_the_hedgehog_3.webp",
+  "originFilmId": 577,
+  "sequenceNumber": 3,
+  "genres": [
+    {
+      "title": "Fantasy",
+      "id": 2
+    },
+    {
+      "title": "Comedy",
+      "id": 6
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "Paramount Pictures",
+      "id": 14
+    },
+    {
+      "title": "Sega Sammy Group",
+      "id": 144
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=qSu6i2iFMO0&pp=ygUcU29uaWMgdGhlIEhlZGdlaG9nIDMgdHJhaWxlcg%3D%3D",
+      "order": 1,
+      "id": 498
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 112,
+      "name": "Ben Schwartz",
+      "role": "ACTOR",
+      "details": "Sonic"
+    },
+    {
+      "id": 657,
+      "name": "Keanu Reeves",
+      "role": "ACTOR",
+      "details": "Shadow"
+    },
+    {
+      "id": 463,
+      "name": "Idris Elba",
+      "role": "ACTOR",
+      "details": "Knuckles"
+    },
+    {
+      "id": 3349,
+      "name": "Colleen O'Shaughnessey",
+      "role": "ACTOR",
+      "details": "Tails"
+    },
+    {
+      "id": 510,
+      "name": "James Marsden",
+      "role": "ACTOR",
+      "details": "Tom"
+    },
+    {
+      "id": 2812,
+      "name": "Jim Carrey",
+      "role": "ACTOR",
+      "details": "Ivo Robotnik / Gerald Robotnik"
+    },
+    {
+      "id": 3344,
+      "name": "Lee Majdoub",
+      "role": "ACTOR",
+      "details": "Agent Stone"
+    },
+    {
+      "id": 3353,
+      "name": "Krysten Ritter",
+      "role": "ACTOR",
+      "details": "Director Rockwell"
+    },
+    {
+      "id": 3346,
+      "name": "Jeff Fowler",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3347,
+      "name": "Pat Casey",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3348,
+      "name": "Josh Miller",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3350,
+      "name": "John Whittington",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3351,
+      "name": "Toby Ascher",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1270,
+      "name": "Neal H. Moritz",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1295,
+      "name": "Tom Holkenborg",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3352,
+      "name": "Brandon Trost",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

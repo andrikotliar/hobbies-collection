@@ -1,0 +1,146 @@
+{
+  "id": 578,
+  "title": "Sonic the Hedgehog 2",
+  "releaseDate": "2022-04-08",
+  "type": "FILM",
+  "duration": 122,
+  "budget": 110000000,
+  "boxOffice": 405000000,
+  "imagePath": "posters/sonic_the_hedgehog_2.webp",
+  "originFilmId": 577,
+  "sequenceNumber": 2,
+  "genres": [
+    {
+      "title": "Fantasy",
+      "id": 2
+    },
+    {
+      "title": "Comedy",
+      "id": 6
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "Paramount Pictures",
+      "id": 14
+    },
+    {
+      "title": "Sega Sammy Group",
+      "id": 144
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=G5kzUpWAusI&pp=ygUcc29uaWMgdGhlIGhlZGdlaG9nIDIgdHJhaWxlcg%3D%3D",
+      "order": 1,
+      "id": 497
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 112,
+      "name": "Ben Schwartz",
+      "role": "ACTOR",
+      "details": "Sonic"
+    },
+    {
+      "id": 463,
+      "name": "Idris Elba",
+      "role": "ACTOR",
+      "details": "Knuckles"
+    },
+    {
+      "id": 3349,
+      "name": "Colleen O'Shaughnessey",
+      "role": "ACTOR",
+      "details": "Tails"
+    },
+    {
+      "id": 2812,
+      "name": "Jim Carrey",
+      "role": "ACTOR",
+      "details": "Dr. Robotnik"
+    },
+    {
+      "id": 510,
+      "name": "James Marsden",
+      "role": "ACTOR",
+      "details": "Tom Wachowski"
+    },
+    {
+      "id": 3344,
+      "name": "Lee Majdoub",
+      "role": "ACTOR",
+      "details": "Agent Stone"
+    },
+    {
+      "id": 3345,
+      "name": "Tika Sumpter",
+      "role": "ACTOR",
+      "details": "Maddie Wachowski"
+    },
+    {
+      "id": 3346,
+      "name": "Jeff Fowler",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3347,
+      "name": "Pat Casey",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3348,
+      "name": "Josh Miller",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3350,
+      "name": "John Whittington",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3351,
+      "name": "Toby Ascher",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1270,
+      "name": "Neal H. Moritz",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1295,
+      "name": "Tom Holkenborg",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3352,
+      "name": "Brandon Trost",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

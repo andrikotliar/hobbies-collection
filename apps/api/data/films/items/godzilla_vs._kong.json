@@ -1,0 +1,141 @@
+{
+  "id": 574,
+  "title": "Godzilla vs. Kong",
+  "releaseDate": "2021-03-31",
+  "type": "FILM",
+  "duration": 113,
+  "budget": 200000000,
+  "boxOffice": 470000000,
+  "imagePath": "posters/godzilla_vs_kong.webp",
+  "originFilmId": 572,
+  "sequenceNumber": 3.5,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    },
+    {
+      "title": "Canada",
+      "id": 3
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    },
+    {
+      "title": "Australia",
+      "id": 12
+    },
+    {
+      "title": "New Zealand",
+      "id": 15
+    }
+  ],
+  "studios": [
+    {
+      "title": "Warner Bros. Pictures",
+      "id": 8
+    },
+    {
+      "title": "Legendary",
+      "id": 25
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=odM92ap8_c0&pp=ygUZR29kemlsbGEgdnMuIEtvbmcgdHJhaWxlctIHCQngCAGHKiGM7w%3D%3D",
+      "order": 1,
+      "id": 489
+    }
+  ],
+  "awards": [
+    {
+      "id": 2,
+      "title": "Saturn Awards",
+      "nominations": [
+        {
+          "title": "Best Special Effects",
+          "id": 41
+        }
+      ]
+    }
+  ],
+  "castAndCrew": [
+    {
+      "id": 3110,
+      "name": "Adam Wingard",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3293,
+      "name": "Alexander Skarsgård",
+      "role": "ACTOR",
+      "details": "Nathan Lind"
+    },
+    {
+      "id": 844,
+      "name": "Millie Bobby Brown",
+      "role": "ACTOR",
+      "details": "Madison Russell"
+    },
+    {
+      "id": 955,
+      "name": "Rebecca Hall",
+      "role": "ACTOR",
+      "details": "Ilene Andrews"
+    },
+    {
+      "id": 149,
+      "name": "Brian Tyree Henry",
+      "role": "ACTOR",
+      "details": "Bernie Hayes"
+    },
+    {
+      "id": 3294,
+      "name": "Shun Oguri",
+      "role": "ACTOR",
+      "details": "Ren Serizawa"
+    },
+    {
+      "id": 3295,
+      "name": "Eiza González",
+      "role": "ACTOR",
+      "details": "Maia Simmons"
+    },
+    {
+      "id": 1396,
+      "name": "Eric Pearson",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3286,
+      "name": "Max Borenstein",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1295,
+      "name": "Tom Holkenborg",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 2334,
+      "name": "Ben Seresin",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": 563,
+  "title": "Sword Art Online: Alicization",
+  "releaseDate": "2018-10-07",
+  "type": "ANIMATED_SERIES",
+  "duration": 24,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/sword_art_online_alicization.webp",
+  "originFilmId": 560,
+  "sequenceNumber": 4,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "A-1 Pictures",
+      "id": 121
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=3hdJ8PKNXrc&pp=ygUuc3dvcmQgYXJ0IG9ubGluZSBBbGljaXphdGlvbiBCZWdpbm5pbmcgb3BlbmluZw%3D%3D",
+      "order": 1,
+      "id": 472
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Bi2gdaocL94",
+      "order": 6,
+      "id": 477
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=CR3O2SFa3Qg",
+      "order": 5,
+      "id": 476
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=E_icn6wgKzc&pp=ygUrc3dvcmQgYXJ0IG9ubGluZSBBbGljaXphdGlvbiBSaXNpbmcgb3BlbmluZw%3D%3D",
+      "order": 2,
+      "id": 473
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=V9QNIS4-Bsk",
+      "order": 3,
+      "id": 474
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=eWOShEae15E",
+      "order": 4,
+      "id": 475
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3243,
+      "name": "Shimazaki Nobunaga",
+      "role": "ACTOR",
+      "details": "Eugeo"
+    },
+    {
+      "id": 3127,
+      "name": "Matsuoka Yoshitsugu",
+      "role": "ACTOR",
+      "details": "Kirito"
+    },
+    {
+      "id": 3244,
+      "name": "Kayano Ai",
+      "role": "ACTOR",
+      "details": "Alice Zuberg / Alice Synthesis Thirty"
+    },
+    {
+      "id": 3245,
+      "name": "Sakamoto Maaya",
+      "role": "ACTOR",
+      "details": "Administrator"
+    },
+    {
+      "id": 3246,
+      "name": "Suwabe Junichi",
+      "role": "ACTOR",
+      "details": "Bercouli Synthesis One"
+    },
+    {
+      "id": 3247,
+      "name": "Tange Sakura",
+      "role": "ACTOR",
+      "details": "Cardinal"
+    },
+    {
+      "id": 3239,
+      "name": "Morikawa Toshiyuki",
+      "role": "ACTOR",
+      "details": "Kikuoka Seijirou"
+    },
+    {
+      "id": 3249,
+      "name": "Kobayashi Sanae",
+      "role": "ACTOR",
+      "details": "Koujiro Rinko"
+    },
+    {
+      "id": 3126,
+      "name": "Tomatsu Haruka",
+      "role": "ACTOR",
+      "details": "Asuna"
+    },
+    {
+      "id": 3250,
+      "name": "Nojima Kenji",
+      "role": "ACTOR",
+      "details": "Higa Takeru"
+    },
+    {
+      "id": 3251,
+      "name": "Ishida Akira",
+      "role": "ACTOR",
+      "details": "Gabriel Miller / Vectra"
+    },
+    {
+      "id": 3242,
+      "name": "Manabu Ono",
+      "role": "DIRECTOR",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 100,
+    "episodesTotal": 47,
+    "seasonsTotal": 7
+  }
+}

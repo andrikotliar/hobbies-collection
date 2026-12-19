@@ -1,0 +1,126 @@
+{
+  "id": 577,
+  "title": "Sonic the Hedgehog",
+  "releaseDate": "2020-02-14",
+  "type": "FILM",
+  "duration": 99,
+  "budget": 85000000,
+  "boxOffice": 319000000,
+  "imagePath": "posters/sonic_the_hedgehog.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Comedy",
+      "id": 6
+    },
+    {
+      "title": "Fantasy",
+      "id": 2
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    },
+    {
+      "title": "Canada",
+      "id": 3
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "Paramount Pictures",
+      "id": 14
+    },
+    {
+      "title": "Sega Sammy Group",
+      "id": 144
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=szby7ZHLnkA&pp=ygUaU29uaWMgdGhlIEhlZGdlaG9nIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 496
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 112,
+      "name": "Ben Schwartz",
+      "role": "ACTOR",
+      "details": "Sonic"
+    },
+    {
+      "id": 510,
+      "name": "James Marsden",
+      "role": "ACTOR",
+      "details": "Tom"
+    },
+    {
+      "id": 2812,
+      "name": "Jim Carrey",
+      "role": "ACTOR",
+      "details": "Dr. Robotnik"
+    },
+    {
+      "id": 3344,
+      "name": "Lee Majdoub",
+      "role": "ACTOR",
+      "details": "Agent Stone"
+    },
+    {
+      "id": 3345,
+      "name": "Tika Sumpter",
+      "role": "ACTOR",
+      "details": "Maddie"
+    },
+    {
+      "id": 3346,
+      "name": "Jeff Fowler",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3347,
+      "name": "Pat Casey",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3348,
+      "name": "Josh Miller",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1270,
+      "name": "Neal H. Moritz",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1295,
+      "name": "Tom Holkenborg",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1466,
+      "name": "Stephen F. Windon",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

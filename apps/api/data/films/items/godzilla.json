@@ -1,0 +1,126 @@
+{
+  "id": 571,
+  "title": "Godzilla",
+  "releaseDate": "2014-05-16",
+  "type": "FILM",
+  "duration": 123,
+  "budget": 160000000,
+  "boxOffice": 525000000,
+  "imagePath": "posters/godzilla.webp",
+  "originFilmId": 572,
+  "sequenceNumber": 2,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    }
+  ],
+  "studios": [
+    {
+      "title": "Warner Bros. Pictures",
+      "id": 8
+    },
+    {
+      "title": "Legendary",
+      "id": 25
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=vIu85WQTPRc&pp=ygUVR29kemlsbGEgMjAxNCB0cmFpbGVy",
+      "order": 1,
+      "id": 485
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 1919,
+      "name": "Gareth Edwards",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3,
+      "name": "Aaron Taylor-Johnson",
+      "role": "ACTOR",
+      "details": "Ford Brody"
+    },
+    {
+      "id": 329,
+      "name": "Elizabeth Olsen",
+      "role": "ACTOR",
+      "details": "Elle Brody"
+    },
+    {
+      "id": 2712,
+      "name": "Bryan Cranston",
+      "role": "ACTOR",
+      "details": "Joe Brody"
+    },
+    {
+      "id": 665,
+      "name": "Ken Watanabe",
+      "role": "ACTOR",
+      "details": "Dr. Ishiro Serizawa"
+    },
+    {
+      "id": 3285,
+      "name": "Carson Bolde",
+      "role": "ACTOR",
+      "details": "Sam Brody"
+    },
+    {
+      "id": 3286,
+      "name": "Max Borenstein",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1878,
+      "name": "Jon Jashni",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1447,
+      "name": "Mary Parent",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3287,
+      "name": "Brian Rogers",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1877,
+      "name": "Thomas Tull",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1568,
+      "name": "Alexandre Desplat",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 2142,
+      "name": "Seamus McGarvey",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

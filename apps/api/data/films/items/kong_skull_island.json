@@ -1,0 +1,124 @@
+{
+  "id": 572,
+  "title": "Kong: Skull Island",
+  "releaseDate": "2017-03-10",
+  "type": "FILM",
+  "duration": 118,
+  "budget": 185000000,
+  "boxOffice": 568000000,
+  "imagePath": "posters/kong_skull_island.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "China",
+      "id": 14
+    },
+    {
+      "title": "Vietnam",
+      "id": 36
+    }
+  ],
+  "studios": [
+    {
+      "title": "Warner Bros. Pictures",
+      "id": 8
+    },
+    {
+      "title": "Legendary",
+      "id": 25
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=44LdLqgOpjo&pp=ygUaS29uZzogU2t1bGwgSXNsYW5kIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 486
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3109,
+      "name": "Jordan Vogt-Roberts",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 1132,
+      "name": "Tom Hiddleston",
+      "role": "ACTOR",
+      "details": "James Conrad"
+    },
+    {
+      "id": 1036,
+      "name": "Samuel L. Jackson",
+      "role": "ACTOR",
+      "details": "Preston Packard"
+    },
+    {
+      "id": 151,
+      "name": "Brie Larson",
+      "role": "ACTOR",
+      "details": "Mason Weaver"
+    },
+    {
+      "id": 576,
+      "name": "John C. Reilly",
+      "role": "ACTOR",
+      "details": "Hank Marlow"
+    },
+    {
+      "id": 582,
+      "name": "John Goodman",
+      "role": "ACTOR",
+      "details": "Bill Randa"
+    },
+    {
+      "id": 3288,
+      "name": "Dan Gilroy",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3286,
+      "name": "Max Borenstein",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1745,
+      "name": "Derek Connolly",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1399,
+      "name": "Henry Jackman",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1390,
+      "name": "Larry Fong",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 1878,
+      "name": "Jon Jashni",
+      "role": "PRODUCER",
+      "details": null
+    }
+  ]
+}

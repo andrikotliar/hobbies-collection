@@ -1,0 +1,138 @@
+{
+  "id": 586,
+  "title": "Project Hail Mary",
+  "releaseDate": "2026-03-20",
+  "type": "FILM",
+  "duration": 156,
+  "budget": 200000000,
+  "boxOffice": 688000000,
+  "imagePath": "posters/project_hail_mary.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    }
+  ],
+  "studios": [
+    {
+      "title": "Amazon MGM Studios",
+      "id": 137
+    },
+    {
+      "title": "Pascal Pictures",
+      "id": 138
+    },
+    {
+      "title": "Open Invite Entertainment",
+      "id": 139
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=m08TxIsFTRI&pp=ygUZcHJvamVjdCBoYWlsIG1hcnkgdHJhaWxlcg%3D%3D",
+      "order": 1,
+      "id": 493
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3057,
+      "name": "Ryan Gosling",
+      "role": "ACTOR",
+      "details": "Ryland Grace"
+    },
+    {
+      "id": 3323,
+      "name": "Sandra Hüller",
+      "role": "ACTOR",
+      "details": "Eva Stratt"
+    },
+    {
+      "id": 3324,
+      "name": "James Ortiz",
+      "role": "ACTOR",
+      "details": "Rocky"
+    },
+    {
+      "id": 1986,
+      "name": "Phil Lord",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 1987,
+      "name": "Christopher Miller",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 2226,
+      "name": "Drew Goddard",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3057,
+      "name": "Ryan Gosling",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1986,
+      "name": "Phil Lord",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1987,
+      "name": "Christopher Miller",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3325,
+      "name": "Rachel O'Connor",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1977,
+      "name": "Amy Pascal",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 2228,
+      "name": "Aditya Sood",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3326,
+      "name": "Andy Weir",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1989,
+      "name": "Daniel Pemberton",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 1448,
+      "name": "Greig Fraser",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

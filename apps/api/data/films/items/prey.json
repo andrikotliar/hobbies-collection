@@ -4,9 +4,11 @@
   "releaseDate": "2022-07-21",
   "type": "FILM",
   "duration": 100,
-  "budget": 65000000,
-  "boxOffice": 0,
+  "budget": 0,
+  "boxOffice": 65000000,
   "imagePath": "posters/prey",
+  "originFilmId": null,
+  "sequenceNumber": 1,
   "genres": [
     {
       "title": "Action",
@@ -21,7 +23,6 @@
       "id": 3
     }
   ],
-  "style": "LIVE_ACTION",
   "countries": [
     {
       "title": "USA",
@@ -106,6 +107,5 @@
       "role": "PRODUCER",
       "details": null
     }
-  ],
-  "sequenceNumber": 0.75
+  ]
 }

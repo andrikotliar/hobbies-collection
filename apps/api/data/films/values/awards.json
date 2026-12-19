@@ -1743,5 +1743,41 @@
         "shouldIncludeActor": false
       }
     ]
+  },
+  {
+    "id": 11,
+    "title": "Crunchyroll Anime Awards",
+    "nominations": [
+      {
+        "id": 345,
+        "title": "Best Animation",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 346,
+        "title": "Best Action",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 347,
+        "title": "Anime of the Year",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 348,
+        "title": "Best Main Character",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 349,
+        "title": "Best New Series",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 350,
+        "title": "Best Score",
+        "shouldIncludeActor": false
+      }
+    ]
   }
 ]
