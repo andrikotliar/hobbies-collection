@@ -276,7 +276,7 @@ export class BooksRepository {
       .orderBy(asc(books.readingOrder));
 
     if (!searchedBooks.length) {
-      return searchedBooks;
+      return [];
     }
 
     const promises = searchedBooks.map(async (book) => {
