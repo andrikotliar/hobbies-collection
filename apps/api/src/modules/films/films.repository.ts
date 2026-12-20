@@ -501,7 +501,9 @@ export class FilmsRepository {
           columns: {
             order: true,
             url: true,
+            label: true,
           },
+          orderBy: asc(filmTrailers.order),
         },
         seriesExtensions: true,
       },

@@ -62,6 +62,7 @@ export const CreateFilmInputSchema = z.object({
     z.object({
       order: z.number(),
       url: z.string(),
+      label: z.string().nullable(),
     }),
   ),
   tempDraftId: z.coerce.number().optional(),
@@ -118,6 +119,7 @@ const TrailerSchema = z.object({
   filmId: z.coerce.number(),
   url: z.string(),
   order: z.coerce.number(),
+  label: z.string().nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

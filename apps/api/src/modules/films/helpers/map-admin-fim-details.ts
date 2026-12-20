@@ -18,7 +18,7 @@ type EditableFilm = Omit<Film, Timestamps | 'addedAt' | 'id'> & {
   genres: Pick<FilmGenre, 'genreId'>[];
   countries: Pick<FilmCountry, 'countryId'>[];
   studios: Pick<FilmStudio, 'studioId'>[];
-  trailers: Pick<FilmTrailer, 'order' | 'url'>[];
+  trailers: Pick<FilmTrailer, 'order' | 'url' | 'label'>[];
   castAndCrew: Omit<FilmPerson, 'filmId' | Timestamps | 'id'>[];
   awards: Omit<FilmAwardNomination, Timestamps | 'filmId' | 'id'>[];
   seriesExtensions: SeriesExtension[];

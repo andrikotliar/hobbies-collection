@@ -1,59 +1,65 @@
-import { type DragEndEvent } from '@dnd-kit/core';
+import { PlusIcon } from 'lucide-react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import type z from 'zod';
+import { Button } from '~/shared/components/controls/button';
 import { AppForm } from '~/shared/components/form/app-form';
-import { SortableList } from '~/shared/components/layout/sortable-list';
 import type { FilmFormSchema } from '~/shared/schemas/film-form.schema';
 
+const insertParams = { shouldFocus: false };
+
+const newItem = {
+  url: '',
+  order: 0,
+  label: '',
+};
+
 export const TrailersSelect = () => {
-  const { control, watch, formState } = useFormContext<z.infer<typeof FilmFormSchema>>();
+  const { control, formState } = useFormContext<z.infer<typeof FilmFormSchema>>();
 
   const {
     fields: trailers,
-    append: appendTrailers,
-    move: resortTrailers,
+    append: appendTrailer,
+    insert: insertTrailer,
     remove: removeTrailer,
   } = useFieldArray({ control, name: 'trailers' });
 
-  const type = watch('type');
-
-  const trailerLabel = type?.includes('SERIES') ? 'Season' : 'Trailer #';
-
-  const handleDragEnd = (event: DragEndEvent) => {
-    const { active, over } = event;
-
-    if (!over || active.id === over.id) {
-      return;
-    }
-
-    const oldIndex = trailers.findIndex((field) => field.id === active.id);
-    const newIndex = trailers.findIndex((field) => field.id === over.id);
-
-    resortTrailers(oldIndex, newIndex);
+  const handleInsertBefore = (index: number) => {
+    insertTrailer(index, newItem, insertParams);
   };
 
-  const handleAddNewTrailer = () => {
-    appendTrailers({
-      url: '',
-      order: trailers.length + 1,
-    });
+  const handleInsertAfter = (index: number) => {
+    insertTrailer(index + 1, newItem, insertParams);
   };
 
   return (
     <AppForm.Section label={`Trailers (${trailers.length})`}>
-      <AppForm.ArrayWrapper onCreate={handleAddNewTrailer} createButtonLabel="Add trailer">
-        <SortableList items={trailers} onDragEnd={handleDragEnd}>
+      <AppForm.ArrayWrapper
+        onCreate={trailers.length > 0 ? undefined : () => appendTrailer(newItem)}
+        createButtonLabel="Add trailer"
+      >
+        <div className="grid gap-5 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
           {trailers.map((trailer, index) => (
-            <SortableList.Item id={trailer.id} key={trailer.id}>
+            <div
+              className="flex flex-col gap-2 bg-white p-2 rounded-xl border border-slate-400"
+              key={trailer.id}
+            >
               <AppForm.VideoInput
                 name={`trailers.${index}.url`}
-                label={`${trailerLabel} ${index + 1}`}
                 onRemove={() => removeTrailer(index)}
                 error={formState.errors?.trailers?.[index]?.url?.message}
               />
-            </SortableList.Item>
+              <AppForm.TextInput name={`trailers.${index}.label`} label="Label (optional)" />
+              <div className="flex justify-between">
+                <Button variant="light" size="small" onClick={() => handleInsertBefore(index)}>
+                  <PlusIcon size={16} />
+                </Button>
+                <Button variant="light" size="small" onClick={() => handleInsertAfter(index + 1)}>
+                  <PlusIcon size={16} />
+                </Button>
+              </div>
+            </div>
           ))}
-        </SortableList>
+        </div>
       </AppForm.ArrayWrapper>
     </AppForm.Section>
   );
