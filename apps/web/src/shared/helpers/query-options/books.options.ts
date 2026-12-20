@@ -42,3 +42,10 @@ export const buildGetBookSeriesQueryOptions = (id?: MixedId | null) => {
     },
   });
 };
+
+export const buildGetBookReadingOrdersQueryOptions = (search?: string) => {
+  return queryOptions({
+    queryKey: queryKey('books.getReadingOrders', search),
+    queryFn: () => api.books.getReadingOrders({ queryParams: search?.length ? { search } : {} }),
+  });
+};

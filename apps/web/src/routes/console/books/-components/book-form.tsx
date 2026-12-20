@@ -8,6 +8,7 @@ import { PencilIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
 import type z from 'zod';
 import { BookOrderSelect } from '~/routes/console/books/-components/book-order-select';
+import { BookReadingOrderSelect } from '~/routes/console/books/-components/book-reading-order-select';
 import { getBookFormFullDefaultValues } from '~/routes/console/books/-configs/book-form-default-values';
 import { Button } from '~/shared/components/controls/button';
 import { AppForm } from '~/shared/components/form/app-form';
@@ -112,9 +113,6 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
     return <Loader size={20} minLoaderHight={500} />;
   }
 
-  const isOrderSelectHidden =
-    defaultValues?.readingOrder && defaultValues.readingOrder > 1 && !isOrderEditing;
-
   return (
     <AppForm
       defaultValues={defaultValues}
@@ -126,32 +124,7 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
       <AppForm.TextInput name="title" label="Title" />
       <AppForm.FileInput name="imagePath" label="Cover" />
       <AppForm.RatingInput name="rating" label="Rating" size={3} />
-      {isOrderSelectHidden ? (
-        <div className="flex flex-col gap-1">
-          <FieldLabel>Reading order</FieldLabel>
-          <button
-            className="cursor-pointer p-2.5 border flex gap-2 items-center justify-between border-slate-300 leading-4 rounded-lg bg-slate-100"
-            onClick={() => setIsOrderEditing(true)}
-          >
-            <div>{defaultValues.readingOrder}</div>
-            <PencilIcon size={15} />
-          </button>
-        </div>
-      ) : (
-        <div className="flex gap-2">
-          <AppForm.AsyncSelect
-            name="readingOrder"
-            label="Reading order"
-            optionsLoader={api.books.getReadingOrder}
-            queryKeyParams={{ key: 'searchReadingOrder' }}
-          />
-          {isOrderEditing && (
-            <div className="mt-auto">
-              <Button icon={<XIcon />} onClick={() => setIsOrderEditing(false)} />
-            </div>
-          )}
-        </div>
-      )}
+      <BookReadingOrderSelect />
       <AppForm.Select name="genres" label="Genres" isMulti options={initialData.options.genres} />
       <AppForm.TextInput name="publicationYear" label="Publication year" type="number" />
       <AppForm.TextInput name="pagesNumber" label="Pages number" type="number" />

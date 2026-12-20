@@ -149,4 +149,8 @@ export class BooksService {
 
     return { status: 'updated' };
   }
+
+  async getReadingOrder(search?: string) {
+    return this.deps.booksRepository.getReadingOrders(search);
+  }
 }

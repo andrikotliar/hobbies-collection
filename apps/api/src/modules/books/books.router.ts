@@ -108,4 +108,13 @@ export const booksRouter = createRouter(contracts.books, {
       return { data: { id: request.params.id } };
     },
   },
+
+  getReadingOrders: {
+    preHandler: [validateAuth],
+    handler: async ({ app, request }) => {
+      const data = await app.resolve('booksService').getReadingOrder(request.query.search);
+
+      return { data };
+    },
+  },
 });
