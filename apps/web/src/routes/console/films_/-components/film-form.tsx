@@ -51,6 +51,10 @@ export const FilmForm = ({ values }: Props) => {
       const input = {
         ...data,
         imagePath,
+        trailers: data.trailers.map((trailer, index) => ({
+          ...trailer,
+          order: index + 1,
+        })),
         draft: isDraft,
       };
 

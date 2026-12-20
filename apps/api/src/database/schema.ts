@@ -159,8 +159,9 @@ export const filmsCollections = pgTable(
 export const filmTrailers = pgTable(
   'film_trailers',
   {
-    id: serial().primaryKey().notNull(),
-    order: integer().notNull(),
+    id: serial('id').primaryKey().notNull(),
+    order: integer('order').notNull(),
+    label: varchar('label'),
     filmId: integer('film_id').notNull(),
     createdAt: timestamp('created_at', { precision: 3, mode: 'string' }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { precision: 3, mode: 'string' })

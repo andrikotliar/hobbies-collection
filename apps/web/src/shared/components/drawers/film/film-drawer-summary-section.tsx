@@ -44,7 +44,7 @@ export const FilmDrawerSummarySection = ({ film }: Props) => {
             )}
           >
             {poster && <Poster image={poster} title={film.title} />}
-            {film.trailers.length > 0 && <TrailersButton data={film.trailers} type={film.type} />}
+            {film.trailers.length > 0 && <TrailersButton data={film.trailers} />}
           </div>
         )}
 

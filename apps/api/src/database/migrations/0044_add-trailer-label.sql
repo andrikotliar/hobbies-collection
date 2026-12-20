@@ -1,0 +1,1 @@
+ALTER TABLE "film_trailers" ADD COLUMN "label" varchar;
