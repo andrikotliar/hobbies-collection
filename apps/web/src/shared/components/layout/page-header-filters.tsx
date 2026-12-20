@@ -6,9 +6,9 @@ import { TextInput } from '~/shared/components/controls/text-input';
 
 type PageHeaderFiltersProps<TSortingField extends ListOption<any>> = {
   onSearch: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  onToggleFilter: VoidFunction;
+  onToggleFilter?: VoidFunction;
   onSort: (values: SortingParams) => void;
-  filterCount: number;
+  filterCount?: number;
   sortingFieldsConfig: TSortingField[];
   sortingValues: {
     order: SortingOrder;
@@ -21,7 +21,7 @@ export const PageHeaderFilters = <TSortingField extends ListOption<any>>({
   onSearch,
   onToggleFilter,
   onSort,
-  filterCount,
+  filterCount = 0,
   sortingFieldsConfig,
   sortingValues,
   isSortingDisabled = false,
@@ -42,7 +42,9 @@ export const PageHeaderFilters = <TSortingField extends ListOption<any>>({
         defaultOrderKey={sortingValues.key}
         isDisabled={isSortingDisabled}
       />
-      <FilterButton onClick={onToggleFilter} filterCount={filterCount} />
+      {typeof onToggleFilter === 'function' && (
+        <FilterButton onClick={onToggleFilter} filterCount={filterCount} />
+      )}
     </div>
   );
 };

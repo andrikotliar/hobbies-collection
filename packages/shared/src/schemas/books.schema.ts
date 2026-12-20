@@ -63,18 +63,10 @@ const BooksListFilters = z.object({
   publicationYear: z.coerce.number(),
   pagesNumber: z.coerce.number(),
   originalLanguage: z.string(),
+  status: z.enum(BookReadStatus),
 });
 
 export const BooksListQueryParamsSchema = buildListQueryParamsSchema(BooksListFilters.partial());
-
-export const BooksAdminListQueryParamsSchema = buildListQueryParamsSchema(
-  z
-    .object({
-      ...BooksListFilters.shape,
-      status: z.enum(BookReadStatus),
-    })
-    .partial(),
-);
 
 export const BookResponseSchema = BookSchema.extend({
   authors: z.array(PersonResponseSchema.pick({ id: true, name: true })),
@@ -106,7 +98,6 @@ export type BookInput = z.infer<typeof BookInputSchema>;
 export type BookUpdateInput = z.infer<typeof BookUpdateSchema>;
 export type BookListResponse = z.infer<typeof BooksListResponseSchema>;
 export type BooksListQueryParams = z.infer<typeof BooksListQueryParamsSchema>;
-export type BooksAdminListQueryParams = z.infer<typeof BooksAdminListQueryParamsSchema>;
 export type BookResponse = z.infer<typeof BookResponseSchema>;
 export type BookAdminListResponse = z.infer<typeof BooksAdminListResponseSchema>;
 export type BooksSearchResponse = z.infer<typeof BooksSearchResponseSchema>;

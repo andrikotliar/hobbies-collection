@@ -17,6 +17,9 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  optimizeDeps: {
+    exclude: ['@hobbies-collection/shared', '@hobbies-collection/contracts'],
+  },
   plugins: [
     tanstackRouter({
       autoCodeSplitting: true,
