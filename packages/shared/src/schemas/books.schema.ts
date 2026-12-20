@@ -19,7 +19,7 @@ export const BookInputSchema = z.object({
   genres: z.array(z.number()),
   firstBookId: z.coerce.number().nullable().optional(),
   seriesOrder: z.coerce.number(),
-  readingOrder: z.number(),
+  readingOrder: z.coerce.number(),
   status: z.enum(BookReadStatus),
   originalLanguage: z.string().nullable(),
 });
@@ -91,6 +91,16 @@ export const BooksSearchQueryParamsSchema = z.object({
 });
 
 export const BooksSearchResponseSchema = buildListOptionSchema(z.number());
+
+export const BookReadingOrdersRequestSchema = z.object({ search: z.string().optional() });
+export const BookReadingOrdersResponseSchema = z.array(
+  z.object({
+    id: z.number(),
+    title: z.string(),
+    readingOrder: z.number(),
+    nextBookReadingOrder: z.number().nullable(),
+  }),
+);
 
 export type BookInput = z.infer<typeof BookInputSchema>;
 export type BookUpdateInput = z.infer<typeof BookUpdateSchema>;

@@ -11,6 +11,8 @@ import {
   BookUpdateSchema,
   IdParamSchema,
   BooksSeriesResponseSchema,
+  BookReadingOrdersRequestSchema,
+  BookReadingOrdersResponseSchema,
 } from '@hobbies-collection/shared';
 import { createContract } from '../helpers/define-contracts.js';
 
@@ -102,6 +104,14 @@ export const booksContract = {
     schema: {
       params: IdParamSchema,
       response: IdParamSchema,
+    },
+  }),
+  getReadingOrders: createContract({
+    url: '/books/admin/orders',
+    method: 'GET',
+    schema: {
+      querystring: BookReadingOrdersRequestSchema,
+      response: BookReadingOrdersResponseSchema,
     },
   }),
 };
