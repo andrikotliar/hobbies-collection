@@ -48,13 +48,7 @@ export class BooksRepository {
 
     const total = await this.count(whereCondition);
 
-    if (sorting) {
-      const list = await query.orderBy(sorting);
-
-      return { total, list };
-    }
-
-    const list = await query.orderBy(desc(books.status), asc(books.readingOrder));
+    const list = await query.orderBy(...sorting);
 
     return { total, list };
   }
@@ -236,10 +230,10 @@ export class BooksRepository {
 
   private mapSorting(key: string | undefined, direction: SortingOrder = 'desc') {
     if (!key) {
-      return null;
+      return [desc(books.publicationYear), desc(books.id)];
     }
 
-    return getDirectionFn(direction)(books[key as keyof Book]);
+    return [getDirectionFn(direction)(books[key as keyof Book]), desc(books.id)];
   }
 
   async markBookCompleted(id: number) {

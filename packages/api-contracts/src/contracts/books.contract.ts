@@ -3,7 +3,6 @@ import {
   BooksSearchQueryParamsSchema,
   BooksSearchResponseSchema,
   BookResponseSchema,
-  BooksAdminListQueryParamsSchema,
   BooksAdminListResponseSchema,
   BookSchema,
   BooksListQueryParamsSchema,
@@ -29,7 +28,7 @@ export const booksContract = {
     url: '/books/admin',
     method: 'GET',
     schema: {
-      querystring: BooksAdminListQueryParamsSchema,
+      querystring: BooksListQueryParamsSchema,
       response: BooksAdminListResponseSchema,
     },
   }),
