@@ -6,9 +6,9 @@ import {
   type BookListResponse,
   type BooksSearchResponse,
   type BookResponse,
-  type BooksAdminListQueryParams,
   type BooksListQueryParams,
   type BookUpdateInput,
+  type TBookReadStatus,
 } from '@hobbies-collection/shared';
 import type { Book } from '~/database/schema.js';
 import { buildListOptions } from '~/shared/helpers/build-list-options.js';
@@ -19,10 +19,15 @@ import type { Deps } from '~/shared/types/deps.js';
 export class BooksService {
   constructor(private readonly deps: Deps<'booksRepository' | 'storageService'>) {}
 
-  private getStatusesFilter(accessLevel: AccessLevel) {
-    return accessLevel === 'admin'
-      ? [BookReadStatus.PLANNED, BookReadStatus.READ]
-      : [BookReadStatus.READ];
+  private getStatusesFilter(accessLevel: AccessLevel, status?: TBookReadStatus) {
+    if (accessLevel === 'admin') {
+      if (status) {
+        return [status];
+      }
+
+      return [BookReadStatus.PLANNED, BookReadStatus.READ];
+    }
+    return [BookReadStatus.READ];
   }
 
   async getBook(id: number, level: AccessLevel): Promise<BookResponse> {
@@ -39,7 +44,10 @@ export class BooksService {
   }
 
   async getList(queries: BooksListQueryParams, level: AccessLevel): Promise<BookListResponse> {
-    const data = await this.deps.booksRepository.list(queries, this.getStatusesFilter(level));
+    const data = await this.deps.booksRepository.list(
+      queries,
+      this.getStatusesFilter(level, queries.status),
+    );
 
     const list = data.list.map((item) => ({
       ...item,
@@ -53,7 +61,7 @@ export class BooksService {
     };
   }
 
-  async getAdminList(queries: BooksAdminListQueryParams): Promise<BookAdminListResponse> {
+  async getAdminList(queries: BooksListQueryParams): Promise<BookAdminListResponse> {
     const { status, orderKey = 'updatedAt', order = 'desc', ...otherQueries } = queries;
 
     const result = await this.deps.booksRepository.list(
@@ -148,5 +156,9 @@ export class BooksService {
     await this.deps.booksRepository.markBookCompleted(id);
 
     return { status: 'updated' };
+  }
+
+  async getReadingOrder(search?: string) {
+    return this.deps.booksRepository.getReadingOrders(search);
   }
 }

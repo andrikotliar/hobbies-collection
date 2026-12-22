@@ -19,7 +19,7 @@ export const BookInputSchema = z.object({
   genres: z.array(z.number()),
   firstBookId: z.coerce.number().nullable().optional(),
   seriesOrder: z.coerce.number(),
-  readingOrder: z.number(),
+  readingOrder: z.coerce.number(),
   status: z.enum(BookReadStatus),
   originalLanguage: z.string().nullable(),
 });
@@ -63,18 +63,10 @@ const BooksListFilters = z.object({
   publicationYear: z.coerce.number(),
   pagesNumber: z.coerce.number(),
   originalLanguage: z.string(),
+  status: z.enum(BookReadStatus),
 });
 
 export const BooksListQueryParamsSchema = buildListQueryParamsSchema(BooksListFilters.partial());
-
-export const BooksAdminListQueryParamsSchema = buildListQueryParamsSchema(
-  z
-    .object({
-      ...BooksListFilters.shape,
-      status: z.enum(BookReadStatus),
-    })
-    .partial(),
-);
 
 export const BookResponseSchema = BookSchema.extend({
   authors: z.array(PersonResponseSchema.pick({ id: true, name: true })),
@@ -92,11 +84,20 @@ export const BooksSearchQueryParamsSchema = z.object({
 
 export const BooksSearchResponseSchema = buildListOptionSchema(z.number());
 
+export const BookReadingOrdersRequestSchema = z.object({ search: z.string().optional() });
+export const BookReadingOrdersResponseSchema = z.array(
+  z.object({
+    id: z.number(),
+    title: z.string(),
+    readingOrder: z.number(),
+    nextBookReadingOrder: z.number().nullable(),
+  }),
+);
+
 export type BookInput = z.infer<typeof BookInputSchema>;
 export type BookUpdateInput = z.infer<typeof BookUpdateSchema>;
 export type BookListResponse = z.infer<typeof BooksListResponseSchema>;
 export type BooksListQueryParams = z.infer<typeof BooksListQueryParamsSchema>;
-export type BooksAdminListQueryParams = z.infer<typeof BooksAdminListQueryParamsSchema>;
 export type BookResponse = z.infer<typeof BookResponseSchema>;
 export type BookAdminListResponse = z.infer<typeof BooksAdminListResponseSchema>;
 export type BooksSearchResponse = z.infer<typeof BooksSearchResponseSchema>;

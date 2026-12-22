@@ -1,0 +1,141 @@
+{
+  "id": 565,
+  "title": "Solo Leveling ",
+  "releaseDate": "2024-01-07",
+  "type": "ANIMATED_SERIES",
+  "duration": 23,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/solo_leveling_.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "Japan",
+      "id": 6
+    },
+    {
+      "title": "South Korea",
+      "id": 33
+    }
+  ],
+  "studios": [
+    {
+      "title": "A-1 Pictures",
+      "id": 121
+    },
+    {
+      "title": "Aniplex",
+      "id": 122
+    },
+    {
+      "title": "Crunchyroll",
+      "id": 132
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=C0zMWogztQs",
+      "order": 2,
+      "id": 479
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XqD0oCHLIF8",
+      "order": 1,
+      "id": 478
+    }
+  ],
+  "awards": [
+    {
+      "id": 11,
+      "title": "Crunchyroll Anime Awards",
+      "nominations": [
+        {
+          "title": "Anime of the Year",
+          "id": 347
+        },
+        {
+          "title": "Best Action",
+          "id": 346
+        },
+        {
+          "title": "Best Animation",
+          "id": 345
+        },
+        {
+          "title": "Best Main Character",
+          "id": 348
+        },
+        {
+          "title": "Best New Series",
+          "id": 349
+        },
+        {
+          "title": "Best Score",
+          "id": 350
+        }
+      ]
+    }
+  ],
+  "castAndCrew": [
+    {
+      "id": 3252,
+      "name": "Ban Taito",
+      "role": "ACTOR",
+      "details": "Mizushino Shun"
+    },
+    {
+      "id": 3253,
+      "name": "Ginga Banjou",
+      "role": "ACTOR",
+      "details": "Gotou Kiyoomi"
+    },
+    {
+      "id": 3254,
+      "name": "Furukawa Makoto",
+      "role": "ACTOR",
+      "details": "Inukai Akira"
+    },
+    {
+      "id": 3255,
+      "name": "Ueda Reina",
+      "role": "ACTOR",
+      "details": "Kousaka Shizuku"
+    },
+    {
+      "id": 3256,
+      "name": "Touchi Hiroki",
+      "role": "ACTOR",
+      "details": "Shirakawa Taiga"
+    },
+    {
+      "id": 3257,
+      "name": "Hirakawa Daisuke",
+      "role": "ACTOR",
+      "details": "Mogami Shin"
+    },
+    {
+      "id": 3258,
+      "name": "Mikawa Haruna",
+      "role": "ACTOR",
+      "details": "Mizushino Aoi"
+    },
+    {
+      "id": 3259,
+      "name": "Nakashige Shunsuke",
+      "role": "DIRECTOR",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 101,
+    "episodesTotal": 26,
+    "seasonsTotal": 2
+  }
+}

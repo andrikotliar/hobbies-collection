@@ -480,6 +480,11 @@
         "id": 311,
         "title": "Best Animated Feature Film",
         "shouldIncludeActor": false
+      },
+      {
+        "id": 339,
+        "title": "Best Performance by an Actor in a Motion Picture - Drama",
+        "shouldIncludeActor": true
       }
     ]
   },
@@ -730,6 +735,11 @@
       {
         "id": 282,
         "title": "Outstanding Production Design for a Narrative Contemporary Program (One Hour or More)",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 326,
+        "title": "Outstanding Directing for a Drama Series",
         "shouldIncludeActor": false
       }
     ]
@@ -1017,6 +1027,31 @@
         "id": 279,
         "title": "Best Younger Performer in a Television Series",
         "shouldIncludeActor": false
+      },
+      {
+        "id": 327,
+        "title": "Best International Film",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 328,
+        "title": "Best Actor in a Film",
+        "shouldIncludeActor": true
+      },
+      {
+        "id": 329,
+        "title": "Best Music in a Film",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 340,
+        "title": "Best Film Editing",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 342,
+        "title": "Best Actress in a Streaming Series",
+        "shouldIncludeActor": true
       }
     ]
   },
@@ -1278,6 +1313,56 @@
         "id": 313,
         "title": "Outstanding Achievement in Character Animation in a Live Action Production",
         "shouldIncludeActor": false
+      },
+      {
+        "id": 321,
+        "title": "Outstanding Achievement in Writing for an Animated Feature",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 330,
+        "title": "Animated Effects",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 331,
+        "title": "Character Animation",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 332,
+        "title": "Directing in an Animated Feature Production",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 333,
+        "title": "Music in an Animated Feature Production",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 334,
+        "title": "Production Design in an Animated Feature Production",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 335,
+        "title": "Storyboarding in an Animated Feature Production",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 336,
+        "title": "Voice Acting in an Animated Feature Production",
+        "shouldIncludeActor": true
+      },
+      {
+        "id": 337,
+        "title": "Writing in an Animated Feature Production",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 338,
+        "title": "Outstanding Achievement in Animated Effects in an Animated Production",
+        "shouldIncludeActor": false
       }
     ]
   },
@@ -1433,6 +1518,26 @@
       {
         "id": 317,
         "title": "Best Screenplay (Adapted)",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 322,
+        "title": "Original Score",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 323,
+        "title": "Writer, Drama",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 324,
+        "title": "Editing, Fiction",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 325,
+        "title": "Best Director - Fiction",
         "shouldIncludeActor": false
       }
     ]
@@ -1614,6 +1719,63 @@
       {
         "id": 318,
         "title": "Best Screenplay, Adapted",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 341,
+        "title": "Best Comedy Movie",
+        "shouldIncludeActor": false
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Tokyo Anime Award",
+    "nominations": [
+      {
+        "id": 343,
+        "title": "Best Original Story",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 344,
+        "title": "Notable Entry",
+        "shouldIncludeActor": false
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Crunchyroll Anime Awards",
+    "nominations": [
+      {
+        "id": 345,
+        "title": "Best Animation",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 346,
+        "title": "Best Action",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 347,
+        "title": "Anime of the Year",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 348,
+        "title": "Best Main Character",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 349,
+        "title": "Best New Series",
+        "shouldIncludeActor": false
+      },
+      {
+        "id": 350,
+        "title": "Best Score",
         "shouldIncludeActor": false
       }
     ]

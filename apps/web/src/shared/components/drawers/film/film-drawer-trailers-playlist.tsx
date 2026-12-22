@@ -8,10 +8,9 @@ import { getEmbeddableYoutubeUrl } from '~/shared/helpers/get-embeddable-youtube
 
 type Props = {
   trailers: ApiResponse<typeof api.films.getById>['trailers'];
-  previewLabel: string;
 };
 
-export const TrailersPlaylist = ({ trailers, previewLabel }: Props) => {
+export const TrailersPlaylist = ({ trailers }: Props) => {
   const [shouldAutoPlay, setShouldAutoPlay] = useState(trailers.length === 1);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
 
@@ -44,11 +43,10 @@ export const TrailersPlaylist = ({ trailers, previewLabel }: Props) => {
             <button
               key={trailer.id}
               className={clsx(
-                'w-45 h-25 shrink-0 lg:w-full lg:h-30 border-2 border-white rounded-lg overflow-hidden bg-cover bg-no-repeat bg-center',
-                {
-                  'border-sky-600 cursor-default bg-black/90 group [&_.preview-title]:top-1/2 [&_.preview-title]:left-1/2 [&_.preview-title]:-translate-1/2 [&_.play-icon]:opacity-0':
-                    activeVideoIndex === index,
-                },
+                'relative w-45 h-25 shrink-0 lg:w-full lg:h-30 border-2 rounded-lg overflow-hidden bg-cover bg-no-repeat bg-center',
+                activeVideoIndex === index
+                  ? 'border-sky-600 cursor-default pointer-events-none group [&_.preview-title]:top-1/2 [&_.preview-title]:left-1/2 [&_.preview-title]:-translate-1/2 [&_.play-icon]:opacity-0'
+                  : 'border-white cursor-pointer',
               )}
               onClick={() => handleSetActiveVideoIndex(index)}
               disabled={activeVideoIndex === index}
@@ -56,9 +54,9 @@ export const TrailersPlaylist = ({ trailers, previewLabel }: Props) => {
                 backgroundImage: `url(${videoUrls[index].preview})`,
               }}
             >
-              <div className="absolute w-full h-full top-0 left-0 bg-black/60 hover:bg-black-90 transition-colors z-1" />
+              <div className="absolute w-full h-full top-0 left-0 bg-black/70 hover:bg-black-90 transition-colors z-1" />
               <span className="preview-title text-sm lg:text-base text-white absolute z-2 top-2.5 left-2.5 uppercase font-bold translate-0 transition">
-                {previewLabel} {trailer.order}
+                {trailer.label ?? `Trailer #${index + 1}`}
               </span>
               <PlayIcon className="play-icon size-8 lg:size-10 text-white fill-white top-1/2 left-1/2 -translate-1/2 z-2 transition-opacity group" />
             </button>

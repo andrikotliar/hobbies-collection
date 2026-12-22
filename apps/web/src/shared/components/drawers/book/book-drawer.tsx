@@ -78,6 +78,7 @@ const getDataConfig = (book: BookResponse) => {
           {book.originalLanguage}
         </DataLink>
       ),
+      hidden: book.originalLanguage === null,
     },
   ];
 
@@ -91,13 +92,8 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
       {data && !isLoading && (
         <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col relative">
           {data.status === 'PLANNED' && (
-            <div className="absolute bg-cyan-600 text-white py-2 px-4 rounded-br-xl shadow-xl top-0 left-0 uppercase">
+            <div className="absolute bg-cyan-600 text-white text-xs py-2 px-8 rounded-full shadow-xl top-2 left-2 uppercase">
               Planned
-            </div>
-          )}
-          {data.rating && data.status !== 'PLANNED' && (
-            <div className="absolute top-0 left-0 bg-slate-800/60 py-2 px-4 rounded-br-2xl shadow-xl">
-              <Rating value={data.rating} linkTo="/books" />
             </div>
           )}
           <div className="w-full">
@@ -107,6 +103,9 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
             <h3 className="text-4xl font-stretch-ultra-condensed font-bold relative -mt-5 text-white">
               {data.title}
             </h3>
+            {data.rating && data.status !== 'PLANNED' && (
+              <Rating value={data.rating} linkTo="/books" size={20} />
+            )}
             {getDataConfig(data).map((item) => (
               <SummaryBlock key={item.label} label={item.label} icon={item.icon}>
                 {item.value}

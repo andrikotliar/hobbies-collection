@@ -4,21 +4,17 @@ import { TrailersPlaylist } from './film-drawer-trailers-playlist';
 import type { ApiResponse } from '~/shared/types/extract-params';
 import type { api } from '~/shared/services/api';
 import { Modal } from '~/shared/components/modals/modal';
-import { type Enum, FilmType } from '@hobbies-collection/shared';
 
 type Props = {
   data: ApiResponse<typeof api.films.getById>['trailers'];
-  type: Enum<typeof FilmType>;
 };
 
-export const TrailersButton = ({ data, type }: Props) => {
+export const TrailersButton = ({ data }: Props) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleClose = () => {
     setIsModalOpen(false);
   };
-
-  const previewLabel = type === 'SERIES' ? 'Season' : 'Trailer #';
 
   return (
     <>
@@ -34,7 +30,7 @@ export const TrailersButton = ({ data, type }: Props) => {
       </button>
       <Modal isOpen={isModalOpen} onClose={handleClose}>
         <Modal.Content withPaddings={false} size="video" theme="dark">
-          <TrailersPlaylist trailers={data} previewLabel={previewLabel} />
+          <TrailersPlaylist trailers={data} />
           <Modal.CloseButton onClick={handleClose} />
         </Modal.Content>
       </Modal>

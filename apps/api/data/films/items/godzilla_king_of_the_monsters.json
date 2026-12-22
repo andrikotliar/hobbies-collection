@@ -1,0 +1,116 @@
+{
+  "id": 573,
+  "title": "Godzilla: King of the Monsters",
+  "releaseDate": "2019-05-31",
+  "type": "FILM",
+  "duration": 132,
+  "budget": 170000000,
+  "boxOffice": 387000000,
+  "imagePath": "posters/godzilla_king_of_the_monsters.webp",
+  "originFilmId": 572,
+  "sequenceNumber": 2.5,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    },
+    {
+      "title": "Japan",
+      "id": 6
+    },
+    {
+      "title": "China",
+      "id": 14
+    }
+  ],
+  "studios": [
+    {
+      "title": "Warner Bros. Pictures",
+      "id": 8
+    },
+    {
+      "title": "Legendary",
+      "id": 25
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=QFxN2oDKk0E&pp=ygUmR29kemlsbGE6IEtpbmcgb2YgdGhlIE1vbnN0ZXJzIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 488
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 2372,
+      "name": "Michael Dougherty",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3289,
+      "name": "Kyle Chandler",
+      "role": "ACTOR",
+      "details": "Dr. Mark Russell"
+    },
+    {
+      "id": 1161,
+      "name": "Vera Farmiga",
+      "role": "ACTOR",
+      "details": "Dr. Emma Russell"
+    },
+    {
+      "id": 844,
+      "name": "Millie Bobby Brown",
+      "role": "ACTOR",
+      "details": "Madison Russell"
+    },
+    {
+      "id": 665,
+      "name": "Ken Watanabe",
+      "role": "ACTOR",
+      "details": "Dr. Ishiro Serizawa"
+    },
+    {
+      "id": 2372,
+      "name": "Michael Dougherty",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3290,
+      "name": "Zach Shields",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1878,
+      "name": "Jon Jashni",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3291,
+      "name": "Bear McCreary",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3292,
+      "name": "Lawrence Sher",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

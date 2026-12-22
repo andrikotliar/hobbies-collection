@@ -1,0 +1,119 @@
+{
+  "id": 587,
+  "title": "Pokemon Origins",
+  "releaseDate": "2013-11-15",
+  "type": "ANIMATED_SERIES",
+  "duration": 25,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/pokemon_origins.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Fantasy",
+      "id": 2
+    }
+  ],
+  "countries": [
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "East Japan Marketing & Communications Inc.",
+      "id": 141
+    },
+    {
+      "title": "Nintendo",
+      "id": 142
+    },
+    {
+      "title": "Oriental Light and Magic (OLM)",
+      "id": 143
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=cgc81i06qwY&pp=ygUYUG9rw6ltb24gT3JpZ2lucyB0cmFpbGVy",
+      "order": 1,
+      "id": 495
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3333,
+      "name": "Junko Takeuchi",
+      "role": "ACTOR",
+      "details": "Red"
+    },
+    {
+      "id": 3334,
+      "name": " Takuya Eguchi",
+      "role": "ACTOR",
+      "details": "Green"
+    },
+    {
+      "id": 3335,
+      "name": "Itsurô Kawasaki",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3336,
+      "name": "Yukio Kuroda",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3337,
+      "name": "Hideya Takahashi",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3338,
+      "name": "Daiki Tomiyasu",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3339,
+      "name": "Mitsutaka Hirota",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3340,
+      "name": "Kuniaki Kasahara",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3341,
+      "name": "Toshio Miyagawa",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3342,
+      "name": "Takeshi Nomoto",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3343,
+      "name": "Hiroaki Hayama",
+      "role": "COMPOSER",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 103,
+    "episodesTotal": 4,
+    "seasonsTotal": 1
+  }
+}

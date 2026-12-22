@@ -114,3 +114,17 @@ export const getEmbeddableYoutubeUrl = (
     preview,
   };
 };
+
+export const getRegularYoutubeLink = (url: string) => {
+  const validation = getValidatedUrl(url);
+  if (validation.status === 'ok') {
+    return url;
+  }
+
+  if (url.startsWith(EMBEDDABLE_URL_PREFIX)) {
+    const videoPath = url.split('/').at(-1);
+    return `https://www.youtube.com/watch?v=${videoPath}`;
+  }
+
+  return undefined;
+};

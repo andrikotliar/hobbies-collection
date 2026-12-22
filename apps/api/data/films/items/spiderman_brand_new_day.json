@@ -5,8 +5,10 @@
   "type": "FILM",
   "duration": 145,
   "budget": 225000000,
-  "boxOffice": 2330000000,
+  "boxOffice": 2500000000,
   "imagePath": "posters/spiderman_brand_new_day",
+  "originFilmId": 28,
+  "sequenceNumber": 36,
   "genres": [
     {
       "title": "Sci-Fi",
@@ -17,7 +19,6 @@
       "id": 4
     }
   ],
-  "style": "LIVE_ACTION",
   "countries": [
     {
       "title": "USA",
@@ -151,6 +152,5 @@
       "role": "CAMERAMAN",
       "details": null
     }
-  ],
-  "sequenceNumber": 36
+  ]
 }

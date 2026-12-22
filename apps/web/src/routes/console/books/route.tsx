@@ -1,4 +1,4 @@
-import { BooksAdminListQueryParamsSchema, type ListOption } from '@hobbies-collection/shared';
+import { BooksListQueryParamsSchema, type ListOption } from '@hobbies-collection/shared';
 import { mutationOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useCallback, useMemo, useState } from 'react';
@@ -23,7 +23,7 @@ import { withFormModal } from '~/shared/helpers/with-form-modal';
 import { api, queryKey } from '~/shared/services/api';
 
 export const Route = createFileRoute('/console/books')({
-  validateSearch: (search) => BooksAdminListQueryParamsSchema.parse(search),
+  validateSearch: (search) => BooksListQueryParamsSchema.parse(search),
   loader: async ({ location, context }) => {
     await context.queryClient.ensureQueryData(buildGetBooksAdminListQueryOptions(location.search));
     await context.queryClient.ensureQueryData(buildGetInitialDataQueryOptions());

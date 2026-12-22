@@ -1,0 +1,115 @@
+{
+  "id": 445,
+  "title": "Steins;Gate",
+  "releaseDate": "2011-04-09",
+  "type": "ANIMATED_SERIES",
+  "duration": 24,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/steinsgate.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "Frontier Works",
+      "id": 126
+    },
+    {
+      "title": "Future Gadget Lab",
+      "id": 127
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=1FPdtR_5KFo",
+      "order": 1,
+      "id": 452
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3168,
+      "name": "Mamoru Miyano",
+      "role": "ACTOR",
+      "details": "Rintarou Okabe"
+    },
+    {
+      "id": 3169,
+      "name": "Asami Imai",
+      "role": "ACTOR",
+      "details": "Kurisu Makise"
+    },
+    {
+      "id": 3170,
+      "name": "Kana Hanazawa",
+      "role": "ACTOR",
+      "details": "Mayuri Shiina"
+    },
+    {
+      "id": 3171,
+      "name": "Tomokazu Seki",
+      "role": "ACTOR",
+      "details": "Itaru Hashida"
+    },
+    {
+      "id": 3173,
+      "name": "Yukari Tamura",
+      "role": "ACTOR",
+      "details": "Suzuha Amane"
+    },
+    {
+      "id": 3174,
+      "name": "Haruko Momoi",
+      "role": "ACTOR",
+      "details": "Faris Nyan-Nyan"
+    },
+    {
+      "id": 3175,
+      "name": "Yu Kobayashi",
+      "role": "ACTOR",
+      "details": "Luka Urushibara"
+    },
+    {
+      "id": 3176,
+      "name": "Saori Goto",
+      "role": "ACTOR",
+      "details": "Moeka Kiryuu"
+    },
+    {
+      "id": 3177,
+      "name": "Chiyomaru Shikura",
+      "role": "CREATOR",
+      "details": null
+    },
+    {
+      "id": 3178,
+      "name": "Takeshi Abo",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3179,
+      "name": "Jun Murakami",
+      "role": "COMPOSER",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 94,
+    "episodesTotal": 26,
+    "seasonsTotal": 1
+  }
+}

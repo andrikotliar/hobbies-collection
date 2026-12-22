@@ -1,5 +1,5 @@
 {
-  "id": "01b89325-95d6-4922-b54f-fd6809dccad2",
+  "id": "e2a6ac7f-aac0-4f3f-ae4d-c40b6467b6f4",
   "prevId": "5246472b-3da7-43ca-b16e-813bd2e3fe33",
   "version": "7",
   "dialect": "postgresql",
@@ -82,14 +82,27 @@
           "primaryKey": false,
           "notNull": true
         },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
         "main_game_id": {
           "name": "main_game_id",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
         },
-        "release_year": {
-          "name": "release_year",
+        "games_played": {
+          "name": "games_played",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "released_year": {
+          "name": "released_year",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
@@ -1779,7 +1792,15 @@
       "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
+      "uniqueConstraints": {
+        "people_name_unique": {
+          "name": "people_name_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "name"
+          ]
+        }
+      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false

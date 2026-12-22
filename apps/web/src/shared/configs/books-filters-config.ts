@@ -1,6 +1,6 @@
 import {
   BookReadStatus,
-  BooksAdminListQueryParamsSchema,
+  BooksListQueryParamsSchema,
   type ListOption,
 } from '@hobbies-collection/shared';
 import z from 'zod';
@@ -25,7 +25,7 @@ const ALL_OPTION: ListOption<string> = {
 };
 
 export const BooksAdminFiltersSchema = z.object({
-  ...BooksAdminListQueryParamsSchema.shape,
+  ...BooksListQueryParamsSchema.shape,
   status: z.enum({ ...BookReadStatus, all: 'all' }),
 });
 

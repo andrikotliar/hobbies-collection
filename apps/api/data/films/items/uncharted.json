@@ -1,0 +1,132 @@
+{
+  "id": 566,
+  "title": "Uncharted",
+  "releaseDate": "2022-02-18",
+  "type": "FILM",
+  "duration": 116,
+  "budget": 120000000,
+  "boxOffice": 407000000,
+  "imagePath": "posters/uncharted.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Adventures",
+      "id": 3
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Spain",
+      "id": 13
+    }
+  ],
+  "studios": [
+    {
+      "title": "Columbia Pictures",
+      "id": 12
+    },
+    {
+      "title": "Atlas Entertainment",
+      "id": 135
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=eHp3MbsCbMg&pp=ygUXdW5jaGFydGVkIG1vdmllIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 482
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 1133,
+      "name": "Tom Holland",
+      "role": "ACTOR",
+      "details": "Nathan Drake"
+    },
+    {
+      "id": 3047,
+      "name": "Mark Wahlberg",
+      "role": "ACTOR",
+      "details": "Victor Sullivan"
+    },
+    {
+      "id": 77,
+      "name": "Antonio Banderas",
+      "role": "ACTOR",
+      "details": "Santiago Moncada"
+    },
+    {
+      "id": 3274,
+      "name": "Sophia Ali",
+      "role": "ACTOR",
+      "details": "Chloe Frazer"
+    },
+    {
+      "id": 1105,
+      "name": "Tati Gabrielle",
+      "role": "ACTOR",
+      "details": "Jo Braddock"
+    },
+    {
+      "id": 3275,
+      "name": "Ruben Fleischer",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 3276,
+      "name": "Rafe Judkins",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1718,
+      "name": "Art Marcum",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1719,
+      "name": "Matt Holloway",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1530,
+      "name": "Avi Arad",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 2362,
+      "name": "Alex Gartner",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1380,
+      "name": "Charles Roven",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1461,
+      "name": "Ramin Djawadi",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3187,
+      "name": "Chung-hoon Chung",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": 549,
+  "title": "The Running Man",
+  "releaseDate": "2025-11-14",
+  "type": "FILM",
+  "duration": 133,
+  "budget": 110000000,
+  "boxOffice": 69000000,
+  "imagePath": "posters/the_running_man.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    }
+  ],
+  "studios": [
+    {
+      "title": "Paramount Pictures",
+      "id": 14
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=KD18ddeFuyM&pp=ygUXVGhlIFJ1bm5pbmcgTWFuIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 455
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3083,
+      "name": "Glen Powell",
+      "role": "ACTOR",
+      "details": "Ben Richards"
+    },
+    {
+      "id": 3185,
+      "name": "Colman Domingo",
+      "role": "ACTOR",
+      "details": "Bobby T."
+    },
+    {
+      "id": 711,
+      "name": "Lee Pace",
+      "role": "ACTOR",
+      "details": "Evan McCone"
+    },
+    {
+      "id": 616,
+      "name": "Josh Brolin",
+      "role": "ACTOR",
+      "details": "Dan Killian"
+    },
+    {
+      "id": 1181,
+      "name": "William H. Macy",
+      "role": "ACTOR",
+      "details": "Molie"
+    },
+    {
+      "id": 2850,
+      "name": "Michael Cera",
+      "role": "ACTOR",
+      "details": "Elton Perrakis"
+    },
+    {
+      "id": 1306,
+      "name": "Edgar Wright",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 2849,
+      "name": "Michael Bacall",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1306,
+      "name": "Edgar Wright",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1797,
+      "name": "Simon Kinberg",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3186,
+      "name": "Nira Park",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1306,
+      "name": "Edgar Wright",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 2032,
+      "name": "Steven Price",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3187,
+      "name": "Chung-hoon Chung",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

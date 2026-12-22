@@ -1,0 +1,225 @@
+{
+  "id": 438,
+  "title": "Deadpool & Wolverine ",
+  "releaseDate": "2024-07-26",
+  "type": "FILM",
+  "duration": 128,
+  "budget": 537000000,
+  "boxOffice": 1300000000,
+  "imagePath": "posters/deadpool_wolverine_.webp",
+  "originFilmId": 28,
+  "sequenceNumber": 34.4375,
+  "genres": [
+    {
+      "title": "Action",
+      "id": 4
+    },
+    {
+      "title": "Comedy",
+      "id": 6
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "Canada",
+      "id": 3
+    }
+  ],
+  "studios": [
+    {
+      "title": "Marvel Studios",
+      "id": 4
+    },
+    {
+      "title": "20th Century Studio",
+      "id": 7
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=uJMCNJP2ipI&pp=ygUdRGVhZHBvb2wgJiBXb2x2ZXJpbmUgIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 446
+    }
+  ],
+  "awards": [
+    {
+      "id": 2,
+      "title": "Saturn Awards",
+      "nominations": [
+        {
+          "title": "Best action/Adventure Film",
+          "id": 51
+        },
+        {
+          "title": "Best Film Editing",
+          "id": 340
+        },
+        {
+          "title": "Best Film Screenwriting",
+          "id": 253
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Critics Choice Movie Awards",
+      "nominations": [
+        {
+          "title": "Best Comedy Movie",
+          "id": 341
+        }
+      ]
+    }
+  ],
+  "castAndCrew": [
+    {
+      "id": 1020,
+      "name": "Ryan Reynolds",
+      "role": "ACTOR",
+      "details": "Wade Wilson / Deadpool"
+    },
+    {
+      "id": 453,
+      "name": "Hugh Jackman",
+      "role": "ACTOR",
+      "details": "Logan / Wolverine"
+    },
+    {
+      "id": 3141,
+      "name": "Emma Corrin",
+      "role": "ACTOR",
+      "details": "Cassandra Nova"
+    },
+    {
+      "id": 3142,
+      "name": "Matthew Macfadyen",
+      "role": "ACTOR",
+      "details": "Mr. Paradox"
+    },
+    {
+      "id": 237,
+      "name": "Dafne Keen",
+      "role": "ACTOR",
+      "details": "Laura"
+    },
+    {
+      "id": 3143,
+      "name": "Jennifer Garner",
+      "role": "ACTOR",
+      "details": "Elektra"
+    },
+    {
+      "id": 3144,
+      "name": "Wesley Snipes",
+      "role": "ACTOR",
+      "details": "Blade"
+    },
+    {
+      "id": 3145,
+      "name": " Channing Tatum",
+      "role": "ACTOR",
+      "details": "Gambit"
+    },
+    {
+      "id": 194,
+      "name": "Chris Evans",
+      "role": "ACTOR",
+      "details": "Johnny Storm"
+    },
+    {
+      "id": 443,
+      "name": "Henry Cavill",
+      "role": "ACTOR",
+      "details": "The Cavillrine"
+    },
+    {
+      "id": 2,
+      "name": "Aaron Stanford",
+      "role": "ACTOR",
+      "details": "Pyro"
+    },
+    {
+      "id": 1155,
+      "name": "Tyler Mane",
+      "role": "ACTOR",
+      "details": "Sabretooth"
+    },
+    {
+      "id": 1815,
+      "name": "Shawn Levy",
+      "role": "DIRECTOR",
+      "details": null
+    },
+    {
+      "id": 1020,
+      "name": "Ryan Reynolds",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3146,
+      "name": "Rhett Reese",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3147,
+      "name": "Paul Wernick",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 3148,
+      "name": "Zeb Wells",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1815,
+      "name": "Shawn Levy",
+      "role": "WRITER",
+      "details": null
+    },
+    {
+      "id": 1309,
+      "name": "Kevin Feige",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1815,
+      "name": "Shawn Levy",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1020,
+      "name": "Ryan Reynolds",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 1796,
+      "name": "Lauren Shuler Donner",
+      "role": "PRODUCER",
+      "details": null
+    },
+    {
+      "id": 3149,
+      "name": "Rob Simonsen",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3150,
+      "name": "George Richmond",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": 444,
+  "title": "Bridgerton",
+  "releaseDate": "2020-12-25",
+  "type": "SERIES",
+  "duration": 60,
+  "budget": 0,
+  "boxOffice": 0,
+  "imagePath": "posters/bridgerton.webp",
+  "originFilmId": null,
+  "sequenceNumber": 1,
+  "genres": [
+    {
+      "title": "Romance",
+      "id": 8
+    }
+  ],
+  "countries": [
+    {
+      "title": "USA",
+      "id": 1
+    },
+    {
+      "title": "UK",
+      "id": 2
+    }
+  ],
+  "studios": [
+    {
+      "title": "Netflix",
+      "id": 17
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=IqaXNwAzSmQ&pp=ygUbYnJpZGdlcnRvbiBzZWFzb24gNCB0cmFpbGVy",
+      "order": 4,
+      "id": 451
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=U4JYAx5rNRA&pp=ygUbYnJpZGdlcnRvbiBzZWFzb24gMyB0cmFpbGVy",
+      "order": 3,
+      "id": 450
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=gpv7ayf_tyE&pp=ygUbYnJpZGdlcnRvbiBzZWFzb24gMSB0cmFpbGVy",
+      "order": 1,
+      "id": 448
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=q80BPiWt25I&pp=ygUbYnJpZGdlcnRvbiBzZWFzb24gMiB0cmFpbGVy",
+      "order": 2,
+      "id": 449
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3152,
+      "name": "Nicola Coughlan",
+      "role": "ACTOR",
+      "details": "Penelope Featherington"
+    },
+    {
+      "id": 3153,
+      "name": " Claudia Jessie",
+      "role": "ACTOR",
+      "details": "Eloise Bridgerton"
+    },
+    {
+      "id": 3154,
+      "name": "Adjoa Andoh",
+      "role": "ACTOR",
+      "details": "Lady Agatha Danbury"
+    },
+    {
+      "id": 3155,
+      "name": "Luke Thompson",
+      "role": "ACTOR",
+      "details": "Benedict Bridgerton"
+    },
+    {
+      "id": 3156,
+      "name": " Ruth Gemmell",
+      "role": "ACTOR",
+      "details": "Lady Violet Bridgerton"
+    },
+    {
+      "id": 3157,
+      "name": "Florence Hunt",
+      "role": "ACTOR",
+      "details": "Hyacinth Bridgerton"
+    },
+    {
+      "id": 629,
+      "name": "Julie Andrews",
+      "role": "ACTOR",
+      "details": "Lady Whistledown"
+    },
+    {
+      "id": 3158,
+      "name": "Luke Newton",
+      "role": "ACTOR",
+      "details": "Colin Bridgerton"
+    },
+    {
+      "id": 3159,
+      "name": "Golda Rosheuvel",
+      "role": "ACTOR",
+      "details": "Queen Charlotte"
+    },
+    {
+      "id": 3160,
+      "name": "Jessica Madsen",
+      "role": "ACTOR",
+      "details": "Cressida Cowper"
+    },
+    {
+      "id": 3161,
+      "name": "Jonathan Bailey",
+      "role": "ACTOR",
+      "details": "Lord Anthony Bridgerton"
+    },
+    {
+      "id": 3162,
+      "name": " Phoebe Dynevor",
+      "role": "ACTOR",
+      "details": "Daphne Basset (Bridgerton)"
+    },
+    {
+      "id": 3163,
+      "name": "Chris Van Dusen",
+      "role": "CREATOR",
+      "details": null
+    },
+    {
+      "id": 2452,
+      "name": "Kris Bowers",
+      "role": "COMPOSER",
+      "details": null
+    },
+    {
+      "id": 3164,
+      "name": "Jeffrey Jur",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 3165,
+      "name": "Alicia Robbins",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 3166,
+      "name": "Philipp Blaubach",
+      "role": "CAMERAMAN",
+      "details": null
+    },
+    {
+      "id": 3167,
+      "name": "Ashley Barron",
+      "role": "CAMERAMAN",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 93,
+    "episodesTotal": 41,
+    "seasonsTotal": 4
+  }
+}

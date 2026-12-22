@@ -1,0 +1,91 @@
+{
+  "id": 562,
+  "title": "Sword Art Online: Ordinal Scale",
+  "releaseDate": "2017-02-18",
+  "type": "ANIMATION",
+  "duration": 119,
+  "budget": 0,
+  "boxOffice": 29000000,
+  "imagePath": "posters/sword_art_online_ordinal_scale.webp",
+  "originFilmId": 560,
+  "sequenceNumber": 3,
+  "genres": [
+    {
+      "title": "Sci-Fi",
+      "id": 1
+    }
+  ],
+  "countries": [
+    {
+      "title": "Japan",
+      "id": 6
+    }
+  ],
+  "studios": [
+    {
+      "title": "A-1 Pictures",
+      "id": 121
+    },
+    {
+      "title": "Aniplex",
+      "id": 122
+    }
+  ],
+  "trailers": [
+    {
+      "url": "https://www.youtube.com/watch?v=VKyz5SVH1Ug&pp=ygUmc3dvcmQgYXJ0IG9ubGluZSBvcmRpbmFsIHNjYWxlIHRyYWlsZXI%3D",
+      "order": 1,
+      "id": 464
+    }
+  ],
+  "awards": [],
+  "castAndCrew": [
+    {
+      "id": 3126,
+      "name": "Tomatsu Haruka",
+      "role": "ACTOR",
+      "details": "Asuna"
+    },
+    {
+      "id": 3127,
+      "name": "Matsuoka Yoshitsugu",
+      "role": "ACTOR",
+      "details": "Kirito"
+    },
+    {
+      "id": 3238,
+      "name": "Inoue Yoshio",
+      "role": "ACTOR",
+      "details": "Eiji"
+    },
+    {
+      "id": 3239,
+      "name": "Morikawa Toshiyuki",
+      "role": "ACTOR",
+      "details": "Kikuoka Seijirou"
+    },
+    {
+      "id": 3240,
+      "name": "Kaga Takeshi",
+      "role": "ACTOR",
+      "details": "Shigemura-kyouju"
+    },
+    {
+      "id": 3241,
+      "name": "Kanda Sayaka",
+      "role": "ACTOR",
+      "details": "Yuna"
+    },
+    {
+      "id": 3231,
+      "name": "Tomohiko Itō",
+      "role": "DIRECTOR",
+      "details": null
+    }
+  ],
+  "seriesExtension": {
+    "id": 87,
+    "episodesTotal": 0,
+    "seasonsTotal": 0
+  }
+}

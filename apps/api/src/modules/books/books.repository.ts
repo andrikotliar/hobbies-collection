@@ -48,13 +48,7 @@ export class BooksRepository {
 
     const total = await this.count(whereCondition);
 
-    if (sorting) {
-      const list = await query.orderBy(sorting);
-
-      return { total, list };
-    }
-
-    const list = await query.orderBy(desc(books.status), asc(books.readingOrder));
+    const list = await query.orderBy(...sorting);
 
     return { total, list };
   }
@@ -236,10 +230,10 @@ export class BooksRepository {
 
   private mapSorting(key: string | undefined, direction: SortingOrder = 'desc') {
     if (!key) {
-      return null;
+      return [desc(books.publicationYear), desc(books.id)];
     }
 
-    return getDirectionFn(direction)(books[key as keyof Book]);
+    return [getDirectionFn(direction)(books[key as keyof Book]), desc(books.id)];
   }
 
   async markBookCompleted(id: number) {
@@ -253,5 +247,46 @@ export class BooksRepository {
         .from(books)
         .where(and(eq(books.id, id), eq(books.status, BookReadStatus.PLANNED))),
     );
+  }
+
+  async getReadingOrders(search?: string) {
+    if (!search) {
+      const defaultResult = await this.deps.db
+        .select({ id: books.id, title: books.title, readingOrder: books.readingOrder })
+        .from(books)
+        .orderBy(desc(books.readingOrder))
+        .limit(5);
+
+      return defaultResult.map((book, index) => ({
+        ...book,
+        nextBookReadingOrder: index === 0 ? null : (defaultResult[index - 1]?.readingOrder ?? null),
+      }));
+    }
+
+    const searchedBooks = await this.deps.db
+      .select({ id: books.id, title: books.title, readingOrder: books.readingOrder })
+      .from(books)
+      .where(ilike(books.title, sqlSearchQuery(search)))
+      .orderBy(asc(books.readingOrder));
+
+    if (!searchedBooks.length) {
+      return [];
+    }
+
+    const promises = searchedBooks.map(async (book) => {
+      const [nextBook] = await this.deps.db
+        .select({ readingOrder: books.readingOrder })
+        .from(books)
+        .where(gt(books.readingOrder, book.readingOrder))
+        .orderBy(asc(books.readingOrder))
+        .limit(1);
+
+      return {
+        ...book,
+        nextBookReadingOrder: nextBook ? nextBook.readingOrder : null,
+      };
+    });
+
+    return await Promise.all(promises);
   }
 }

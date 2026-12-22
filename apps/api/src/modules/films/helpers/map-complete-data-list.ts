@@ -21,7 +21,7 @@ type CompleteDataFilm = Omit<Film, 'rating' | 'draft' | 'addedAt' | Timestamps> 
     nomination: PropertyWithTitleAndId;
   }>;
   seriesExtensions: Array<Omit<SeriesExtension, Timestamps | 'filmId'>>;
-  trailers: Array<Omit<FilmTrailer, Timestamps | 'filmId'>>;
+  trailers: Array<Omit<FilmTrailer, Timestamps | 'filmId' | 'label'>>;
 };
 
 type GroupedAwards = {

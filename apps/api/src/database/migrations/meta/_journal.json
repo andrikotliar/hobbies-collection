@@ -299,8 +299,15 @@
     {
       "idx": 43,
       "version": "7",
-      "when": 1796571649509,
-      "tag": "0043_update-board-game-columns",
+      "when": 1796917844011,
+      "tag": "0043_make-person-name-unique",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1797780280433,
+      "tag": "0044_add-trailer-label",
       "breakpoints": true
     }
   ]
