@@ -6,15 +6,18 @@ import { ConsolePageList } from '~/shared/components/layout/console-page-list';
 import { useFormModal } from '~/shared/context/form-modal-context';
 import { buildAdminBoardGamesListQueryOptions } from '~/shared/helpers/query-options/board-games.options';
 import { withFormModal } from '~/shared/helpers/with-form-modal';
-import { queryKey } from '~/shared/services/api';
+import { api, queryKey } from '~/shared/services/api';
 
 const getDeleteMutationOptions = () => {
   return mutationOptions({
     mutationFn: async (id: number) => {
-      return { id };
+      return await api.boardGames.deleteGame({ params: { id } });
     },
     meta: {
-      invalidateQueries: [{ queryKey: queryKey('boardGames.getGamesList') }],
+      invalidateQueries: [
+        { queryKey: queryKey('boardGames.getGamesList') },
+        { queryKey: queryKey('boardGames.getAdminList') },
+      ],
     },
   });
 };

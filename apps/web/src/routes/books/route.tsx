@@ -21,8 +21,13 @@ import { useDebouncedSearch } from '~/shared/hooks/use-debounced-search';
 export const Route = createFileRoute('/books')({
   validateSearch: (search) => BooksListQueryParamsSchema.parse(search),
   loader: async ({ context, location }) => {
-    await context.queryClient.ensureQueryData(buildGetBooksListQueryOptions(location.search));
-    await context.queryClient.ensureQueryData(buildGetBookStatsQueryOptions());
+    const result = await context.queryClient.ensureQueryData(
+      buildGetBooksListQueryOptions(location.search),
+    );
+
+    if (result.list.some((book) => book.status === 'PLANNED')) {
+      await context.queryClient.ensureQueryData(buildGetBookStatsQueryOptions());
+    }
   },
   component: RouteComponent,
 });

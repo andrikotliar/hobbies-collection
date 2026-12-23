@@ -6,7 +6,7 @@ import {
   type BoardGameUpdateInput,
   type SortingOrder,
 } from '@hobbies-collection/shared';
-import { and, eq, isNull, type SQL, asc, exists, inArray } from 'drizzle-orm';
+import { and, eq, isNull, type SQL, asc, exists, inArray, or } from 'drizzle-orm';
 import { boardGames, boardGamesCreators, type BoardGame } from '~/database/schema.js';
 import { getDirectionFn } from '~/shared/helpers/get-direction-fn.js';
 import { updateTableRelations } from '~/shared/helpers/update-table-relations.js';
@@ -111,7 +111,9 @@ export class BoardGamesRepository {
   }
 
   delete(id: number) {
-    return this.deps.db.delete(boardGames).where(eq(boardGames.id, id));
+    return this.deps.db
+      .delete(boardGames)
+      .where(or(eq(boardGames.id, id), eq(boardGames.baseGameId, id)));
   }
 
   create(input: BoardGameInput) {
