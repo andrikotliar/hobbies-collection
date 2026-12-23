@@ -16,7 +16,7 @@ const rolesNextSelect: Record<Enum<typeof PersonRole>, Enum<typeof PersonRole>> 
   PRODUCER: 'COMPOSER',
   COMPOSER: 'CAMERAMAN',
   CAMERAMAN: 'ACTOR',
-  CREATOR: 'ACTOR',
+  CREATOR: 'COMPOSER',
 };
 
 export const CastAndCrewSelect = ({ positionOptions }: Props) => {

@@ -50,7 +50,7 @@ export class FilmsService {
     >,
   ) {
     deps.inMemoryCacheService.setDefaultValue('filmsCount', 0);
-    deps.inMemoryCacheService.setDefaultValue('anniversary', { film: null, date: null });
+    deps.inMemoryCacheService.setDefaultValue('anniversary', { film: null, date: null, total: 0 });
     deps.inMemoryCacheService.setDefaultValue('statistic', null);
   }
 
@@ -67,7 +67,7 @@ export class FilmsService {
     const anniversaryCache = this.deps.inMemoryCacheService.get('anniversary');
 
     if (anniversaryCache.date === dateParams) {
-      return anniversaryCache.film;
+      return { film: anniversaryCache.film, total: anniversaryCache.total };
     }
 
     const list = await this.deps.filmsRepository.getAnniversaries();
@@ -77,9 +77,10 @@ export class FilmsService {
     this.deps.inMemoryCacheService.set('anniversary', {
       date: dateParams,
       film,
+      total: list.length,
     });
 
-    return film;
+    return { film, total: list.length };
   }
 
   async getFilteredFilms(queries: GetFilmsListQuery) {
@@ -116,9 +117,14 @@ export class FilmsService {
       additionalInfo,
       events,
       pageLimit: PAGE_LIMITS.filmsList,
-      anniversaryImagePath: this.deps.storageService.constructFullObjectPath(
-        anniversary?.imagePath ?? null,
-      ),
+      anniversaryParams: anniversary?.film
+        ? {
+            poster: this.deps.storageService.constructFullObjectPath(
+              anniversary?.film?.imagePath ?? null,
+            ),
+            total: anniversary.total,
+          }
+        : null,
       allFilmsCount,
     };
 

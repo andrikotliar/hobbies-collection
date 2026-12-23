@@ -323,6 +323,13 @@
       "when": 1798036258980,
       "tag": "0046_add-film-videos-table",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1798046530159,
+      "tag": "0047_update-series-order-column-type",
+      "breakpoints": true
     }
   ]
 }

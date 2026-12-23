@@ -2,7 +2,7 @@ import type { ParsedLocation } from '@tanstack/react-router';
 import { ChartPieIcon, FilmIcon, VideoIcon } from 'lucide-react';
 import type { PageTopNavigationNavItem } from '~/shared/components/layout/page-top-navigation';
 
-const filmsIndexPathRegex = /^\/users(?:\/\d+)?$/;
+const filmsIndexPathRegex = /^\/films(?:\/\d+)?$/;
 
 export const getFilmsPagesTopNavConfig = (location: ParsedLocation): PageTopNavigationNavItem[] => [
   {
