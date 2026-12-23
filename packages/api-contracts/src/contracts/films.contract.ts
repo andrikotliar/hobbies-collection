@@ -21,6 +21,8 @@ import {
   FilmsByCollectionResponseSchema,
   DeleteFilmDrafts,
   FilmChaptersResponseSchema,
+  FilmVideosQueriesSchema,
+  FilmVideosResponseSchema,
 } from '@hobbies-collection/shared';
 import { z } from 'zod';
 import { createContract } from '../helpers/index.js';
@@ -186,6 +188,14 @@ export const filmsContract = {
     schema: {
       params: IdParamSchema,
       response: FilmChaptersResponseSchema,
+    },
+  }),
+  getFilmVideos: createContract({
+    method: 'GET',
+    url: '/films/videos',
+    schema: {
+      querystring: FilmVideosQueriesSchema,
+      response: FilmVideosResponseSchema,
     },
   }),
 };

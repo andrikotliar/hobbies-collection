@@ -3,6 +3,7 @@ import {
   PAGE_LIMITS,
   type CreateFilmDraftInput,
   type CreateFilmInput,
+  type FilmVideosQueries,
   type GetCompleteDataListQuery,
   type GetFilmOptionsQuery,
   type SortingOrder,
@@ -35,6 +36,7 @@ import {
   filmsPeople,
   filmsStudios,
   filmTrailers,
+  filmVideos,
   genres,
   seriesExtensions,
   studios,
@@ -364,6 +366,7 @@ export class FilmsRepository {
       collections,
       trailers,
       seriesExtension,
+      videos,
       ...filmInput
     } = input;
 
@@ -433,6 +436,15 @@ export class FilmsRepository {
       if (trailers.length) {
         const values = trailers.map((trailer) => ({ ...trailer, filmId }));
         await tr.insert(filmTrailers).values(values);
+      }
+
+      if (videos.length) {
+        const values = videos.map((video) => ({
+          ...video,
+          filmId,
+        }));
+
+        await tr.insert(filmVideos).values(values);
       }
 
       if (seriesExtension) {
@@ -505,6 +517,13 @@ export class FilmsRepository {
           },
           orderBy: asc(filmTrailers.order),
         },
+        videos: {
+          columns: {
+            id: true,
+            url: true,
+            label: true,
+          },
+        },
         seriesExtensions: true,
       },
     });
@@ -520,6 +539,7 @@ export class FilmsRepository {
       studios,
       seriesExtension,
       trailers,
+      videos,
       ...filmParams
     } = data;
 
@@ -630,6 +650,18 @@ export class FilmsRepository {
           table: filmTrailers,
           values: trailers.map((trailer) => ({
             ...trailer,
+            filmId,
+          })),
+        });
+      }
+
+      if (videos) {
+        await updateTableRelations({
+          transaction,
+          where: { filmId },
+          table: filmVideos,
+          values: videos.map((video) => ({
+            ...video,
             filmId,
           })),
         });
@@ -938,5 +970,38 @@ export class FilmsRepository {
       .from(films)
       .where(or(eq(films.id, id), eq(films.originFilmId, id)))
       .orderBy(asc(films.sequenceNumber));
+  }
+
+  private mapFilmVideosFilters(queries: FilmVideosQueries) {
+    const where: SQL[] = [];
+
+    if (queries.q) {
+      where.push(ilike(filmVideos.label, sqlSearchQuery(queries.q)));
+    }
+
+    return where;
+  }
+
+  getFilmVideos(queries: FilmVideosQueries) {
+    const where = this.mapFilmVideosFilters(queries);
+
+    return this.deps.db
+      .select({
+        label: filmVideos.label,
+        url: filmVideos.url,
+        id: filmVideos.id,
+        film: films.title,
+      })
+      .from(filmVideos)
+      .innerJoin(films, eq(films.id, filmVideos.filmId))
+      .where(and(...where))
+      .limit(PAGE_LIMITS.default)
+      .offset(getSkipValue('default', queries.pageIndex));
+  }
+
+  countVideos(queries: FilmVideosQueries) {
+    const where = this.mapFilmVideosFilters(queries);
+
+    return this.deps.db.$count(filmVideos, and(...where));
   }
 }

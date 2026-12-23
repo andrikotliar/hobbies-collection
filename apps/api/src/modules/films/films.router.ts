@@ -209,4 +209,12 @@ export const filmsRouter = createRouter(contracts.films, {
       return { data };
     },
   },
+
+  getFilmVideos: {
+    handler: async ({ request, app }) => {
+      const data = await app.resolve('filmsService').getFilmVideos(request.query);
+
+      return { data };
+    },
+  },
 });

@@ -33,7 +33,7 @@ export const PageHeaderFilters = <TSortingField extends ListOption<any>>({
         placeholder="Search films"
         className="xl:max-w-md w-full max-md:has-[input:focus]:calc(100wv-40px) max-md:has-[input:focus]:shrink-0"
         onChange={onSearch}
-        isClearable
+        isClearable={false}
       />
       <SortingPopup
         fields={sortingFieldsConfig}

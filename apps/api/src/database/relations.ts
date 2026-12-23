@@ -24,6 +24,7 @@ import {
   booksGenres,
   boardGames,
   boardGamesCreators,
+  filmVideos,
 } from './schema.js';
 
 export const filmsRelations = relations(films, ({ many }) => ({
@@ -36,6 +37,7 @@ export const filmsRelations = relations(films, ({ many }) => ({
   studios: many(filmsStudios),
   seriesExtensions: many(seriesExtensions),
   castAndCrew: many(filmsPeople),
+  videos: many(filmVideos),
 }));
 
 export const collectionEventsRelations = relations(collectionEvents, ({ one }) => ({
@@ -220,6 +222,15 @@ export const boardGamesCreatorsRelations = relations(boardGamesCreators, ({ one 
     boardGame: one(boardGames, {
       fields: [boardGamesCreators.boardGameId],
       references: [boardGames.id],
+    }),
+  };
+});
+
+export const videosRelations = relations(filmVideos, ({ one }) => {
+  return {
+    film: one(films, {
+      fields: [filmVideos.filmId],
+      references: [films.id],
     }),
   };
 });

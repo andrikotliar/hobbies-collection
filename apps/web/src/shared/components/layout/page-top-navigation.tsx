@@ -27,7 +27,8 @@ export const PageTopNavigation = ({ getLinks }: PageTopNavigation) => {
           to={link.to}
           key={link.to}
           className={clsx(
-            'grow text-xs xl:grow-0 xl:text-sm flex items-center justify-center gap-1 transition-colors text-center h-10 w-50 border border-sky-600',
+            'grow text-xs xl:grow-0 xl:text-sm flex items-center justify-center gap-1 transition-colors text-center h-10 w-50',
+            'border-l border-t border-b last:border-r border-sky-600',
             'first:rounded-tl-lg first:rounded-bl-lg last:rounded-tr-lg last:rounded-br-lg',
             isActive(location, link)
               ? 'bg-sky-600 text-white'

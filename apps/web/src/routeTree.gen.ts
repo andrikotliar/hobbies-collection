@@ -19,6 +19,7 @@ import { Route as ConsoleIndexRouteImport } from './routes/console/index'
 import { Route as FilmsIdRouteImport } from './routes/films/$id'
 import { Route as BooksIdRouteImport } from './routes/books/$id'
 import { Route as BoardGamesIdRouteImport } from './routes/board-games/$id'
+import { Route as FilmsVideosRouteRouteImport } from './routes/films_/videos/route'
 import { Route as FilmsStatsRouteRouteImport } from './routes/films_/stats/route'
 import { Route as ConsoleUserRouteRouteImport } from './routes/console/user/route'
 import { Route as ConsoleStudiosRouteRouteImport } from './routes/console/studios/route'
@@ -87,6 +88,11 @@ const BoardGamesIdRoute = BoardGamesIdRouteImport.update({
   id: '/$id',
   path: '/$id',
   getParentRoute: () => BoardGamesRouteRoute,
+} as any)
+const FilmsVideosRouteRoute = FilmsVideosRouteRouteImport.update({
+  id: '/films_/videos',
+  path: '/films/videos',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const FilmsStatsRouteRoute = FilmsStatsRouteRouteImport.update({
   id: '/films_/stats',
@@ -200,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/console/studios': typeof ConsoleStudiosRouteRoute
   '/console/user': typeof ConsoleUserRouteRoute
   '/films/stats': typeof FilmsStatsRouteRoute
+  '/films/videos': typeof FilmsVideosRouteRoute
   '/board-games/$id': typeof BoardGamesIdRoute
   '/books/$id': typeof BooksIdRoute
   '/films/$id': typeof FilmsIdRoute
@@ -229,6 +236,7 @@ export interface FileRoutesByTo {
   '/console/studios': typeof ConsoleStudiosRouteRoute
   '/console/user': typeof ConsoleUserRouteRoute
   '/films/stats': typeof FilmsStatsRouteRoute
+  '/films/videos': typeof FilmsVideosRouteRoute
   '/board-games/$id': typeof BoardGamesIdRoute
   '/books/$id': typeof BooksIdRoute
   '/films/$id': typeof FilmsIdRoute
@@ -260,6 +268,7 @@ export interface FileRoutesById {
   '/console/studios': typeof ConsoleStudiosRouteRoute
   '/console/user': typeof ConsoleUserRouteRoute
   '/films_/stats': typeof FilmsStatsRouteRoute
+  '/films_/videos': typeof FilmsVideosRouteRoute
   '/board-games/$id': typeof BoardGamesIdRoute
   '/books/$id': typeof BooksIdRoute
   '/films/$id': typeof FilmsIdRoute
@@ -292,6 +301,7 @@ export interface FileRouteTypes {
     | '/console/studios'
     | '/console/user'
     | '/films/stats'
+    | '/films/videos'
     | '/board-games/$id'
     | '/books/$id'
     | '/films/$id'
@@ -321,6 +331,7 @@ export interface FileRouteTypes {
     | '/console/studios'
     | '/console/user'
     | '/films/stats'
+    | '/films/videos'
     | '/board-games/$id'
     | '/books/$id'
     | '/films/$id'
@@ -351,6 +362,7 @@ export interface FileRouteTypes {
     | '/console/studios'
     | '/console/user'
     | '/films_/stats'
+    | '/films_/videos'
     | '/board-games/$id'
     | '/books/$id'
     | '/films/$id'
@@ -370,6 +382,7 @@ export interface RootRouteChildren {
   FilmsRouteRoute: typeof FilmsRouteRouteWithChildren
   LoginRouteRoute: typeof LoginRouteRoute
   FilmsStatsRouteRoute: typeof FilmsStatsRouteRoute
+  FilmsVideosRouteRoute: typeof FilmsVideosRouteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -443,6 +456,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/board-games/$id'
       preLoaderRoute: typeof BoardGamesIdRouteImport
       parentRoute: typeof BoardGamesRouteRoute
+    }
+    '/films_/videos': {
+      id: '/films_/videos'
+      path: '/films/videos'
+      fullPath: '/films/videos'
+      preLoaderRoute: typeof FilmsVideosRouteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/films_/stats': {
       id: '/films_/stats'
@@ -693,6 +713,7 @@ const rootRouteChildren: RootRouteChildren = {
   FilmsRouteRoute: FilmsRouteRouteWithChildren,
   LoginRouteRoute: LoginRouteRoute,
   FilmsStatsRouteRoute: FilmsStatsRouteRoute,
+  FilmsVideosRouteRoute: FilmsVideosRouteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
