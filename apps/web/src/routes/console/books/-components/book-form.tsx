@@ -1,6 +1,6 @@
 import { BookReadStatus, convertEnumValuesToOption } from '@hobbies-collection/shared';
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import type z from 'zod';
+import { useFormContext } from 'react-hook-form';
 import { BookOrderSelect } from '~/routes/console/books/-components/book-order-select';
 import { BookReadingOrderSelect } from '~/routes/console/books/-components/book-reading-order-select';
 import { getBookFormFullDefaultValues } from '~/routes/console/books/-configs/book-form-default-values';
@@ -14,7 +14,7 @@ import { isNewItem } from '~/shared/helpers/is-new-item';
 import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
 import { uploadImage } from '~/shared/helpers/upload-image';
 import { useCreatePerson } from '~/shared/hooks/use-create-person';
-import { BookFormSchema } from '~/shared/schemas/book-form.schema';
+import { BookFormSchema, type BookFormValues } from '~/shared/schemas/book-form.schema';
 import { api, queryKey } from '~/shared/services/api';
 import type { ApiResponse } from '~/shared/types/extract-params';
 import type { FormComponentProps } from '~/shared/types/form-component-props';
@@ -28,6 +28,25 @@ export type BookFormInitialValue = Omit<
 };
 
 const bookReadStatusOptions = convertEnumValuesToOption(Object.values(BookReadStatus));
+
+const AuthorsSelect = () => {
+  const { watch } = useFormContext<BookFormValues>();
+  const { mutateAsync: createNewPerson, isPending: isPeoplePending } = useCreatePerson();
+
+  const authors = watch('authors');
+
+  return (
+    <AppForm.AsyncSelect
+      name="authors"
+      label="Authors"
+      optionsLoader={api.people.search}
+      queryKeyParams={{ key: queryKey('people.search')[0], values: authors }}
+      isOptionsLoading={isPeoplePending}
+      onCreateOption={createNewPerson}
+      isMulti
+    />
+  );
+};
 
 export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) => {
   const { onClose } = useFormModal();
@@ -49,7 +68,7 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
   });
 
   const { isPending, mutate } = useMutation({
-    mutationFn: async (formData: z.infer<typeof BookFormSchema>) => {
+    mutationFn: async (formData: BookFormValues) => {
       const imagePath = await uploadImage({
         image: formData.imagePath,
         title: formData.title,
@@ -83,8 +102,6 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
     },
   });
 
-  const { mutateAsync: createNewPerson, isPending: isPeoplePending } = useCreatePerson();
-
   if (isLoading) {
     return <Loader size={20} minLoaderHight={500} />;
   }
@@ -104,15 +121,7 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
       <AppForm.Select name="genres" label="Genres" isMulti options={initialData.options.genres} />
       <AppForm.TextInput name="publicationYear" label="Publication year" type="number" />
       <AppForm.TextInput name="pagesNumber" label="Pages number" type="number" />
-      <AppForm.AsyncSelect
-        name="authors"
-        label="Authors"
-        optionsLoader={api.people.search}
-        queryKeyParams={{ key: queryKey('people.search')[0], values: defaultValues?.authors }}
-        isOptionsLoading={isPeoplePending}
-        onCreateOption={createNewPerson}
-        isMulti
-      />
+      <AuthorsSelect />
       <AppForm.Select name="originalLanguage" label="Original language" options={languageOptions} />
       <AppForm.Select name="status" label="Status" options={bookReadStatusOptions} />
       <BookOrderSelect currentId={values.id} value={defaultValues?.firstBookId} />

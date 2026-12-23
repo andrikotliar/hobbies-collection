@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import type z from 'zod';
+import { useFormContext } from 'react-hook-form';
 import { getDefaultValues } from '~/routes/console/board-games/-helpers/get-default-values';
 import { AppForm } from '~/shared/components/form/app-form';
 import { Loader } from '~/shared/components/ui/loader';
@@ -9,7 +9,10 @@ import { getObjectsDiff } from '~/shared/helpers/get-objects-diff';
 import { isNewItem } from '~/shared/helpers/is-new-item';
 import { uploadImage } from '~/shared/helpers/upload-image';
 import { useCreatePerson } from '~/shared/hooks/use-create-person';
-import { BoardGameFormSchema } from '~/shared/schemas/board-game-form.schema';
+import {
+  BoardGameFormSchema,
+  type BoardGameFormValues,
+} from '~/shared/schemas/board-game-form.schema';
 import { api, queryKey } from '~/shared/services/api';
 import type { ApiResponse } from '~/shared/types/extract-params';
 import type { FormComponentProps } from '~/shared/types/form-component-props';
@@ -22,9 +25,27 @@ export type InitialValue = Omit<
   id: MixedId;
 };
 
+const CreatorsSelect = () => {
+  const { mutateAsync: createNewPerson, isPending: isPeoplePending } = useCreatePerson();
+  const { watch } = useFormContext<BoardGameFormValues>();
+
+  const creators = watch('creators');
+
+  return (
+    <AppForm.AsyncSelect
+      name="creators"
+      label="Creators"
+      optionsLoader={api.people.search}
+      queryKeyParams={{ key: queryKey('people.search')[0], values: creators }}
+      isOptionsLoading={isPeoplePending}
+      onCreateOption={createNewPerson}
+      isMulti
+    />
+  );
+};
+
 export const BoardGameForm = ({ values }: FormComponentProps<InitialValue>) => {
   const { onClose } = useFormModal();
-  const { mutateAsync: createNewPerson, isPending: isPeoplePending } = useCreatePerson();
 
   const { data: defaultValues, isLoading } = useQuery({
     queryKey: queryKey('boardGames.getEditableGame', values.id),
@@ -43,7 +64,7 @@ export const BoardGameForm = ({ values }: FormComponentProps<InitialValue>) => {
   });
 
   const { isPending, mutate } = useMutation({
-    mutationFn: async (formData: z.infer<typeof BoardGameFormSchema>) => {
+    mutationFn: async (formData: BoardGameFormValues) => {
       const imagePath = await uploadImage({
         image: formData.imagePath,
         title: formData.title,
@@ -92,15 +113,7 @@ export const BoardGameForm = ({ values }: FormComponentProps<InitialValue>) => {
       <AppForm.FileInput name="imagePath" label="Image" />
       <AppForm.RatingInput name="rating" size={3} />
       <AppForm.TextInput name="releaseYear" label="Release year" type="number" />
-      <AppForm.AsyncSelect
-        name="creators"
-        label="Creators"
-        optionsLoader={api.people.search}
-        queryKeyParams={{ key: queryKey('people.search')[0], values: defaultValues?.creators }}
-        isOptionsLoading={isPeoplePending}
-        onCreateOption={createNewPerson}
-        isMulti
-      />
+      <CreatorsSelect />
       <AppForm.AsyncSelect
         name="baseGameId"
         label="Base game"

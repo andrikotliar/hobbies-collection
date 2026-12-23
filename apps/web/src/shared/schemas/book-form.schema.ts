@@ -7,3 +7,5 @@ export const BookFormSchema = BookInputSchema.omit({ readingOrder: true }).exten
   imagePath: z.union([z.string(), z.file()]).nullable().optional(),
   readingOrder: z.any(),
 });
+
+export type BookFormValues = z.infer<typeof BookFormSchema>;

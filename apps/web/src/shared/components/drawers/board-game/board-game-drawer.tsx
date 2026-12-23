@@ -48,7 +48,7 @@ export const BoardGameDrawer = ({ data, isLoading, onCloseNavigation }: Props) =
     <Drawer isOpen onClose={onCloseNavigation} maxWidth={420}>
       {isLoading && <BoardGameSkeleton />}
       {data && (
-        <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col p-5 bg-indigo-900">
+        <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col p-5 bg-indigo-950">
           <Rating value={data.rating} linkTo="/board-games" />
           <h3 className="text-4xl font-stretch-ultra-condensed font-bold text-white">
             {data.title}

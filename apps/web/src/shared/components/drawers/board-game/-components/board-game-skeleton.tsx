@@ -17,7 +17,7 @@ const dataConfigSkeleton = [
 
 export const BoardGameSkeleton = () => {
   return (
-    <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col p-5 bg-indigo-900">
+    <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col p-5 bg-indigo-950">
       <div className="flex gap-1 mb-1">
         <StarIcon className="size-7 fill-gray-100 stroke-gray-100" />
         <StarIcon className="size-7 fill-gray-100 stroke-gray-100" />
