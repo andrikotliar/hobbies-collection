@@ -322,7 +322,7 @@ export class FilmsRepository {
     });
   }
 
-  async getFilmsListByQuery({ q, selected }: GetFilmOptionsQuery) {
+  async getFilmsListByQuery({ q, selected, isChaptersParent }: GetFilmOptionsQuery) {
     const filters: SQL[] = [isNull(films.deletedAt)];
 
     if (q) {
@@ -331,6 +331,10 @@ export class FilmsRepository {
 
     if (selected) {
       filters.push(notInArray(films.id, selected));
+    }
+
+    if (isChaptersParent) {
+      filters.push(isNull(films.originFilmId));
     }
 
     const queryResult = await this.deps.db

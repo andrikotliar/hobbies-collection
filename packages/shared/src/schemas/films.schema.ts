@@ -118,6 +118,7 @@ export const SearchFilmsQuerySchema = z.object({
 export const GetFilmOptionsQuerySchema = z.object({
   q: z.string().optional(),
   selected: getArrayFromQuery(z.coerce.number()).optional(),
+  isChaptersParent: getBoolFromQuery.optional(),
 });
 
 const TrailerSchema = z.object({
@@ -189,7 +190,7 @@ export const FilmsListResponseSchema = getListResponseSchema(
 ).extend({
   events: CollectionCurrentEventsListResponseSchema,
   allFilmsCount: z.number(),
-  anniversaryImagePath: z.string().nullable(),
+  anniversaryParams: z.object({ poster: z.string().nullable(), total: z.number() }).nullable(),
   additionalInfo: z
     .object({
       type: z.enum(['crew']),

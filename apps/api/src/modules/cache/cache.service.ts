@@ -14,6 +14,7 @@ type Store = {
   anniversary: {
     date: string | null;
     film: Pick<Film, 'imagePath'> | null;
+    total: number;
   };
   statistic: FilmStatsResponse['stats'] | null;
 };

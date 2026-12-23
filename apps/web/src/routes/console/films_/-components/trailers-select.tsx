@@ -37,29 +37,31 @@ export const TrailersSelect = () => {
         onCreate={trailers.length > 0 ? undefined : () => appendTrailer(newItem)}
         createButtonLabel="Add trailer"
       >
-        <div className="grid gap-5 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
-          {trailers.map((trailer, index) => (
-            <div
-              className="flex flex-col gap-2 bg-white p-2 rounded-xl border border-slate-400"
-              key={trailer.id}
-            >
-              <AppForm.VideoInput
-                name={`trailers.${index}.url`}
-                onRemove={() => removeTrailer(index)}
-                error={formState.errors?.trailers?.[index]?.url?.message}
-              />
-              <AppForm.TextInput name={`trailers.${index}.label`} label="Label (optional)" />
-              <div className="flex justify-between">
-                <Button variant="light" size="small" onClick={() => handleInsertBefore(index)}>
-                  <PlusIcon size={16} />
-                </Button>
-                <Button variant="light" size="small" onClick={() => handleInsertAfter(index + 1)}>
-                  <PlusIcon size={16} />
-                </Button>
+        {trailers.length > 0 && (
+          <div className="grid gap-5 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
+            {trailers.map((trailer, index) => (
+              <div
+                className="flex flex-col gap-2 bg-white p-2 rounded-xl border border-slate-400"
+                key={trailer.id}
+              >
+                <AppForm.VideoInput
+                  name={`trailers.${index}.url`}
+                  onRemove={() => removeTrailer(index)}
+                  error={formState.errors?.trailers?.[index]?.url?.message}
+                />
+                <AppForm.TextInput name={`trailers.${index}.label`} label="Label (optional)" />
+                <div className="flex justify-between">
+                  <Button variant="light" size="small" onClick={() => handleInsertBefore(index)}>
+                    <PlusIcon size={16} />
+                  </Button>
+                  <Button variant="light" size="small" onClick={() => handleInsertAfter(index + 1)}>
+                    <PlusIcon size={16} />
+                  </Button>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </AppForm.ArrayWrapper>
     </AppForm.Section>
   );

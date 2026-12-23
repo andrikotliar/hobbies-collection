@@ -25,13 +25,10 @@ export type SummaryConfig = {
   isHidden?: boolean;
 };
 
-const isSeries = (film: ApiResponse<typeof api.films.getById>) => {
-  return film.type === 'SERIES' || film.type === 'ANIMATED_SERIES';
-};
-
 export const getFilmSummaryConfig = (
   film: ApiResponse<typeof api.films.getById>,
 ): SummaryConfig[] => {
+  const isSeries = film.type === 'SERIES' || film.type === 'ANIMATED_SERIES';
   const values: SummaryConfig[] = [
     {
       id: 'genres',
@@ -53,7 +50,7 @@ export const getFilmSummaryConfig = (
     },
     {
       id: 'duration',
-      title: 'Runtime',
+      title: isSeries ? 'Episode runtime' : 'Runtime',
       icon: <ClockIcon />,
       content: (
         <DataLink to="/films" query={{ duration: film.duration }}>
@@ -94,7 +91,7 @@ export const getFilmSummaryConfig = (
           {getFormattedMoneyValue(film.budget)}
         </DataLink>
       ),
-      isHidden: isSeries(film),
+      isHidden: isSeries,
     },
     {
       id: 'boxOffice',
@@ -105,7 +102,7 @@ export const getFilmSummaryConfig = (
           {getFormattedMoneyValue(film.boxOffice)}
         </DataLink>
       ),
-      isHidden: isSeries(film),
+      isHidden: isSeries,
     },
     {
       id: 'seriesStats',
@@ -132,7 +129,7 @@ export const getFilmSummaryConfig = (
           </DataLink>
         </LinksGroupWrapper>
       ),
-      isHidden: !isSeries(film),
+      isHidden: !isSeries,
     },
   ];
 

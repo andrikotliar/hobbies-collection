@@ -90,22 +90,23 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
     <Drawer onClose={onCloseNavigation} isOpen maxWidth={420}>
       {isLoading && <BookDrawerSkeleton />}
       {data && !isLoading && (
-        <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col relative">
-          {data.status === 'PLANNED' && (
-            <div className="absolute bg-cyan-600 text-white text-xs py-2 px-8 rounded-full shadow-xl top-2 left-2 uppercase">
-              Planned
-            </div>
+        <div className="min-h-screen overflow-x-hidden overflow-y-auto flex flex-col bg-slate-800 p-5">
+          {data.rating && data.status !== 'PLANNED' && (
+            <Rating value={data.rating} linkTo="/books" />
           )}
-          <div className="w-full">
+          <h3 className="text-4xl font-stretch-ultra-condensed font-bold relative text-white">
+            {data.title}
+          </h3>
+          <div className="w-full rounded-xl overflow-hidden border border-white relative my-5 min-h-137 flex">
+            {data.status === 'PLANNED' && (
+              <div className="absolute bg-cyan-600 text-white py-2 px-4 rounded-full shadow-xl top-2 left-2 uppercase text-xs">
+                Planned
+              </div>
+            )}
             <AppImage src={data.imagePath} />
           </div>
+
           <BookDrawerContentWrapper>
-            <h3 className="text-4xl font-stretch-ultra-condensed font-bold relative -mt-5 text-white">
-              {data.title}
-            </h3>
-            {data.rating && data.status !== 'PLANNED' && (
-              <Rating value={data.rating} linkTo="/books" size={20} />
-            )}
             {getDataConfig(data).map((item) => (
               <SummaryBlock key={item.label} label={item.label} icon={item.icon}>
                 {item.value}
