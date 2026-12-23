@@ -668,12 +668,8 @@ export const boardGamesCreators = pgTable(
   'board_games_creators',
   {
     id: serial('id').primaryKey().notNull(),
-    boardGameId: integer('board_game_id')
-      .notNull()
-      .references(() => boardGames.id),
-    creatorId: integer('creator_id')
-      .notNull()
-      .references(() => people.id),
+    boardGameId: integer('board_game_id').notNull(),
+    creatorId: integer('creator_id').notNull(),
     createdAt: timestamp('created_at', { precision: 3, mode: 'string' }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { precision: 3, mode: 'string' })
       .defaultNow()

@@ -330,6 +330,13 @@
       "when": 1798046530159,
       "tag": "0047_update-series-order-column-type",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1798051560171,
+      "tag": "0048_remove-duplicate-board-game-foreign-keys",
+      "breakpoints": true
     }
   ]
 }

@@ -36,7 +36,7 @@ function RouteComponent() {
 
   return (
     <PageLayout>
-      <div className="flex flex-col gap-5 min-h-[calc(100vh-40px)]">
+      <div className="flex flex-col gap-5 min-h-[calc(100vh-40px)] w-full">
         <div className="flex items-center gap-5 justify-between">
           <PageTitle>Board Games</PageTitle>
           {filtersCount > 0 && (
