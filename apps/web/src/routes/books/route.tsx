@@ -1,10 +1,9 @@
 import { BooksListQueryParamsSchema } from '@hobbies-collection/shared';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
-import clsx from 'clsx';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { XIcon } from 'lucide-react';
+import { BookStats } from '~/routes/books/-components/book-stats';
 import { booksSorting } from '~/routes/books/-configs/books-sorting';
-import { viewFiltersConfig } from '~/routes/books/-configs/view-filters-config';
 import { Button } from '~/shared/components/controls/button';
 import { PageGrid } from '~/shared/components/layout/page-grid';
 import { PageHeaderFilters } from '~/shared/components/layout/page-header-filters';
@@ -13,13 +12,17 @@ import { PageTitle } from '~/shared/components/layout/page-title';
 import { Pagination } from '~/shared/components/layout/pagination';
 import type { SortingParams } from '~/shared/components/modals/sorting-popup';
 import { countObjectKeys } from '~/shared/helpers/count-keys';
-import { buildGetBooksListQueryOptions } from '~/shared/helpers/query-options/books.options';
+import {
+  buildGetBooksListQueryOptions,
+  buildGetBookStatsQueryOptions,
+} from '~/shared/helpers/query-options/books.options';
 import { useDebouncedSearch } from '~/shared/hooks/use-debounced-search';
 
 export const Route = createFileRoute('/books')({
   validateSearch: (search) => BooksListQueryParamsSchema.parse(search),
   loader: async ({ context, location }) => {
     await context.queryClient.ensureQueryData(buildGetBooksListQueryOptions(location.search));
+    await context.queryClient.ensureQueryData(buildGetBookStatsQueryOptions());
   },
   component: RouteComponent,
 });
@@ -80,26 +83,8 @@ function RouteComponent() {
             </Button>
           )}
         </div>
-        <div className="flex justify-between xl:items-center flex-wrap gap-3 flex-col-reverse xl:flex-row">
-          {hasStatusFilter && (
-            <div className="flex gap-3 p-1">
-              {viewFiltersConfig.map((item) => (
-                <Link
-                  key={item.label}
-                  to="/books"
-                  search={item.search}
-                  className={clsx(
-                    'px-4 py-1 rounded-lg text-sm border transition-colors',
-                    item.search.status === search.status
-                      ? 'bg-sky-600 border-sky-600 text-white pointer-events-none'
-                      : 'bg-white border-slate-400 hover:bg-slate-100',
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          )}
+        <div className="flex justify-between items-start flex-wrap gap-3 flex-col-reverse xl:flex-row">
+          {hasStatusFilter && <BookStats />}
           <PageHeaderFilters
             onSearch={handleSearch}
             sortingFieldsConfig={booksSorting}

@@ -49,3 +49,10 @@ export const buildGetBookReadingOrdersQueryOptions = (search?: string) => {
     queryFn: () => api.books.getReadingOrders({ queryParams: search?.length ? { search } : {} }),
   });
 };
+
+export const buildGetBookStatsQueryOptions = () => {
+  return queryOptions({
+    queryKey: queryKey('books.getStats'),
+    queryFn: () => api.books.getStats(),
+  });
+};

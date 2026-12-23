@@ -1,16 +1,25 @@
 import type { SortingOrder, TBookReadStatus } from '@hobbies-collection/shared';
 
-type ConfigItem = {
-  label: string;
-  search: {
-    status: TBookReadStatus;
-    orderKey: string;
-    order: SortingOrder;
-  };
+export type BookViewSearchConfig = {
+  status: TBookReadStatus;
+  orderKey: string;
+  order: SortingOrder;
 };
 
-export const viewFiltersConfig: ConfigItem[] = [
+type Config = Record<
+  TBookReadStatus,
   {
+    label: string;
+    search: {
+      status: TBookReadStatus;
+      orderKey: string;
+      order: SortingOrder;
+    };
+  }
+>;
+
+export const viewFiltersConfig: Config = {
+  PLANNED: {
     label: 'Planned',
     search: {
       status: 'PLANNED',
@@ -18,7 +27,7 @@ export const viewFiltersConfig: ConfigItem[] = [
       order: 'asc',
     },
   },
-  {
+  READ: {
     label: 'Finished',
     search: {
       status: 'READ',
@@ -26,4 +35,4 @@ export const viewFiltersConfig: ConfigItem[] = [
       order: 'desc',
     },
   },
-];
+};
