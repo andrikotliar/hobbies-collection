@@ -27,7 +27,7 @@ export const BoardGameForm = ({ values }: FormComponentProps<InitialValue>) => {
   const { mutateAsync: createNewPerson, isPending: isPeoplePending } = useCreatePerson();
 
   const { data: defaultValues, isLoading } = useQuery({
-    queryKey: queryKey('books.getEditableBook', values.id),
+    queryKey: queryKey('boardGames.getEditableGame', values.id),
     queryFn: async () => {
       if (isNewItem(values.id)) {
         return getDefaultValues();
@@ -47,7 +47,7 @@ export const BoardGameForm = ({ values }: FormComponentProps<InitialValue>) => {
       const imagePath = await uploadImage({
         image: formData.imagePath,
         title: formData.title,
-        folder: 'books',
+        folder: 'board-games',
       });
 
       const input = {
