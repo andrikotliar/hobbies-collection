@@ -186,6 +186,29 @@ export const filmTrailers = pgTable(
   ],
 );
 
+export const filmVideos = pgTable(
+  'film_videos',
+  {
+    id: serial('id').primaryKey().notNull(),
+    label: varchar('label'),
+    filmId: integer('film_id').notNull(),
+    url: text().notNull(),
+    createdAt: timestamp('created_at', { precision: 3, mode: 'string' }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { precision: 3, mode: 'string' })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date().toISOString()),
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.filmId],
+      foreignColumns: [films.id],
+    })
+      .onUpdate('cascade')
+      .onDelete('cascade'),
+  ],
+);
+
 export const countries = pgTable(
   'countries',
   {
@@ -691,3 +714,4 @@ export type User = typeof users.$inferSelect;
 export type UserSession = typeof usersSessions.$inferSelect;
 export type Book = typeof books.$inferSelect;
 export type BoardGame = typeof boardGames.$inferSelect;
+export type FilmVideo = typeof filmVideos.$inferSelect;

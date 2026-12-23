@@ -44,6 +44,7 @@ const getNavigationConfig = (location: ParsedLocation): NavLink[] => [
     icon: <PlayingCardsFanIcon className={iconClassName} />,
     title: 'BG',
     path: '/board-games',
+    isActive: location.pathname.includes('board-games') && !location.pathname.includes('console'),
   },
 ];
 

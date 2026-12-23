@@ -13,6 +13,8 @@ import {
   enumValues,
   PAGE_LIMITS,
   type FilmStatsResponse,
+  type FilmVideosQueries,
+  type FilmVideosResponse,
 } from '@hobbies-collection/shared';
 import type { FilmCollection } from '~/database/schema.js';
 import type { Timestamps } from '~/modules/films/types.js';
@@ -458,5 +460,16 @@ export class FilmsService {
     const nowYear = new Date().getFullYear();
 
     return nowYear - releaseYear;
+  }
+
+  async getFilmVideos(queries: FilmVideosQueries): Promise<FilmVideosResponse> {
+    const list = await this.deps.filmsRepository.getFilmVideos(queries);
+    const total = await this.deps.filmsRepository.countVideos(queries);
+
+    return {
+      list,
+      total,
+      pageLimit: PAGE_LIMITS.default,
+    };
   }
 }

@@ -19,6 +19,7 @@ import { FilmValuesWatcher } from './film-values-watcher';
 import { FilmFormSchema } from '~/shared/schemas/film-form.schema';
 import { FilmChapterSelect } from '~/routes/console/films_/-components/film-chapter-select';
 import { buildGetInitialDataQueryOptions } from '~/shared/helpers/query-options/initial-data.options';
+import { VideosSelect } from '~/routes/console/films_/-components/videos-select';
 
 type Props = {
   values: z.infer<typeof FilmFormSchema>;
@@ -201,6 +202,7 @@ export const FilmForm = ({ values }: Props) => {
         <AwardsSelect awardOptions={initialOptions.options.awards} />
         <CastAndCrewSelect positionOptions={initialOptions.options.roles} />
         <FilmChapterSelect />
+        <VideosSelect />
         <AppForm.Checkbox name="draft" label="Draft" type="checkbox" />
       </Panel>
       <FilmValuesWatcher

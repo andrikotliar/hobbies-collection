@@ -71,6 +71,7 @@ export const FilmsSection = ({ onToggleFilter }: FilmsSectionProps) => {
       navigate({
         search: (prev) => ({
           ...prev,
+          pageIndex: 0,
           q: undefined,
         }),
       });
@@ -80,6 +81,7 @@ export const FilmsSection = ({ onToggleFilter }: FilmsSectionProps) => {
     navigate({
       search: (prev) => ({
         ...prev,
+        pageIndex: 0,
         q: value,
       }),
     });

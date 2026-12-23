@@ -8,6 +8,7 @@ import type {
   FilmPerson,
   FilmStudio,
   FilmTrailer,
+  FilmVideo,
   SeriesExtension,
 } from '~/database/schema.js';
 import type { Timestamps } from '~/modules/films/types.js';
@@ -22,6 +23,7 @@ type EditableFilm = Omit<Film, Timestamps | 'addedAt' | 'id'> & {
   castAndCrew: Omit<FilmPerson, 'filmId' | Timestamps | 'id'>[];
   awards: Omit<FilmAwardNomination, Timestamps | 'filmId' | 'id'>[];
   seriesExtensions: SeriesExtension[];
+  videos: Pick<FilmVideo, 'id' | 'label' | 'url'>[];
 };
 
 export const mapInnerId = <T extends Record<string, number>>(

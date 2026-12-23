@@ -65,6 +65,12 @@ export const CreateFilmInputSchema = z.object({
       label: z.string().nullable(),
     }),
   ),
+  videos: z.array(
+    z.object({
+      url: z.string(),
+      label: z.string().nullable(),
+    }),
+  ),
   tempDraftId: z.coerce.number().optional(),
   seriesExtension: SeriesExtensionSchema.nullable(),
   draft: z.boolean(),
@@ -349,6 +355,21 @@ export const FilmChaptersResponseSchema = z.array(
   z.object({ id: z.number(), order: z.number(), imagePath: z.string().nullable() }),
 );
 
+export const FilmVideosQueriesSchema = z
+  .object({ q: z.string(), pageIndex: z.coerce.number() })
+  .partial();
+
+export const FilmVideosResponseSchema = getListResponseSchema(
+  z.array(
+    z.object({
+      id: z.number(),
+      label: z.string().nullable(),
+      url: z.string(),
+      film: z.string(),
+    }),
+  ),
+);
+
 export type GetFilmsListQuery = z.infer<typeof GetFilmsListQuerySchema>;
 export type SearchFilmsQuery = z.infer<typeof SearchFilmsQuerySchema>;
 export type GetFilmOptionsQuery = z.infer<typeof GetFilmOptionsQuerySchema>;
@@ -363,3 +384,5 @@ export type FilmDraftFilmIdParams = z.infer<typeof FilmDraftFilmIdParamsSchema>;
 export type GetAdminListQueryParams = z.infer<typeof GetAdminListQuerySchema>;
 export type FilmStatsResponse = z.infer<typeof FilmStatsResponseSchema>;
 export type FilmResponse = z.infer<typeof FilmResponseSchema>;
+export type FilmVideosQueries = z.infer<typeof FilmVideosQueriesSchema>;
+export type FilmVideosResponse = z.infer<typeof FilmVideosResponseSchema>;

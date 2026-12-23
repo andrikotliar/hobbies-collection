@@ -24,4 +24,5 @@ export const filmDefaultFormValues: z.infer<typeof FilmFormSchema> = {
   draft: true,
   originFilmId: null,
   sequenceNumber: 1,
+  videos: [],
 };

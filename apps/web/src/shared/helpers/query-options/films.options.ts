@@ -1,3 +1,4 @@
+import type { FilmVideosQueries } from '@hobbies-collection/shared';
 import { queryOptions } from '@tanstack/react-query';
 import { getEmbeddableYoutubeUrl } from '~/shared/helpers/get-embeddable-youtube-url';
 import { isNewItem } from '~/shared/helpers/is-new-item';
@@ -136,5 +137,12 @@ export const buildGetFilmChaptersQueryOptions = (id?: number | null) => {
 
       return api.films.getFilmChapters({ params: { id } });
     },
+  });
+};
+
+export const buildGetFilmVideosQueryOptions = (queryParams: FilmVideosQueries) => {
+  return queryOptions({
+    queryKey: queryKey('films.getFilmVideos'),
+    queryFn: () => api.films.getFilmVideos({ queryParams }),
   });
 };
