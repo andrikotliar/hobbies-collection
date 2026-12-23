@@ -78,7 +78,7 @@ export const BookForm = ({ values }: FormComponentProps<BookFormInitialValue>) =
       invalidateQueries: [
         { queryKey: queryKey('books.getList') },
         { queryKey: queryKey('books.getAdminList') },
-        { queryKey: ['books.getEditableBook'] },
+        { queryKey: queryKey('books.getEditableBook') },
       ],
     },
   });

@@ -43,4 +43,28 @@ export const boardGamesRouter = createRouter(contracts.boardGames, {
       return { data: { id: request.params.id } };
     },
   },
+  getEditableGame: {
+    preHandler: [validateAuth],
+    handler: async ({ app, request }) => {
+      const data = await app.resolve('boardGamesService').getEditableGame(request.params.id);
+
+      return { data };
+    },
+  },
+  getBaseGames: {
+    handler: async ({ app }) => {
+      const data = await app.resolve('boardGamesService').getBaseGames();
+
+      return { data };
+    },
+  },
+
+  getAdminList: {
+    preHandler: [validateAuth],
+    handler: async ({ app, request }) => {
+      const data = await app.resolve('boardGamesService').getAdminList(request.query);
+
+      return { data };
+    },
+  },
 });
