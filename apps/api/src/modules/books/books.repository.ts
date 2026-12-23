@@ -8,7 +8,7 @@ import {
   type SortingOrder,
   type TBookReadStatus,
 } from '@hobbies-collection/shared';
-import { and, asc, eq, gt, ilike, inArray, or, sql, desc, type SQL } from 'drizzle-orm';
+import { and, asc, eq, gt, ilike, inArray, or, sql, desc, type SQL, count } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { books, booksAuthors, booksGenres, type Book } from '~/database/schema.js';
 import { mapBooksListFilters } from '~/modules/books/helpers/map-books-list-filters.js';
@@ -288,5 +288,12 @@ export class BooksRepository {
     });
 
     return await Promise.all(promises);
+  }
+
+  getBookStats() {
+    return this.deps.db
+      .select({ status: books.status, count: count() })
+      .from(books)
+      .groupBy(books.status);
   }
 }
