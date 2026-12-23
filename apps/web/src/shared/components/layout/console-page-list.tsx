@@ -30,7 +30,7 @@ type ListProps<T extends DefaultListItem> = {
   navigationParameter?: string;
   sorting?: SortingConfig;
   filterCount?: number;
-  getDeleteMutationOptions: GetDeleteMutationOptions;
+  getDeleteMutationOptions?: GetDeleteMutationOptions;
   onCreate?: VoidFunction;
   onOpenMobileFilter?: VoidFunction;
   onPageChange?: (pageIndex: number) => void;
@@ -53,23 +53,26 @@ export const ConsolePageList = <T extends DefaultListItem>({
   const location = useLocation();
 
   const shouldShowHeader = !!onNavigateToForm || !!onCreate;
+  const shouldShowFilters = !!onSearch || !!sorting || !!onOpenMobileFilter;
 
   return (
     <div className="relative flex flex-col gap-5 grow w-full">
-      <div className="flex gap-2">
-        {typeof onSearch === 'function' && <ConsolePageListSearch onSearch={onSearch} />}
-        {sorting && (
-          <SortingPopup
-            fields={sorting.fields}
-            onSorting={sorting.apply}
-            defaultOrderKey={location.search.orderKey ?? sorting.fields[0].value}
-            defaultOrder={location.search.order ?? 'desc'}
-          />
-        )}
-        {typeof onOpenMobileFilter === 'function' && (
-          <FilterButton onClick={onOpenMobileFilter} filterCount={filterCount} />
-        )}
-      </div>
+      {shouldShowFilters && (
+        <div className="flex gap-2">
+          {typeof onSearch === 'function' && <ConsolePageListSearch onSearch={onSearch} />}
+          {sorting && (
+            <SortingPopup
+              fields={sorting.fields}
+              onSorting={sorting.apply}
+              defaultOrderKey={location.search.orderKey ?? sorting.fields[0].value}
+              defaultOrder={location.search.order ?? 'desc'}
+            />
+          )}
+          {typeof onOpenMobileFilter === 'function' && (
+            <FilterButton onClick={onOpenMobileFilter} filterCount={filterCount} />
+          )}
+        </div>
+      )}
       <div>
         {shouldShowHeader && (
           <div className="bg-slate-200 rounded-t-lg px-2.5 pt-2.5 pb-3.5 -mb-1">

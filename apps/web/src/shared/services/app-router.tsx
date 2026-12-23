@@ -25,6 +25,7 @@ const routesToPreload = [
   router.routesById['/console/films/view/$id'],
   router.routesById['/books/$id'],
   router.routesById['/console/books/$id'],
+  router.routesById['/console/board-games/$id'],
   router.routesById['/console'],
   router.routesById['/console/'],
 ];

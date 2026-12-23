@@ -10,10 +10,16 @@ import { ConsolePageListItemRow } from './console-page-list-item-row';
 type Props<T extends DefaultListItem> = {
   list?: T[];
   isFetching: boolean;
-  getDeleteMutationOptions: GetDeleteMutationOptions;
+  getDeleteMutationOptions?: GetDeleteMutationOptions;
 } & Omit<React.ComponentProps<typeof ConsolePageListItemRow<T>>, 'data' | 'onDelete'>;
 
 const placeholderClassName = 'flex items-center justify-center text-gray-600 text-sm p-12.5';
+
+const emptyDeleteMutation = {
+  mutationFn: async (id: number) => {
+    return { id };
+  },
+};
 
 export const ConsolePageListContent = <T extends DefaultListItem>({
   list,
@@ -24,7 +30,7 @@ export const ConsolePageListContent = <T extends DefaultListItem>({
   const [itemToDelete, setItemToDelete] = useState<T | null>(null);
 
   const { mutateAsync: onDelete, isPending: isDeletingInProgress } = useMutation(
-    getDeleteMutationOptions(),
+    getDeleteMutationOptions ? getDeleteMutationOptions() : emptyDeleteMutation,
   );
 
   const handleDeleteItem = async (data: T) => {

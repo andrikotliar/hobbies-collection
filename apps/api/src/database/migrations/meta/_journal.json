@@ -309,6 +309,13 @@
       "when": 1797780280433,
       "tag": "0044_add-trailer-label",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1797958926792,
+      "tag": "0045_update-board-game-columns",
+      "breakpoints": true
     }
   ]
 }

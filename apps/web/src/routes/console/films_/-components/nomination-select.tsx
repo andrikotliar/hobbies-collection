@@ -11,6 +11,7 @@ import { AppForm } from '~/shared/components/form/app-form';
 import { Button } from '~/shared/components/controls/button';
 import { autoDetectShouldIncludeActor } from '~/shared/helpers/auto-detect-should-include-actor';
 import { buildGetNominationsByAwardQueryOptions } from '~/shared/helpers/query-options/awards.options';
+import { useCreatePerson } from '~/shared/hooks/use-create-person';
 
 type Props = {
   index: number;
@@ -48,23 +49,7 @@ export const NominationSelect = ({ index }: Props) => {
     return map;
   }, [data]);
 
-  const { mutateAsync: createPerson, isPending } = useMutation({
-    mutationFn: async (value: string) => {
-      const createdPerson = await api.people.create({
-        input: { name: value },
-      });
-
-      return {
-        value: createdPerson.id,
-        label: createdPerson.name,
-      };
-    },
-    meta: {
-      invalidateQueries: {
-        queryKey: queryKey('people.getList'),
-      },
-    },
-  });
+  const { mutateAsync: createPerson, isPending } = useCreatePerson();
 
   const { mutateAsync: createNomination, isPending: isNominationCreating } = useMutation({
     mutationFn: async (value: string) => {

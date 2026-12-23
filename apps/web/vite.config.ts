@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import ReactVite from '@vitejs/plugin-react';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
@@ -16,9 +17,17 @@ export default defineConfig({
   },
   resolve: {
     tsconfigPaths: true,
-  },
-  optimizeDeps: {
-    exclude: ['@hobbies-collection/shared', '@hobbies-collection/contracts'],
+    // Keep workspace changes visible to Vite even when pnpm injects packages into node_modules.
+    alias: {
+      '@hobbies-collection/contracts': resolve(
+        import.meta.dirname,
+        '../../packages/api-contracts/src/index.ts',
+      ),
+      '@hobbies-collection/shared': resolve(
+        import.meta.dirname,
+        '../../packages/shared/src/index.ts',
+      ),
+    },
   },
   plugins: [
     tanstackRouter({

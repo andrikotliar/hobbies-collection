@@ -16,8 +16,9 @@ type Props<T extends DefaultListItem> = {
   description?: (data: T) => string | null;
   onView?: ActionHandler<T>;
   onCreate?: ActionHandler<T>;
-  onDelete: ActionHandler<T>;
-  onEdit: ActionHandler<T>;
+  onDelete?: ActionHandler<T>;
+  onEdit?: ActionHandler<T>;
+  isViewVisible?: (data: T) => boolean;
   additionalHandlers?: Array<AdditionalHandler<T>>;
 };
 
@@ -29,6 +30,7 @@ export const ConsolePageListItemRow = <T extends DefaultListItem>({
   onEdit,
   onCreate,
   onView,
+  isViewVisible = () => true,
   additionalHandlers,
 }: Props<T>) => {
   return (
@@ -36,13 +38,15 @@ export const ConsolePageListItemRow = <T extends DefaultListItem>({
       <div className="flex justify-between gap-4">
         <div>{data[titleKey]}</div>
         <div className="flex items-center justify-end gap-5">
-          {typeof onView === 'function' && (
+          {typeof onView === 'function' && isViewVisible(data) && (
             <Button onClick={() => onView(data)} variant="ghost" icon={<EyeIcon />} />
           )}
           {typeof onCreate === 'function' && (
             <Button onClick={() => onCreate(data)} variant="ghost" icon={<PlusSquareIcon />} />
           )}
-          <Button onClick={() => onEdit(data)} variant="ghost" icon={<PencilIcon />} />
+          {typeof onEdit === 'function' && (
+            <Button onClick={() => onEdit(data)} variant="ghost" icon={<PencilIcon />} />
+          )}
           {additionalHandlers?.map((handler) => (
             <Button
               key={handler.id}
@@ -51,7 +55,9 @@ export const ConsolePageListItemRow = <T extends DefaultListItem>({
               icon={handler.icon}
             />
           ))}
-          <Button onClick={() => onDelete(data)} variant="ghost" icon={<Trash2Icon />} />
+          {typeof onDelete === 'function' && (
+            <Button onClick={() => onDelete(data)} variant="ghost" icon={<Trash2Icon />} />
+          )}
         </div>
       </div>
       {typeof description === 'function' && (

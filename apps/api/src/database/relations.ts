@@ -104,12 +104,14 @@ export const nominationsRelations = relations(nominations, ({ one, many }) => ({
   }),
 }));
 
-export const peopleRelations = relations(people, ({ many }) => ({
-  awards: many(filmAwardNominations),
-  films: many(filmsPeople),
-  books: many(booksAuthors),
-  boardGames: many(boardGames),
-}));
+export const peopleRelations = relations(people, ({ many }) => {
+  return {
+    awards: many(filmAwardNominations),
+    films: many(filmsPeople),
+    books: many(booksAuthors),
+    boardGames: many(boardGamesCreators),
+  };
+});
 
 export const filmsCountriesRelations = relations(filmsCountries, ({ one }) => ({
   film: one(films, {
@@ -209,9 +211,15 @@ export const boardGamesRelations = relations(boardGames, ({ many }) => ({
   creators: many(boardGamesCreators),
 }));
 
-export const boardGamesCreatorsRelations = relations(boardGamesCreators, ({ one }) => ({
-  creator: one(people, {
-    fields: [boardGamesCreators.creatorId],
-    references: [people.id],
-  }),
-}));
+export const boardGamesCreatorsRelations = relations(boardGamesCreators, ({ one }) => {
+  return {
+    creator: one(people, {
+      fields: [boardGamesCreators.creatorId],
+      references: [people.id],
+    }),
+    boardGame: one(boardGames, {
+      fields: [boardGamesCreators.boardGameId],
+      references: [boardGames.id],
+    }),
+  };
+});
