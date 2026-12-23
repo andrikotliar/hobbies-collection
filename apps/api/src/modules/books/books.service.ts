@@ -161,4 +161,8 @@ export class BooksService {
   async getReadingOrder(search?: string) {
     return this.deps.booksRepository.getReadingOrders(search);
   }
+
+  async getBookStats() {
+    return await this.deps.booksRepository.getBookStats();
+  }
 }

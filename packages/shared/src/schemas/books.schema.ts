@@ -94,6 +94,10 @@ export const BookReadingOrdersResponseSchema = z.array(
   }),
 );
 
+export const BookStatsResponseSchema = z.array(
+  z.object({ status: z.enum(BookReadStatus), count: z.number() }),
+);
+
 export type BookInput = z.infer<typeof BookInputSchema>;
 export type BookUpdateInput = z.infer<typeof BookUpdateSchema>;
 export type BookListResponse = z.infer<typeof BooksListResponseSchema>;

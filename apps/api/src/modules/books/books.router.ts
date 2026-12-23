@@ -117,4 +117,13 @@ export const booksRouter = createRouter(contracts.books, {
       return { data };
     },
   },
+
+  getStats: {
+    preHandler: [validateAuth],
+    handler: async ({ app }) => {
+      const data = await app.resolve('booksService').getBookStats();
+
+      return { data };
+    },
+  },
 });
