@@ -7,3 +7,5 @@ export const BoardGameFormSchema = BoardGameInputSchema.extend({
   imagePath: z.union([z.string(), z.file()]).nullable().optional(),
   releaseYear: z.any(),
 });
+
+export type BoardGameFormValues = z.infer<typeof BoardGameFormSchema>;
