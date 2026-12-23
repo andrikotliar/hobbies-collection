@@ -1,5 +1,6 @@
 import {
   PAGE_LIMITS,
+  type BoardGameAdminListResponse,
   type BoardGameInput,
   type BoardGameResponse,
   type BoardGamesListQueryParams,
@@ -27,7 +28,7 @@ export class BoardGamesService {
     };
   }
 
-  async getAdminList(queries?: BoardGamesListQueryParams): Promise<BoardGamesListResponse> {
+  async getAdminList(queries?: BoardGamesListQueryParams): Promise<BoardGameAdminListResponse> {
     const list = await this.deps.boardGamesRepository.list(queries, true);
     const total = await this.deps.boardGamesRepository.count(queries, true);
 

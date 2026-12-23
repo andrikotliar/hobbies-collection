@@ -66,3 +66,4 @@ export type BoardGameInput = z.infer<typeof BoardGameInputSchema>;
 export type BoardGameUpdateInput = z.infer<typeof BoardGameUpdateInputSchema>;
 export type BoardGamesListQueryParams = z.infer<typeof BoardGamesListQueryParamsSchema>;
 export type EditableBoardGameResponse = z.infer<typeof EditableBoardGameResponseSchema>;
+export type BoardGameAdminListResponse = z.infer<typeof BoardGamesAdminListResponseSchema>;
