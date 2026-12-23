@@ -42,7 +42,9 @@ export const EditableBoardGameResponseSchema = z.object({
 
 export const BoardGamesListResponseSchema = getListResponseSchema(
   z.array(
-    BoardGameResponseSchema.pick({ id: true, title: true, releaseYear: true, imagePath: true }),
+    BoardGameResponseSchema.pick({ id: true, title: true, imagePath: true }).extend({
+      year: z.number(),
+    }),
   ),
 );
 

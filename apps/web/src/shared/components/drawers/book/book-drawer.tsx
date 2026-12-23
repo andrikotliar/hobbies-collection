@@ -97,7 +97,7 @@ export const BookDrawer = ({ data, isLoading, onCloseNavigation }: Props) => {
           <h3 className="text-4xl font-stretch-ultra-condensed font-bold relative text-white">
             {data.title}
           </h3>
-          <div className="w-full rounded-xl overflow-hidden border border-white relative my-5 min-h-137 flex">
+          <div className="w-full rounded-xl overflow-hidden border border-white relative my-5 flex">
             {data.status === 'PLANNED' && (
               <div className="absolute bg-cyan-600 text-white py-2 px-4 rounded-full shadow-xl top-2 left-2 uppercase text-xs">
                 Planned

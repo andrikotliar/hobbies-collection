@@ -21,6 +21,7 @@ export class BoardGamesService {
     return {
       list: list.map((game) => ({
         ...game,
+        year: game.releaseYear,
         imagePath: this.deps.storageService.constructFullObjectPath(game.imagePath),
       })),
       total,
