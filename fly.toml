@@ -1,4 +1,9 @@
-app = 'films-collection-app'
+# fly.toml app configuration file generated for hobbies-collection-app on 2026-12-23T19:13:35+02:00
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'hobbies-collection-app'
 primary_region = 'fra'
 
 [build]
