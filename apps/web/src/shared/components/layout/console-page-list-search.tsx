@@ -17,6 +17,7 @@ export const ConsolePageListSearch = ({ onSearch }: Props) => {
       onChange={handleSearch}
       icon={<SearchIcon />}
       placeholder="Search..."
+      isClearable
     />
   );
 };
