@@ -15,7 +15,7 @@ export const VideosSelect = () => {
         createButtonLabel="Add video"
       >
         {fields.length > 0 && (
-          <div className="grid gap-5 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
+          <div className="grid gap-5 xs:grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
             {fields.map((trailer, index) => (
               <div
                 className="flex flex-col gap-2 bg-white p-2 rounded-xl border border-slate-400"

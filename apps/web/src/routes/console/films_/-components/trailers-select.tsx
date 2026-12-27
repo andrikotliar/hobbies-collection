@@ -38,7 +38,7 @@ export const TrailersSelect = () => {
         createButtonLabel="Add trailer"
       >
         {trailers.length > 0 && (
-          <div className="grid gap-5 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
+          <div className="grid gap-5 xs:grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
             {trailers.map((trailer, index) => (
               <div
                 className="flex flex-col gap-2 bg-white p-2 rounded-xl border border-slate-400"

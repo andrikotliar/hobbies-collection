@@ -46,6 +46,7 @@ function RouteComponent() {
       navigate({
         search: (prev) => ({
           ...prev,
+          pageIndex: 0,
           q: undefined,
         }),
       });
@@ -55,6 +56,7 @@ function RouteComponent() {
     navigate({
       search: (prev) => ({
         ...prev,
+        pageIndex: 0,
         q: value,
       }),
     });
