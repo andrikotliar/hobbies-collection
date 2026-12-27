@@ -977,10 +977,15 @@ export class FilmsRepository {
   }
 
   private mapFilmVideosFilters(queries: FilmVideosQueries) {
-    const where: SQL[] = [];
+    const where: (SQL | undefined)[] = [];
 
     if (queries.q) {
-      where.push(ilike(filmVideos.label, sqlSearchQuery(queries.q)));
+      where.push(
+        or(
+          ilike(filmVideos.label, sqlSearchQuery(queries.q)),
+          ilike(films.title, sqlSearchQuery(queries.q)),
+        ),
+      );
     }
 
     return where;
@@ -997,15 +1002,22 @@ export class FilmsRepository {
         film: films.title,
       })
       .from(filmVideos)
-      .innerJoin(films, eq(films.id, filmVideos.filmId))
+      .innerJoin(films, and(eq(films.id, filmVideos.filmId)))
       .where(and(...where))
+      .orderBy(desc(filmVideos.createdAt), desc(filmVideos.id))
       .limit(PAGE_LIMITS.default)
       .offset(getSkipValue('default', queries.pageIndex));
   }
 
-  countVideos(queries: FilmVideosQueries) {
+  async countVideos(queries: FilmVideosQueries) {
     const where = this.mapFilmVideosFilters(queries);
 
-    return this.deps.db.$count(filmVideos, and(...where));
+    const values = await this.deps.db
+      .select({ count: count() })
+      .from(filmVideos)
+      .innerJoin(films, and(eq(films.id, filmVideos.filmId)))
+      .where(and(...where));
+
+    return values[0].count;
   }
 }

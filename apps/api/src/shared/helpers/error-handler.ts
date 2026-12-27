@@ -18,7 +18,7 @@ export const errorHandler = (error: FastifyError, _: FastifyRequest, reply: Fast
 
     return reply.code(ResponseCode.SERVER_ERROR).send({
       statusCode: ResponseCode.SERVER_ERROR,
-      message: 'Failed persist data',
+      message: 'Internal Server Error',
     });
   }
 

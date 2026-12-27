@@ -8,6 +8,7 @@ import { PageTopNavigation } from '~/shared/components/layout/page-top-navigatio
 import { Pagination } from '~/shared/components/layout/pagination';
 import { Modal } from '~/shared/components/modals/modal';
 import { AppImage } from '~/shared/components/ui/app-image';
+import { Loader } from '~/shared/components/ui/loader';
 import { getFilmsPagesTopNavConfig } from '~/shared/configs/films-pages-top-nav-config';
 import { getEmbeddableYoutubeUrl } from '~/shared/helpers/get-embeddable-youtube-url';
 import { buildGetFilmVideosQueryOptions } from '~/shared/helpers/query-options/films.options';
@@ -24,7 +25,7 @@ export const Route = createFileRoute('/films_/videos')({
 function RouteComponent() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data } = useSuspenseQuery(buildGetFilmVideosQueryOptions(search));
+  const { data, isLoading } = useSuspenseQuery(buildGetFilmVideosQueryOptions(search));
   const [selectedVideo, setSelectedVideo] = useState<string>();
 
   const handleSearch = useDebouncedSearch((value) => {
@@ -59,6 +60,7 @@ function RouteComponent() {
 
   return (
     <div className="flex flex-col w-full p-5 min-h-screen">
+      {isLoading && <Loader isFullPage />}
       <div className="flex items-center gap-5 justify-between flex-wrap">
         <PageTopNavigation getLinks={getFilmsPagesTopNavConfig} />
         <TextInput
