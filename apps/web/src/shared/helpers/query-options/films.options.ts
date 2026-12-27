@@ -142,7 +142,7 @@ export const buildGetFilmChaptersQueryOptions = (id?: number | null) => {
 
 export const buildGetFilmVideosQueryOptions = (queryParams: FilmVideosQueries) => {
   return queryOptions({
-    queryKey: queryKey('films.getFilmVideos'),
+    queryKey: queryKey('films.getFilmVideos', queryParams),
     queryFn: () => api.films.getFilmVideos({ queryParams }),
   });
 };
