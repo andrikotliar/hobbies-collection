@@ -42,11 +42,7 @@ export const FilmChapterSelect = () => {
       {shouldShowChapters ? (
         <div className="flex flex-col gap-2">
           <AppForm.AsyncSelect
-            optionsLoader={(params) =>
-              api.films.getOptions({
-                queryParams: { ...params.queryParams, isChaptersParent: true },
-              })
-            }
+            optionsLoader={api.films.getOptions}
             queryKeyParams={{ key: 'filmFormOriginFilmId', values: [id] }}
             name="originFilmId"
             label="Origin film"

@@ -118,7 +118,6 @@ export const SearchFilmsQuerySchema = z.object({
 export const GetFilmOptionsQuerySchema = z.object({
   q: z.string().optional(),
   selected: getArrayFromQuery(z.coerce.number()).optional(),
-  isChaptersParent: getBoolFromQuery.optional(),
 });
 
 const TrailerSchema = z.object({

@@ -1,7 +1,6 @@
 import {
   DraftLevel,
   enumValues,
-  FilmType,
   type GetAdminListQueryParams,
   type GetFilmsListQuery,
   type TDraftLevel,
@@ -291,7 +290,7 @@ export const mapListFilters = (plainFilters: PlainFilmFilters, db: Database): Ma
 
   if (incompleteBoxOffice) {
     filters.push(
-      sql`type <> ${FilmType.SERIES} AND draft = false and (box_office = 0 OR (EXTRACT(DAY FROM updated_at - release_date) < 90) AND release_date < NOW())`,
+      sql`type NOT IN ('SERIES', 'ANIMATED_SERIES') AND draft = false and (box_office > 0 AND (EXTRACT(DAY FROM updated_at - release_date) < 60) AND release_date < NOW())`,
     );
   }
 
